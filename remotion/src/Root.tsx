@@ -11,6 +11,9 @@ import {ContraAutor, duracionContra, type DatosContra} from './ContraAutor';
 import {CONTRA_MUERTE} from './datosContra';
 import {Origen, duracionOrigen, type DatosOrigen} from './Origen';
 import {ORIGEN_OJO} from './datosOrigen';
+import {MiniaturaFormato, type DatosMiniaturaFormato} from './MiniaturaFormatos';
+
+const MINI_EJEMPLO: DatosMiniaturaFormato = {tipo: 'lodijo', autor: 'Albert Einstein', cita: 'La locura es hacer lo mismo una y otra vez…', foto: 'proto/einstein.jpg', foco: [0.5, 0.3]};
 
 const MINIATURA_EJEMPLO: DatosMiniatura = {foto: 'ejemplo/simone.jpg', recorte: 'ejemplo/simone_recorte.png', proporcion: 689 / 516, tema: 'coraje', cabeza: [0.57, 0.38]};
 
@@ -27,7 +30,8 @@ export const Root: React.FC = () => (
 			width={1080}
 			height={1920}
 		/>
-		<Still id="Miniatura" component={Miniatura} defaultProps={MINIATURA_EJEMPLO} width={1080} height={1920} />
+		<Still id="MiniaturaFormato" component={MiniaturaFormato as React.FC<any>} defaultProps={MINI_EJEMPLO} width={1080} height={1920} />
+		<Still id="Miniatura"component={Miniatura} defaultProps={MINIATURA_EJEMPLO} width={1080} height={1920} />
 		<Composition
 			id="QuizLargo"
 			component={QuizLargo}

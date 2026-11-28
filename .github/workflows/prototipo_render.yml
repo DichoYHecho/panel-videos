@@ -96,5 +96,6 @@ jobs:
           name: formatos-render
           path: |
             salida/*.mp4
+            salida/*.jpg
             salida/*.txt
           retention-days: 7

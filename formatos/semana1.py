@@ -355,8 +355,12 @@ EINSTEIN = {
 if __name__ == "__main__":
     os.makedirs(DEST, exist_ok=True)
     todas = LODIJO + CONTRA + ORIGEN + [PROTO_OJO, PROTO_CONTRA]
+    # miniatura: lo que no sale bien solo de los datos del vídeo
+    MINI = {"s1_origen_carpe": {"icono": "sol"}, "s1_origen_ladran": {"dato": "La pista: Goethe, 1808"}}
     for f in todas:
         f["orden"] = ORDEN[f["id"]]
+        if f["id"] in MINI:
+            f["miniatura"] = MINI[f["id"]]
         guardar(f)
     ruta = os.path.join(DEST, "lodijo_einstein.json")  # prototipo aprobado: solo se le añaden los datos del post
     e = json.load(open(ruta, encoding="utf-8"))

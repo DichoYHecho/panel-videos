@@ -249,6 +249,37 @@ def comprimir(ruta, dur):
     print(f"  comprimido a {os.path.getsize(ruta) / 1e6:.1f} MB", flush=True)
 
 
+def _corta(txt, n):
+    txt = txt.replace("*", "").strip()
+    if len(txt) <= n:
+        return txt
+    return txt[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def datos_miniatura(ficha, props):
+    """Miniatura (28 nov 2026): sale de los datos del propio vídeo. «miniatura» en la ficha cambia lo que haga falta.
+    También devuelve el segundo de la portada de Reels y TikTok (el fotograma más llamativo de cada formato)."""
+    c, p = ficha["composicion"], props
+    if c == "LoDijo":
+        d = {"tipo": "lodijo", "autor": p["autor"], "cita": _corta(p["cita"], 48), "foto": p["foto"], "foco": p["foco"]}
+        portada = p["t"]["veredicto"] + 0.5  # el sello FALSO sobre la foto
+    elif c == "ContraAutor":
+        d = {"tipo": "contra", "tema": p["tema"], "a": {k: p["a"][k] for k in ("nombre", "foto", "foco")},
+             "b": {k: p["b"][k] for k in ("nombre", "foto", "foco")}}
+        portada = p["t"]["vs"] + 0.9  # la pantalla partida con el «VS»
+    else:
+        esc = p.get("escenas", [])
+        icono = next((x for e in esc for x in ([e.get("objeto", {}).get("icono")] if e["tipo"] == "mapa" else
+                      [e["a"]["icono"]] if e["tipo"] == "pictos" else [h["icono"] for h in e.get("hitos", [])]) if x), "libro")
+        dato = next((e["hace"] for e in esc if e["tipo"] == "mapa"), None)
+        giro = (p["gancho"]["a"].rstrip("…") + " " + p["gancho"]["b"]).rstrip("?").strip()
+        giro = giro[:1].upper() + giro[1:]
+        d = {"tipo": "origen", "expresion": p["expresion"], "giro": _corta(giro, 60), "icono": icono, **({"dato": dato} if dato else {})}
+        portada = p["gancho"]["tB"] + 0.9  # la expresión grande con el giro
+    d.update(ficha.get("miniatura", {}))
+    return d, round(portada, 2)
+
+
 def hacer(ruta_ficha):
     ficha = json.load(open(ruta_ficha, encoding="utf-8"))
     vid = ficha["id"]
@@ -256,8 +287,8 @@ def hacer(ruta_ficha):
     os.makedirs(SALIDA, exist_ok=True)
     clave = huella(ficha)
     hecho = os.path.join(HECHOS, f"{vid}-{clave}")
-    if os.path.exists(hecho + ".mp4") and not os.environ.get("SIN_RENDER"):
-        for ext in (".mp4", ".txt"):
+    if os.path.exists(hecho + ".mp4") and os.path.exists(hecho + ".jpg") and not os.environ.get("SIN_RENDER"):
+        for ext in (".mp4", ".txt", ".jpg", ".mini.json"):
             shutil.copy(hecho + ext, os.path.join(SALIDA, vid + ext))
         with open(os.path.join(SALIDA, f"{vid}.version"), "w") as f:
             f.write(clave)
@@ -313,10 +344,16 @@ def hacer(ruta_ficha):
     subprocess.run(["npx", "remotion", "render", "src/index.ts", ficha["composicion"], salida, f"--props={rprops}",
                     "--crf=26", "--log=error", "--concurrency=2"], cwd=REMOTION, check=True)
     comprimir(salida, dur + COLA)
+    # miniatura de YouTube y segundo de la portada de Reels y TikTok
+    mini, portada = datos_miniatura(ficha, props)
+    rmini = os.path.join(SALIDA, f"{vid}.mini.json")
+    json.dump({**mini, "portada": portada}, open(rmini, "w", encoding="utf-8"), ensure_ascii=False)
+    subprocess.run(["npx", "remotion", "still", "src/index.ts", "MiniaturaFormato", os.path.join(SALIDA, f"{vid}.jpg"),
+                    f"--props={rmini}", "--image-format=jpeg", "--jpeg-quality=88", "--log=error"], cwd=REMOTION, check=True)
     os.makedirs(HECHOS, exist_ok=True)
     for viejo in glob.glob(os.path.join(HECHOS, f"{vid}-*")):
         os.remove(viejo)
-    for ext in (".mp4", ".txt"):
+    for ext in (".mp4", ".txt", ".jpg", ".mini.json"):
         shutil.copy(os.path.join(SALIDA, vid + ext), hecho + ext)
     with open(os.path.join(SALIDA, f"{vid}.version"), "w") as f:
         f.write(clave)
