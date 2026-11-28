@@ -1,0 +1,31 @@
+# Copia a YouTube la «Descripción» de Airtable (Formatos DyH) de los vídeos indicados. Solo a mano.
+name: Corregir descripción en YouTube (formatos)
+on:
+  workflow_dispatch:
+    inputs:
+      nombres:
+        description: "Nombres de las fichas, separados por comas"
+        required: true
+      ensayo:
+        description: "Solo mirar (no cambia nada)"
+        type: boolean
+        default: true
+jobs:
+  corregir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Corregir
+        env:
+          NOMBRES: ${{ inputs.nombres }}
+          SOLO_MIRAR: ${{ inputs.ensayo && '1' || '0' }}
+          AIRTABLE_TOKEN_FORMATOS: ${{ secrets.AIRTABLE_TOKEN_FORMATOS }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python videos/yt_descripcion.py
