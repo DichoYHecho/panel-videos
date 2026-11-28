@@ -59,5 +59,8 @@
    "Pienso en el mañana"
   ]
  },
- "orden": 3
+ "orden": 3,
+ "miniatura": {
+  "icono": "sol"
+ }
 }

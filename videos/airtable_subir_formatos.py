@@ -35,7 +35,7 @@ def h():
 def filas():
     out, offset = {}, None
     while True:
-        q = {"pageSize": 100, "fields[]": ["Nombre", "Estado", "Versión"]}
+        q = {"pageSize": 100, "fields[]": ["Nombre", "Estado", "Versión", "Miniatura"]}
         if offset:
             q["offset"] = offset
         d = requests.get(URL, headers=h(), params=q, timeout=60).json()
@@ -55,11 +55,11 @@ def cuando(formato, orden):
     return dia.isoformat()
 
 
-def subir_adjunto(rec_id, ruta):
+def subir_adjunto(rec_id, ruta, campo="Vídeo", tipo="video/mp4"):
     with open(ruta, "rb") as f:
         datos = base64.b64encode(f.read()).decode()
-    r = requests.post(f"https://content.airtable.com/v0/{BASE}/{rec_id}/{urllib.parse.quote('Vídeo')}/uploadAttachment",
-                      headers=h(), timeout=300, json={"contentType": "video/mp4", "file": datos, "filename": os.path.basename(ruta)})
+    r = requests.post(f"https://content.airtable.com/v0/{BASE}/{rec_id}/{urllib.parse.quote(campo)}/uploadAttachment",
+                      headers=h(), timeout=300, json={"contentType": tipo, "file": datos, "filename": os.path.basename(ruta)})
     if r.status_code >= 400:
         raise RuntimeError(f"adjunto: {r.status_code} {r.text[:200]}")
 
@@ -89,13 +89,24 @@ def main():
             "Descripción": resto.strip()[:2200], "Fuentes": ficha.get("fuentes", ""), "Orden": ficha.get("orden"),
             "Ficha": json.dumps(ficha, ensure_ascii=False)[:90000],
         }
+        mini = mp4[:-4] + ".jpg"
+        portada = None
+        if os.path.exists(mp4[:-4] + ".mini.json"):
+            portada = json.load(open(mp4[:-4] + ".mini.json", encoding="utf-8")).get("portada")
+        campos["Portada (s)"] = portada
         r = existentes.get(vid)
         estado = (r or {}).get("fields", {}).get("Estado")
-        if r and estado != "Por Revisar":
-            resumen.append(f"| {vid} | no se toca ({estado}) |")
-            continue
-        if r and version and r["fields"].get("Versión") == version:
-            resumen.append(f"| {vid} | ya estaba en Airtable |")
+        # 28 nov 2026: a los ya aprobados o publicados solo se les añade la miniatura si no la tienen (el vídeo no se toca)
+        if r and estado != "Por Revisar" or (r and version and r["fields"].get("Versión") == version):
+            if os.path.exists(mini) and not r["fields"].get("Miniatura") and not SOLO_MIRAR:
+                try:
+                    requests.patch(URL, headers=h(), timeout=60, json={"records": [{"id": r["id"], "fields": {"Portada (s)": portada}}]}).raise_for_status()
+                    subir_adjunto(r["id"], mini, "Miniatura", "image/jpeg")
+                    resumen.append(f"| {vid} | ✅ miniatura añadida ({estado}) |")
+                except Exception as e:
+                    resumen.append(f"| {vid} | ⚠️ miniatura: {str(e)[:200]} |")
+            else:
+                resumen.append(f"| {vid} | {'no se toca (' + estado + ')' if estado != 'Por Revisar' else 'ya estaba en Airtable'} |")
             continue
         if SOLO_MIRAR:
             resumen.append(f"| {vid} | (solo mirar) se {'cambiaría el vídeo' if r else 'crearía'} |")
@@ -110,6 +121,10 @@ def main():
                 d.raise_for_status()
                 rec_id = d.json()["records"][0]["id"]
             subir_adjunto(rec_id, mp4)
+            if os.path.exists(mini):
+                if r:
+                    requests.patch(URL, headers=h(), timeout=60, json={"records": [{"id": rec_id, "fields": {"Miniatura": []}}]}).raise_for_status()
+                subir_adjunto(rec_id, mini, "Miniatura", "image/jpeg")
             resumen.append(f"| {vid} | ✅ {'vídeo cambiado' if r else 'creado'} ({os.path.getsize(mp4) / 1e6:.1f} MB) |")
         except Exception as e:
             resumen.append(f"| {vid} | ⚠️ {str(e)[:200]} |")

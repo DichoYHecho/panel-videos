@@ -34,7 +34,9 @@ def at():
 def aprobadas():
     out, offset = [], None
     while True:
-        q = {"pageSize": 100, "filterByFormula": "{Estado}='Aprobado'", "sort[0][field]": "Publicar el"}
+        # también los publicados a los que aún les falta la miniatura de YouTube
+        q = {"pageSize": 100, "sort[0][field]": "Publicar el", "filterByFormula":
+             "OR({Estado}='Aprobado', AND({Estado}='Publicado', {Miniatura}, FIND('miniatura', {YouTube}&'')=0))"}
         if offset:
             q["offset"] = offset
         d = requests.get(URL, headers=at(), params=q, timeout=60).json()
@@ -94,6 +96,16 @@ def yt_subir(tok, f, cuando):
     return vid
 
 
+def yt_miniatura(tok, vid, url):
+    """Miniatura propia (28 nov 2026): la que hizo el render con los datos del vídeo («Miniatura» en Airtable)."""
+    datos = requests.get(url, timeout=120).content
+    r = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set", timeout=120,
+                      params={"videoId": vid, "uploadType": "media"},
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}, data=datos)
+    if r.status_code >= 400:
+        raise RuntimeError(f"miniatura {r.status_code}: {r.text[:200]}")
+
+
 # ---------------------------------------------------------------- Buffer (Reel + TikTok)
 def buffer_publicar(f):
     q = """mutation Publicar($t: String!, $v: String!) {
@@ -106,6 +118,8 @@ def buffer_publicar(f):
    metadata: { tiktok: { isAiGenerated: true } } })
    { ... on PostActionSuccess { post { id status } } ... on MutationError { message } }
 }""" % (CANAL_IG, CANAL_TT)
+    # portada de Reels y TikTok: el fotograma más llamativo de su formato (lo calcula el render)
+    q = q.replace("thumbnailOffset: 1000", f"thumbnailOffset: {int((f.get('Portada (s)') or 1) * 1000)}")
     r = requests.post("https://api.buffer.com", timeout=120, json={"query": q, "variables": {"t": (f.get("Descripción") or "")[:2200], "v": f["Vídeo"][0]["url"]}},
                       headers={"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}", "Content-Type": "application/json"})
     d = r.json()
@@ -140,6 +154,19 @@ def main():
         # YouTube: programado a su hora exacta
         if "youtu.be/" in (f.get("YouTube") or ""):
             hecho.append("YouTube ya")
+            m = re.search(r"youtu\.be/([\w-]+)", f["YouTube"])
+            if f.get("Miniatura") and "miniatura" not in f["YouTube"]:
+                if SOLO_MIRAR:
+                    hecho.append("se le pondría la miniatura")
+                else:
+                    try:
+                        tok = tok or yt_token()
+                        yt_miniatura(tok, m.group(1), f["Miniatura"][0]["url"])
+                        guardar(r["id"], {"YouTube": f["YouTube"] + " · miniatura ✅"})
+                        hecho.append("miniatura ✅")
+                    except Exception as e:
+                        fallos.append(f"{nombre}: {e}")
+                        hecho.append(f"miniatura ⚠️ {str(e)[:120]}")
         elif SOLO_MIRAR:
             hecho.append(f"YouTube: se subiría {'para el ' + format(cuando, '%d/%m %H:%M') if cuando > ahora else 'ya, en público'}")
         else:
@@ -150,6 +177,15 @@ def main():
                 cambios["YouTube"] = f"https://youtu.be/{vid} · sale {max(cuando, ahora):%d/%m %H:%M}"
                 guardar(r["id"], cambios)  # al momento: nunca se sube dos veces
                 hecho.append("YouTube ✅")
+                if f.get("Miniatura"):
+                    try:
+                        yt_miniatura(tok, vid, f["Miniatura"][0]["url"])
+                        cambios["YouTube"] += " · miniatura ✅"
+                        guardar(r["id"], {"YouTube": cambios["YouTube"]})
+                        hecho.append("miniatura ✅")
+                    except Exception as e:  # el Short ya está subido: la siguiente pasada lo reintenta
+                        fallos.append(f"{nombre}: {e}")
+                        hecho.append(f"miniatura ⚠️ {str(e)[:120]}")
             except Exception as e:
                 fallos.append(f"{nombre}: {e}")
                 hecho.append(f"YouTube ⚠️ {str(e)[:120]}")

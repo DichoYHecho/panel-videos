@@ -30,6 +30,8 @@ CAMPOS = [
     {"name": "ID Buffer", "type": "singleLineText"},
     {"name": "YouTube", "type": "singleLineText", "description": "enlace del Short y hora a la que sale (lo escribe GitHub)"},
     {"name": "Orden", "type": "number", "options": {"precision": 0}, "description": "día de la semana del formato (1, 2, …)"},
+    {"name": "Miniatura", "type": "multipleAttachments", "description": "miniatura de YouTube, hecha con los datos del vídeo"},
+    {"name": "Portada (s)", "type": "number", "options": {"precision": 1}, "description": "segundo del vídeo que se usa de portada en Reels y TikTok"},
     {"name": "Versión", "type": "singleLineText", "description": "huella del render: si cambia, GitHub cambia el vídeo (solo en «Por Revisar»)"},
 ]
 
