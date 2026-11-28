@@ -154,7 +154,7 @@ CONTRA = [
            tags="#aristoteles #pascal #soledad"),
     contra("s1_contra_camino", "El camino", "dos de las frases más bonitas sobre el camino de la vida", "dicen justo lo contrario?",
            ("Machado", "Antonio Machado", [0.5, 0.3], "España · s. XX", "Antonio Machado escribió:", "Caminante, no hay camino, se hace camino al andar.", "Caminante, no hay camino, se hace camino al *andar*."),
-           ("La Biblia", "Book of Proverbs", [0.5, 0.4], "Libro de los Proverbios", "La Biblia, en cambio, dice en los Proverbios:", "El corazón del hombre piensa su camino; mas Jehová endereza sus pasos.", "El corazón del hombre piensa su camino; mas Jehová *endereza* sus pasos."),
+           ("La Biblia", "File:Gutenberg Bible, Lenox Copy, New York Public Library, 2009. Pic 01.jpg", [0.5, 0.5], "Libro de los Proverbios", "La Biblia, en cambio, dice en los Proverbios:", "El corazón del hombre piensa su camino; mas Jehová endereza sus pasos.", "El corazón del hombre piensa su camino; mas Jehová *endereza* sus pasos."),
            "¿Y tú qué crees?",
            fuentes="Antonio Machado, «Proverbios y cantares», en «Campos de Castilla» (1912). Proverbios 16, 9 (Reina-Valera 1960).",
            titulo="Machado contra la Biblia: ¿el camino lo hacemos nosotros?",

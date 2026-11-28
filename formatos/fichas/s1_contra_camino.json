@@ -18,7 +18,7 @@
   },
   {
    "destino": "gen/s1_contra_camino_b.jpg",
-   "wiki": "Book of Proverbs"
+   "commons": "File:Gutenberg Bible, Lenox Copy, New York Public Library, 2009. Pic 01.jpg"
   }
  ],
  "props": {
@@ -39,7 +39,7 @@
    "foto": "gen/s1_contra_camino_b.jpg",
    "foco": [
     0.5,
-    0.4
+    0.5
    ],
    "epoca": "Libro de los Proverbios",
    "cita": "El corazón del hombre piensa su camino; mas Jehová *endereza* sus pasos.",

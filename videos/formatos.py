@@ -303,7 +303,12 @@ def hacer(ruta_ficha):
     creditos = imagenes(ficha)
     # descripción del post: texto de la ficha + fuentes + créditos de las fotos (nunca en el vídeo)
     with open(os.path.join(SALIDA, f"{vid}.txt"), "w", encoding="utf-8") as f:
-        f.write(f"{ficha.get('titulo', '')}\n\n{ficha.get('descripcion', '')}\n\nFuentes: {ficha.get('fuentes', '')}\n" + "\n".join(creditos) + "\n")
+        # estructura del canal: texto, fuente, crédito de la foto y, al final, los hashtags
+        cuerpo, _, tags = ficha.get("descripcion", "").rpartition("\n\n#")
+        if not cuerpo:
+            cuerpo, tags = ficha.get("descripcion", ""), ""
+        f.write(f"{ficha.get('titulo', '')}\n\n{cuerpo}\n\nFuentes: {ficha.get('fuentes', '')}\n" + "\n".join(creditos)
+                + (f"\n\n#{tags}" if tags else "") + "\n")
     salida = os.path.join(SALIDA, f"{vid}.mp4")
     subprocess.run(["npx", "remotion", "render", "src/index.ts", ficha["composicion"], salida, f"--props={rprops}",
                     "--crf=26", "--log=error", "--concurrency=2"], cwd=REMOTION, check=True)
