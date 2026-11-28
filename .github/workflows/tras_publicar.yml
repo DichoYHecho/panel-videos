@@ -24,5 +24,7 @@ jobs:
         run: gh workflow run subir_youtube.yml --ref main -f solo_mirar=false -f maximo=4
       - name: Comprobar publicaciones y comentarios
         run: gh workflow run comprobar.yml --ref main -f dias=4 -f solo_mirar=false
+      - name: Publicar los formatos nuevos que ya toquen (28 nov 2026)
+        run: gh workflow run publicar_formatos.yml --ref main
       - name: Repesca de vídeos
         run: gh workflow run videos.yml --ref main -f limite=16 -f rehacer=true -f limpiar=false -f comentarios=20 -f solo_mirar=false

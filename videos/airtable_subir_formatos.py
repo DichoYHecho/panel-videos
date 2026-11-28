@@ -20,7 +20,9 @@ SOLO_MIRAR = os.environ.get("SOLO_MIRAR") == "1"
 MADRID = ZoneInfo("Europe/Madrid")
 # Primer día de publicación de los formatos nuevos y hora (Madrid) de cada uno. Los Shorts de siempre salen a las
 # 20:00 y 02:00; estos se reparten entre medias (público mayoritario en América).
-INICIO = os.environ.get("INICIO") or "2026-12-02"
+INICIO = os.environ.get("INICIO") or "2026-11-28"  # Adrià, 28 nov: «que empiecen a salir desde hoy mismo»
+# Vídeos que Adrià ya ha visto y aprobado (28 nov 2026): se suben directamente como «Aprobado».
+APROBADOS = {"lodijo_einstein", "s1_origen_ojo", "s1_contra_muerte", "s1_contra_fe", "s1_contra_camino"}
 HORAS = {"El origen": (17, 0), "¿Lo dijo o no lo dijo?": (23, 0), "Autor contra autor": (5, 0)}
 POR_COMPOSICION = {"LoDijo": "¿Lo dijo o no lo dijo?", "ContraAutor": "Autor contra autor", "Origen": "El origen"}
 URL = f"https://api.airtable.com/v0/{BASE}/{urllib.parse.quote(TABLA)}"
@@ -103,7 +105,7 @@ def main():
                 rec_id = r["id"]
                 requests.patch(URL, headers=h(), timeout=60, json={"records": [{"id": rec_id, "fields": {**campos, "Vídeo": [], "Versión": version}}]}).raise_for_status()
             else:
-                campos.update({"Estado": "Por Revisar", "Versión": version, "Publicar el": cuando(formato, ficha.get("orden") or 1)})
+                campos.update({"Estado": "Aprobado" if vid in APROBADOS else "Por Revisar", "Versión": version, "Publicar el": cuando(formato, ficha.get("orden") or 1)})
                 d = requests.post(URL, headers=h(), timeout=60, json={"records": [{"fields": campos}], "typecast": True})
                 d.raise_for_status()
                 rec_id = d.json()["records"][0]["id"]
