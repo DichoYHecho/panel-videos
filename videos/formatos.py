@@ -32,6 +32,16 @@ SALIDA = os.path.join(RAIZ, "salida")
 UA = {"User-Agent": "DichoYHechoBot/1.1 (https://www.instagram.com/dichoyhechoo_/) GitHubActions"}
 MARCA = re.compile(r"⟦(/?)([\w.]+)⟧")
 COLA = 3.2  # segundos de música tras la voz (cierre animado)
+HECHOS = os.path.join(RAIZ, "cache", "videos")  # vídeos ya renderizados (no se rehacen si no cambia nada)
+# Cupo de voz (28 nov 2026): la voz buena de Gemini da ~10 audios al día y la comparte el quiz de producción.
+# MAX_VOCES = cuántas voces NUEVAS puede pedir esta ejecución; las fichas que no caben esperan al día siguiente.
+MAX_VOCES = int(os.environ.get("MAX_VOCES") or 99)
+LIMITE_MB = 4.9  # Airtable sube adjuntos de hasta 5 MB por su API
+_nuevas = 0
+
+
+class SinCupoHoy(Exception):
+    pass
 
 
 # ---------------------------------------------------------------- guion y marcas
@@ -71,9 +81,17 @@ def voz(ficha):
     clave = hashlib.sha1(f"formatos|{v['nombre']}|{v.get('estilo', '')}|{limpio}".encode()).hexdigest()[:20]
     os.makedirs(CACHE, exist_ok=True)
     ruta = os.path.join(CACHE, f"{clave}.wav")
+    semilla = os.path.join(PUB, v["semilla"]) if v.get("semilla") else None  # voz ya hecha en los prototipos
     if os.path.exists(ruta):
         print(f"  voz en caché ({clave})", flush=True)
+    elif semilla and os.path.exists(semilla):
+        shutil.copy(semilla, ruta)
+        print(f"  voz del prototipo: {v['semilla']} (no gasta Gemini)", flush=True)
     else:
+        global _nuevas
+        if _nuevas >= MAX_VOCES:
+            raise SinCupoHoy(f"cupo de voces de hoy usado ({MAX_VOCES}); se hace en la siguiente ejecución")
+        _nuevas += 1
         import tts  # solo hace falta si no está en caché
         datos, modelo = tts.gemini(v["nombre"], limpio, estilo=v.get("estilo"), solo_principal=True)
         with open(ruta, "wb") as f:
@@ -150,25 +168,59 @@ def ajustar(t, silencios, fin_anterior):
 
 
 # ---------------------------------------------------------------- imágenes, música y render
+LIBRES = ("public domain", "pd", "cc0", "cc by", "cc-by", "no restrictions")
+
+
+def _limpiar(html):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()
+
+
 def imagenes(ficha):
+    """Baja las fotos de la ficha. `commons`: archivo concreto; `wiki`: la foto principal del artículo de en.wikipedia.
+    Solo acepta licencias libres (dominio público, CC0, CC BY, CC BY-SA) y devuelve el crédito de cada una
+    («Foto: …» en español, sin «vía Wikimedia Commons»), que va en la descripción del vídeo."""
+    creditos = []
     for im in ficha.get("imagenes", []):
         destino = os.path.join(PUB, im["destino"])
-        if os.path.exists(destino):
-            continue
         os.makedirs(os.path.dirname(destino), exist_ok=True)
+        archivo = im.get("commons")
+        if not archivo:
+            r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=40, params={
+                "action": "query", "titles": im["wiki"], "prop": "pageimages", "piprop": "name", "format": "json", "redirects": 1})
+            pag = next(iter(r.json()["query"]["pages"].values()))
+            if "pageimage" not in pag:
+                raise RuntimeError(f"«{im['wiki']}» no tiene foto principal")
+            archivo = "File:" + pag["pageimage"]
         r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=40, params={
-            "action": "query", "titles": im["commons"], "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 1280, "format": "json"})
-        ii = next(iter(r.json()["query"]["pages"].values()))["imageinfo"][0]
-        with open(destino, "wb") as f:
-            f.write(requests.get(ii.get("thumburl") or ii["url"], headers=UA, timeout=60).content)
-        print(f"  imagen: {im['destino']}", flush=True)
+            "action": "query", "titles": archivo, "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 1280, "format": "json"})
+        pag = next(iter(r.json()["query"]["pages"].values()))
+        if "imageinfo" not in pag:
+            raise RuntimeError(f"{archivo}: no está en Commons (puede ser una imagen no libre de Wikipedia)")
+        ii = pag["imageinfo"][0]
+        meta = ii.get("extmetadata", {})
+        lic = _limpiar(meta.get("LicenseShortName", {}).get("value", ""))
+        if not any(l in lic.lower() for l in LIBRES):
+            raise RuntimeError(f"{archivo}: licencia no libre ({lic or '¿?'})")
+        autor = _limpiar(meta.get("Artist", {}).get("value", "")) or "Autor desconocido"
+        if re.search(r"unknown|anonymous|desconocido", autor, re.I):
+            autor = "Autor desconocido"
+        autor = re.sub(r"\s*\(\d{3,4}[^)]*\)", "", autor)  # sin fechas de vida
+        libre_total = any(l in lic.lower() for l in ("public domain", "pd", "cc0", "no restrictions"))
+        creditos.append(f"Foto: {autor}" + ("" if libre_total else f" ({lic})"))
+        if not os.path.exists(destino):
+            with open(destino, "wb") as f:
+                f.write(requests.get(ii.get("thumburl") or ii["url"], headers=UA, timeout=60).content)
+        print(f"  imagen: {im['destino']} ← {archivo} [{lic}]", flush=True)
+    return creditos
 
 
 def sustituir(v, valores):
-    if isinstance(v, str) and v.startswith("@"):
-        if v[1:] not in valores:
-            raise KeyError(f"falta la marca {v} en el guion")
-        return valores[v[1:]]
+    m = re.fullmatch(r"@([\w.]+)([+-]\d+(?:\.\d+)?)?", v) if isinstance(v, str) else None
+    if m:  # «@marca», o «@marca-0.8» para adelantar (o retrasar) un tiempo
+        if m.group(1) not in valores:
+            raise KeyError(f"falta la marca @{m.group(1)} en el guion")
+        x = valores[m.group(1)]
+        return round(x + float(m.group(2)), 3) if m.group(2) else x
     if isinstance(v, dict):
         return {k: sustituir(x, valores) for k, x in v.items()}
     if isinstance(v, list):
@@ -176,10 +228,41 @@ def sustituir(v, valores):
     return v
 
 
+def huella(ficha):
+    """Cambia si cambia la ficha, el motor o cualquier composición: entonces el vídeo se rehace."""
+    h = hashlib.sha1(json.dumps(ficha, sort_keys=True, ensure_ascii=False).encode())
+    for f in sorted(glob.glob(os.path.join(REMOTION, "src", "*.ts*"))) + [os.path.abspath(__file__)]:
+        h.update(open(f, "rb").read())
+    return h.hexdigest()[:12]
+
+
+def comprimir(ruta, dur):
+    """Si pasa de LIMITE_MB, se recodifica con el bitrate justo (FFmpeg de Remotion)."""
+    if os.path.getsize(ruta) / 1e6 <= LIMITE_MB:
+        return
+    kbps = int((LIMITE_MB * 8e3 * 0.93) / dur) - 96
+    tmp = ruta + ".tmp.mp4"
+    subprocess.run(["npx", "remotion", "ffmpeg", "-y", "-loglevel", "error", "-i", ruta, "-c:v", "libx264", "-preset", "slow",
+                    "-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.3)}k", "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", tmp], cwd=REMOTION, check=True)
+    os.replace(tmp, ruta)
+    print(f"  comprimido a {os.path.getsize(ruta) / 1e6:.1f} MB", flush=True)
+
+
 def hacer(ruta_ficha):
     ficha = json.load(open(ruta_ficha, encoding="utf-8"))
     vid = ficha["id"]
     print(f"== {vid} ({ficha['composicion']})", flush=True)
+    os.makedirs(SALIDA, exist_ok=True)
+    clave = huella(ficha)
+    hecho = os.path.join(HECHOS, f"{vid}-{clave}")
+    if os.path.exists(hecho + ".mp4") and not os.environ.get("SIN_RENDER"):
+        for ext in (".mp4", ".txt"):
+            shutil.copy(hecho + ext, os.path.join(SALIDA, vid + ext))
+        with open(os.path.join(SALIDA, f"{vid}.version"), "w") as f:
+            f.write(clave)
+        print("  ya renderizado (sin cambios): no gasta nada", flush=True)
+        return "hecho"
     _, guion, inicios, fines = partir(ficha["voz"]["texto"])
     wav = voz(ficha)
     x, sr = leer_wav(wav)
@@ -217,21 +300,43 @@ def hacer(ruta_ficha):
     subprocess.run([sys.executable, os.path.join(AQUI, "musica.py"), os.path.join(gen, f"{vid}_musica.wav"), f"{dur + COLA:.1f}", str(ficha.get("musica", 7))], check=True, stdout=subprocess.DEVNULL)
     if not os.path.exists(os.path.join(PUB, "sfx", "golpe.wav")):
         subprocess.run([sys.executable, os.path.join(AQUI, "sfx.py"), os.path.join(PUB, "sfx")], check=True, stdout=subprocess.DEVNULL)
-    imagenes(ficha)
+    creditos = imagenes(ficha)
+    # descripción del post: texto de la ficha + fuentes + créditos de las fotos (nunca en el vídeo)
+    with open(os.path.join(SALIDA, f"{vid}.txt"), "w", encoding="utf-8") as f:
+        f.write(f"{ficha.get('titulo', '')}\n\n{ficha.get('descripcion', '')}\n\nFuentes: {ficha.get('fuentes', '')}\n" + "\n".join(creditos) + "\n")
     salida = os.path.join(SALIDA, f"{vid}.mp4")
     subprocess.run(["npx", "remotion", "render", "src/index.ts", ficha["composicion"], salida, f"--props={rprops}",
                     "--crf=26", "--log=error", "--concurrency=2"], cwd=REMOTION, check=True)
+    comprimir(salida, dur + COLA)
+    os.makedirs(HECHOS, exist_ok=True)
+    for viejo in glob.glob(os.path.join(HECHOS, f"{vid}-*")):
+        os.remove(viejo)
+    for ext in (".mp4", ".txt"):
+        shutil.copy(os.path.join(SALIDA, vid + ext), hecho + ext)
+    with open(os.path.join(SALIDA, f"{vid}.version"), "w") as f:
+        f.write(clave)
     print(f"  OK {salida} ({os.path.getsize(salida) / 1e6:.1f} MB, {dur:.1f} s de voz)", flush=True)
+    return "nuevo"
 
 
 if __name__ == "__main__":
     fichas = [f for a in sys.argv[1:] for f in sorted(glob.glob(a))]
-    fallos = []
+    fallos, esperan, filas = [], [], []
     for f in fichas:
         try:
-            hacer(f)
+            r = hacer(f)
+            filas.append(f"| {os.path.basename(f)} | {'✅ nuevo' if r == 'nuevo' else '✅ ya estaba' if r == 'hecho' else 'props'} |")
+        except SinCupoHoy as e:
+            print(f"  ESPERA {f}: {e}", flush=True)
+            esperan.append(f)
+            filas.append(f"| {os.path.basename(f)} | ⏳ sin cupo de voz hoy |")
         except Exception as e:  # una ficha mala no para las demás
             print(f"  FALLO {f}: {e}", flush=True)
             fallos.append(f)
+            filas.append(f"| {os.path.basename(f)} | ⚠️ {str(e)[:200]} |")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+            out.write("## Render de los formatos nuevos\n\n| Ficha | Resultado |\n|---|---|\n" + "\n".join(filas) + "\n")
+    print(f"Hechos: {len(fichas) - len(fallos) - len(esperan)} · esperan voz: {len(esperan)} · fallos: {len(fallos)}")
     if fallos:
         sys.exit(f"{len(fallos)} ficha(s) con fallo: {', '.join(fallos)}")

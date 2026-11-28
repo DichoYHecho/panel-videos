@@ -1,0 +1,61 @@
+{
+ "id": "s1_lodijo_twain",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Mark Twain? «Si lees el periódico, estás mal informado»",
+ "descripcion": "Circula por todas partes con la firma de Mark Twain, pero no está en ninguno de sus libros, cartas ni discursos. La primera vez que se le atribuye es en el año 2000, en un foro de internet.\n\n¿Te habían enviado esta frase alguna vez?\n\n#citascelebres #dichoyhecho #marktwain #frasesfalsas #periodismo",
+ "fuentes": "Quote Investigator (3 dic 2016), «If You Don't Read the Newspaper…»: primera atribución en Usenet, 2 nov 2000; no figura en la obra de Twain.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase de Mark Twain... ⟦giro⟧nunca la escribió Twain?\n\n⟦cita⟧Si no lees el periódico, estás desinformado; si lo lees, estás mal informado.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Se le atribuye por primera vez en el año ⟦anio⟧2000, en ⟦doc⟧un foro de internet.\n\n⟦autorNodo⟧Pero Twain vivió de ⟦vida0⟧1835 a ⟦vida1⟧1910: ⟦murio⟧llevaba ⟦anios⟧noventa años muerto.\n\n⟦pregunta⟧¿Te la habían mandado alguna vez?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s1_lodijo_twain.jpg",
+   "wiki": "Mark Twain"
+  }
+ ],
+ "props": {
+  "foto": "gen/s1_lodijo_twain.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s1_lodijo_twain.jpg",
+  "autor": "Mark Twain",
+  "cita": "Si no lees el periódico, estás *desinformado*; si lo lees, estás mal informado.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase de Mark Twain…",
+   "b": "nunca la escribió Twain?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 2000,
+   "doc": "foro de internet",
+   "docSub": "Usenet",
+   "nace": 1835,
+   "muere": 1910
+  },
+  "pregunta": "¿Te la habían *mandado* alguna vez?"
+ },
+ "orden": 5
+}

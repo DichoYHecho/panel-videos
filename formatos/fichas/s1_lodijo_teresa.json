@@ -1,0 +1,62 @@
+{
+ "id": "s1_lodijo_teresa",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo escribió la Madre Teresa? «Haz el bien de todos modos»",
+ "descripcion": "Los «mandamientos paradójicos» se atribuyen a la Madre Teresa, pero los escribió en 1968 un estudiante de Harvard. Ella tenía una versión colgada en un hogar de Calcuta, y de ahí viene la confusión.\n\n¿Tú también creías que era suyo?\n\n#citascelebres #dichoyhecho #madreteresa #fe #frasesfalsas",
+ "fuentes": "Quote Investigator (18 may 2012), «Do Good Anyway»; paradoxicalcommandments.com («The Silent Revolution», Harvard Student Agencies, 1968); America Magazine (3 jul 2024).",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que este texto de la Madre Teresa... ⟦giro⟧no lo escribió ella?\n\n⟦cita⟧Haz el bien de todos modos.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Lo escribió en ⟦anio⟧1968 ⟦doc⟧Kent Keith, un estudiante de Harvard de diecinueve años.\n\n⟦autorNodo⟧La Madre Teresa, que vivió de ⟦vida0⟧1910 a ⟦vida1⟧1997, ⟦murio⟧lo tenía colgado en ⟦anios⟧un hogar de Calcuta. Por eso se pensó que era suyo.\n\n⟦pregunta⟧¿Sabías que era de un estudiante?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s1_lodijo_teresa.jpg",
+   "wiki": "Mother Teresa"
+  }
+ ],
+ "props": {
+  "foto": "gen/s1_lodijo_teresa.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s1_lodijo_teresa.jpg",
+  "autor": "Madre Teresa de Calcuta",
+  "cita": "Haz el *bien* de todos modos.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que este texto de la Madre Teresa…",
+   "b": "no lo escribió ella?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1968,
+   "doc": "Kent M. Keith",
+   "docSub": "estudiante de Harvard, 19 años",
+   "nace": 1910,
+   "muere": 1997,
+   "etiqueta": "lo colgó en Calcuta"
+  },
+  "pregunta": "¿Sabías que era de un *estudiante*?"
+ },
+ "orden": 6
+}

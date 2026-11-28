@@ -1,0 +1,123 @@
+"""Fase 3.4 (28 nov 2026): sube a la base «Formatos DyH» (tabla «Vídeos») los vídeos que acaba de renderizar
+formatos.py, para que Adrià los revise en el Kanban y los pase a «Aprobado». No publica nada.
+
+- Una fila por ficha (campo «Nombre» = id). Si ya existe y está «Por Revisar», cambia el vídeo solo si cambió el
+  render (campo «Versión»). Si está «Aprobado», «Publicado» o «Descartado», no la toca.
+- «Publicar el»: INICIO + (orden − 1) días, a la hora de su formato (HORAS). Se puede cambiar a mano en Airtable.
+- El vídeo se sube con la API de adjuntos de Airtable (máx. 5 MB; formatos.py ya lo deja por debajo).
+Llamadas: 1 para leer + 2-3 por vídeo nuevo. Secret: AIRTABLE_TOKEN_FORMATOS. SOLO_MIRAR=1: solo dice qué haría."""
+import base64, glob, json, os, sys, urllib.parse
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import requests
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(AQUI)
+BASE, TABLA = "appvmfWCVMC1oQyiI", "Vídeos"
+TOKEN = os.environ.get("AIRTABLE_TOKEN_FORMATOS", "")
+SOLO_MIRAR = os.environ.get("SOLO_MIRAR") == "1"
+MADRID = ZoneInfo("Europe/Madrid")
+# Primer día de publicación de los formatos nuevos y hora (Madrid) de cada uno. Los Shorts de siempre salen a las
+# 20:00 y 02:00; estos se reparten entre medias (público mayoritario en América).
+INICIO = os.environ.get("INICIO") or "2026-12-02"
+HORAS = {"El origen": (17, 0), "¿Lo dijo o no lo dijo?": (23, 0), "Autor contra autor": (5, 0)}
+POR_COMPOSICION = {"LoDijo": "¿Lo dijo o no lo dijo?", "ContraAutor": "Autor contra autor", "Origen": "El origen"}
+URL = f"https://api.airtable.com/v0/{BASE}/{urllib.parse.quote(TABLA)}"
+
+
+def h():
+    return {"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"}
+
+
+def filas():
+    out, offset = {}, None
+    while True:
+        q = {"pageSize": 100, "fields[]": ["Nombre", "Estado", "Versión"]}
+        if offset:
+            q["offset"] = offset
+        d = requests.get(URL, headers=h(), params=q, timeout=60).json()
+        if "error" in d:
+            sys.exit(f"Airtable: {d['error']}")
+        out.update({r["fields"].get("Nombre"): r for r in d["records"]})
+        offset = d.get("offset")
+        if not offset:
+            return out
+
+
+def cuando(formato, orden):
+    hh, mm = HORAS[formato]
+    dia = datetime.fromisoformat(INICIO).replace(hour=hh, minute=mm, tzinfo=MADRID) + timedelta(days=orden - 1)
+    if hh < 12:  # las de madrugada van con el día anterior (05:00 del día siguiente)
+        dia += timedelta(days=1)
+    return dia.isoformat()
+
+
+def subir_adjunto(rec_id, ruta):
+    with open(ruta, "rb") as f:
+        datos = base64.b64encode(f.read()).decode()
+    r = requests.post(f"https://content.airtable.com/v0/{BASE}/{rec_id}/{urllib.parse.quote('Vídeo')}/uploadAttachment",
+                      headers=h(), timeout=300, json={"contentType": "video/mp4", "file": datos, "filename": os.path.basename(ruta)})
+    if r.status_code >= 400:
+        raise RuntimeError(f"adjunto: {r.status_code} {r.text[:200]}")
+
+
+def main():
+    if not TOKEN:
+        print("Falta el secret AIRTABLE_TOKEN_FORMATOS: los vídeos se quedan solo como artefacto de GitHub.")
+        return
+    hechos = sorted(glob.glob(os.path.join(RAIZ, "salida", "*.mp4")))
+    if not hechos:
+        print("No hay vídeos nuevos.")
+        return
+    existentes = filas()
+    resumen = []
+    for mp4 in hechos:
+        vid = os.path.basename(mp4)[:-4]
+        ruta_ficha = os.path.join(RAIZ, "formatos", "fichas", vid + ".json")
+        if not os.path.exists(ruta_ficha):
+            continue
+        ficha = json.load(open(ruta_ficha, encoding="utf-8"))
+        version = open(mp4[:-4] + ".version").read().strip() if os.path.exists(mp4[:-4] + ".version") else ""
+        txt = open(mp4[:-4] + ".txt", encoding="utf-8").read() if os.path.exists(mp4[:-4] + ".txt") else ""
+        formato = ficha.get("formato") or POR_COMPOSICION[ficha["composicion"]]
+        titulo, _, resto = txt.partition("\n\n")
+        campos = {
+            "Nombre": vid, "Formato": formato, "Título": (ficha.get("titulo") or titulo)[:100],
+            "Descripción": resto.strip()[:2200], "Fuentes": ficha.get("fuentes", ""), "Orden": ficha.get("orden"),
+            "Ficha": json.dumps(ficha, ensure_ascii=False)[:90000],
+        }
+        r = existentes.get(vid)
+        estado = (r or {}).get("fields", {}).get("Estado")
+        if r and estado != "Por Revisar":
+            resumen.append(f"| {vid} | no se toca ({estado}) |")
+            continue
+        if r and version and r["fields"].get("Versión") == version:
+            resumen.append(f"| {vid} | ya estaba en Airtable |")
+            continue
+        if SOLO_MIRAR:
+            resumen.append(f"| {vid} | (solo mirar) se {'cambiaría el vídeo' if r else 'crearía'} |")
+            continue
+        try:
+            if r:
+                rec_id = r["id"]
+                requests.patch(URL, headers=h(), timeout=60, json={"records": [{"id": rec_id, "fields": {**campos, "Vídeo": [], "Versión": version}}]}).raise_for_status()
+            else:
+                campos.update({"Estado": "Por Revisar", "Versión": version, "Publicar el": cuando(formato, ficha.get("orden") or 1)})
+                d = requests.post(URL, headers=h(), timeout=60, json={"records": [{"fields": campos}], "typecast": True})
+                d.raise_for_status()
+                rec_id = d.json()["records"][0]["id"]
+            subir_adjunto(rec_id, mp4)
+            resumen.append(f"| {vid} | ✅ {'vídeo cambiado' if r else 'creado'} ({os.path.getsize(mp4) / 1e6:.1f} MB) |")
+        except Exception as e:
+            resumen.append(f"| {vid} | ⚠️ {str(e)[:200]} |")
+    print("\n".join(resumen))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+            out.write("\n## Subida a Airtable (Formatos DyH)\n\n| Vídeo | Resultado |\n|---|---|\n" + "\n".join(resumen) + "\n")
+    if any("⚠️" in x for x in resumen):
+        sys.exit("Algún vídeo no se ha podido subir a Airtable.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,67 @@
+{
+ "id": "s1_contra_soledad",
+ "composicion": "ContraAutor",
+ "formato": "Autor contra autor",
+ "titulo": "Aristóteles contra Pascal: ¿necesitamos a los demás o saber estar solos?",
+ "descripcion": "Aristóteles decía que quien no necesita a nadie es una bestia o un dios. Pascal, que nuestra desgracia es no saber estar tranquilos a solas en una habitación.\n\n¿Con cuál te quedas: 1 o 2?\n\n#citascelebres #dichoyhecho #aristoteles #pascal #soledad",
+ "fuentes": "Aristóteles, «Política», I, 2, 1253a («ἢ θηρίον ἢ θεός»), traducción fiel. Blaise Pascal, «Pensamientos», fragmento 139 (Brunschvicg) / 136 (Lafuma): «tout le malheur des hommes vient d'une seule chose, qui est de ne savoir pas demeurer en repos dans une chambre».",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator presenting a friendly debate. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue and a clear one-second pause before the second part. Introduce each author briefly, pause, then read each quote slowly and with feeling, like reading it aloud for the first time. End with a warm, inviting question.",
+  "texto": "¿Sabías que dos grandes pensadores... ⟦giroB⟧no se ponen de acuerdo sobre la soledad?\n\n⟦nombreA⟧Aristóteles escribió:\n\n⟦citaA⟧Quien no puede vivir en sociedad, o no la necesita, es una bestia o un dios.⟦/citaA⟧\n\n⟦nombreB⟧Pascal, en cambio, veía el problema en no saber estar solos:\n\n⟦citaB⟧Toda la desgracia de los hombres viene de no saber quedarse tranquilos en una habitación.⟦/citaB⟧\n\n⟦pregunta⟧¿Y tú con quién estás? Te leo en comentarios."
+ },
+ "musica": 9,
+ "imagenes": [
+  {
+   "destino": "gen/s1_contra_soledad_a.jpg",
+   "wiki": "Aristotle"
+  },
+  {
+   "destino": "gen/s1_contra_soledad_b.jpg",
+   "wiki": "Blaise Pascal"
+  }
+ ],
+ "props": {
+  "tema": "La soledad",
+  "a": {
+   "nombre": "Aristóteles",
+   "foto": "gen/s1_contra_soledad_a.jpg",
+   "foco": [
+    0.5,
+    0.35
+   ],
+   "epoca": "Grecia · s. IV a. C.",
+   "cita": "Quien no puede vivir en sociedad, o no la necesita, es una *bestia* o un dios.",
+   "citaIdx": "@citaA.idx"
+  },
+  "b": {
+   "nombre": "Pascal",
+   "foto": "gen/s1_contra_soledad_b.jpg",
+   "foco": [
+    0.5,
+    0.3
+   ],
+   "epoca": "Francia · s. XVII",
+   "cita": "Toda la desgracia de los hombres viene de no saber quedarse *tranquilos* en una habitación.",
+   "citaIdx": "@citaB.idx"
+  },
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "¿Sabías que dos grandes pensadores…",
+   "b": "no se ponen de acuerdo sobre la soledad?",
+   "tB": "@giroB"
+  },
+  "t": {
+   "vs": "@nombreA-0.85",
+   "nombreA": "@nombreA",
+   "citaA": "@citaA",
+   "nombreB": "@nombreB",
+   "citaB": "@citaB",
+   "pregunta": "@pregunta"
+  },
+  "pregunta": "¿Y tú con quién estás?",
+  "cierre": "Te leo en comentarios"
+ },
+ "orden": 5
+}

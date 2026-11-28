@@ -1,0 +1,94 @@
+{
+ "id": "s1_origen_descartes",
+ "composicion": "Origen",
+ "formato": "El origen",
+ "titulo": "«Pienso, luego existo» se escribió primero en francés",
+ "descripcion": "La frase más famosa de la filosofía no nació en latín. Descartes la escribió en francés en el «Discurso del método» (1637), y el «cogito, ergo sum» llegó siete años después.\n\n¿Cuál te gusta más? Escribe 1 o 2.\n\n#citascelebres #dichoyhecho #descartes #filosofia #frasescelebres",
+ "fuentes": "René Descartes, «Discurso del método», Leiden, Jan Maire, 1637, cuarta parte («je pense, donc je suis»); «Principia philosophiae» (1644), parte I, § 7 («ego cogito, ergo sum»).",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising piece of history. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue, with a clear one-second pause before the second part. Tell the story like a curious friend, at a lively but clear pace, with short pauses between ideas. Pause, then end with a warm, open question.",
+  "texto": "¿Sabías que «Pienso, luego existo» Descartes no lo escribió en latín... ⟦giroB⟧sino en francés?\n\n⟦mapa⟧En ⟦hace⟧mil seiscientos treinta y siete, en ⟦pin⟧Leiden, en Holanda, ⟦obj⟧Descartes publica el Discurso del método.\n\n⟦frase⟧Allí escribe en francés: «je pense, donc je suis».\n\n⟦linea⟧La famosa versión en latín, ⟦h2⟧«cogito, ergo sum», llega siete años después, en otro libro.\n\n⟦pregunta⟧¿Cuál te gusta más?"
+ },
+ "musica": 7,
+ "props": {
+  "expresion": "Pienso, luego existo",
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "Descartes no lo escribió en latín…",
+   "b": "sino en francés?",
+   "tB": "@giroB"
+  },
+  "escenas": [
+   {
+    "tipo": "mapa",
+    "t": "@mapa",
+    "tPin": "@pin",
+    "hace": "Año 1637",
+    "tHace": "@hace",
+    "mapa": {
+     "paisId": "528",
+     "pais": "Países Bajos",
+     "bandera": "nl",
+     "margen": 2.6,
+     "lugar": {
+      "nombre": "Leiden",
+      "lon": 4.49,
+      "lat": 52.16
+     },
+     "vecinos": {
+      "056": "Bélgica",
+      "276": "Alemania"
+     },
+     "mares": [
+      {
+       "nombre": "Mar del Norte",
+       "lon": 3.2,
+       "lat": 53.6
+      }
+     ]
+    },
+    "objeto": {
+     "icono": "libro",
+     "rotulo": "Discurso del método",
+     "t": "@obj"
+    }
+   },
+   {
+    "tipo": "frase",
+    "t": "@frase",
+    "rotulo": "En francés",
+    "frase": "Je pense, donc je suis",
+    "sub": "«Pienso, luego existo»"
+   },
+   {
+    "tipo": "linea",
+    "t": "@linea",
+    "hitos": [
+     {
+      "titulo": "1637",
+      "sub": "Discurso del método",
+      "icono": "libro",
+      "frase": "je pense, donc je suis",
+      "t": "@linea"
+     },
+     {
+      "titulo": "1644",
+      "sub": "Principios de la filosofía",
+      "icono": "pergamino",
+      "frase": "cogito, ergo sum",
+      "t": "@h2"
+     }
+    ]
+   }
+  ],
+  "tPregunta": "@pregunta",
+  "pregunta": "¿Cuál te gusta más?",
+  "opciones": [
+   "Je pense, donc je suis",
+   "Cogito, ergo sum"
+  ]
+ },
+ "orden": 7
+}

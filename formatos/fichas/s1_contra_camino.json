@@ -1,0 +1,67 @@
+{
+ "id": "s1_contra_camino",
+ "composicion": "ContraAutor",
+ "formato": "Autor contra autor",
+ "titulo": "Machado contra la Biblia: ¿el camino lo hacemos nosotros?",
+ "descripcion": "Para Machado, no hay camino: se hace al andar. Para el libro de los Proverbios, el hombre piensa su camino, pero es Dios quien endereza sus pasos.\n\n¿Con cuál te quedas: 1 o 2?\n\n#citascelebres #dichoyhecho #antoniomachado #biblia #vida",
+ "fuentes": "Antonio Machado, «Proverbios y cantares», en «Campos de Castilla» (1912). Proverbios 16, 9 (Reina-Valera 1960).",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator presenting a friendly debate. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue and a clear one-second pause before the second part. Introduce each author briefly, pause, then read each quote slowly and with feeling, like reading it aloud for the first time. End with a warm, inviting question.",
+  "texto": "¿Sabías que dos de las frases más bonitas sobre el camino de la vida... ⟦giroB⟧dicen justo lo contrario?\n\n⟦nombreA⟧Antonio Machado escribió:\n\n⟦citaA⟧Caminante, no hay camino, se hace camino al andar.⟦/citaA⟧\n\n⟦nombreB⟧La Biblia, en cambio, dice en los Proverbios:\n\n⟦citaB⟧El corazón del hombre piensa su camino; mas Jehová endereza sus pasos.⟦/citaB⟧\n\n⟦pregunta⟧¿Y tú qué crees? Te leo en comentarios."
+ },
+ "musica": 9,
+ "imagenes": [
+  {
+   "destino": "gen/s1_contra_camino_a.jpg",
+   "wiki": "Antonio Machado"
+  },
+  {
+   "destino": "gen/s1_contra_camino_b.jpg",
+   "wiki": "Book of Proverbs"
+  }
+ ],
+ "props": {
+  "tema": "El camino",
+  "a": {
+   "nombre": "Machado",
+   "foto": "gen/s1_contra_camino_a.jpg",
+   "foco": [
+    0.5,
+    0.3
+   ],
+   "epoca": "España · s. XX",
+   "cita": "Caminante, no hay camino, se hace camino al *andar*.",
+   "citaIdx": "@citaA.idx"
+  },
+  "b": {
+   "nombre": "La Biblia",
+   "foto": "gen/s1_contra_camino_b.jpg",
+   "foco": [
+    0.5,
+    0.4
+   ],
+   "epoca": "Libro de los Proverbios",
+   "cita": "El corazón del hombre piensa su camino; mas Jehová *endereza* sus pasos.",
+   "citaIdx": "@citaB.idx"
+  },
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "¿Sabías que dos de las frases más bonitas sobre el camino de la vida…",
+   "b": "dicen justo lo contrario?",
+   "tB": "@giroB"
+  },
+  "t": {
+   "vs": "@nombreA-0.85",
+   "nombreA": "@nombreA",
+   "citaA": "@citaA",
+   "nombreB": "@nombreB",
+   "citaB": "@citaB",
+   "pregunta": "@pregunta"
+  },
+  "pregunta": "¿Y tú qué crees?",
+  "cierre": "Te leo en comentarios"
+ },
+ "orden": 4
+}

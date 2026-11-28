@@ -24,7 +24,8 @@ export type DatosLoDijo = {
 	gancho: {a: string; b: string; tB: number}; // «¿Sabías que esta frase de Einstein…» / «…nunca la dijo Einstein?»
 	// tiempos (s) medidos sobre la voz: cuándo empieza cada idea; la cámara del esquema los sigue
 	t: {cita: number; veredicto: number; origen: number; anio: number; doc: number; autorNodo: number; vida0: number; vida1: number; murio: number; anios: number; pregunta: number};
-	origen: {anio: number; doc: string; docSub: string; nace: number; muere: number};
+	// si la frase apareció en vida del autor (anio < muere), no hay hueco rojo y la etiqueta la da `etiqueta`
+	origen: {anio: number; doc: string; docSub: string; nace: number; muere: number; etiqueta?: string};
 	pregunta: string; // con *palabra clave*
 };
 
@@ -133,7 +134,8 @@ const EscenaOrigen: React.FC<{d: DatosLoDijo; t: number}> = ({d, t}) => {
 	const O = d.origen;
 	// eje de años del lienzo
 	const y0 = Math.floor((O.nace - 10) / 10) * 10;
-	const y1 = Math.ceil((O.anio + 10) / 10) * 10;
+	const enVida = O.anio <= O.muere;
+	const y1 = Math.ceil((Math.max(O.anio, O.muere) + 10) / 10) * 10;
 	const X = (a: number) => 90 + ((a - y0) / (y1 - y0)) * 900;
 	const EJE = 1180;
 	const doc = {x: Math.min(X(O.anio), 800), y: 760};
@@ -188,7 +190,7 @@ const EscenaOrigen: React.FC<{d: DatosLoDijo; t: number}> = ({d, t}) => {
 					{texto(O.muere, X(O.muere), EJE + 78, 44, '#fff', rampa(t, T.vida1 - 0.1, 0.3))}
 					{texto('vida', (X(O.nace) + X(O.muere)) / 2, EJE - 36, 30, 'rgba(255,255,255,0.6)', vida, 700)}
 					{/* hueco entre la muerte y la frase */}
-					<line x1={X(O.muere)} y1={EJE} x2={lerp(X(O.muere), X(O.anio), eHueco)} y2={EJE} opacity={eHueco > 0.01 ? 1 : 0} stroke={ROJO} strokeWidth={8} strokeDasharray="10 12" strokeLinecap="round" />
+					<line x1={X(O.muere)} y1={EJE} x2={lerp(X(O.muere), X(O.anio), eHueco)} y2={EJE} opacity={eHueco > 0.01 && !enVida ? 1 : 0} stroke={ROJO} strokeWidth={8} strokeDasharray="10 12" strokeLinecap="round" />
 					<circle cx={X(O.anio)} cy={EJE} r={16 * eEje} fill={AMARILLO} stroke="#111" strokeWidth={3} />
 					{texto(O.anio, X(O.anio), EJE + 78, 44, AMARILLO, eEje)}
 				</svg>
@@ -218,9 +220,9 @@ const EscenaOrigen: React.FC<{d: DatosLoDijo; t: number}> = ({d, t}) => {
 				</div>
 
 				{/* años de diferencia, sobre el hueco rojo */}
-				<div style={{position: 'absolute', left: (X(O.muere) + X(O.anio)) / 2 - 160, top: EJE - 150, width: 320, textAlign: 'center', opacity: Math.min(eAnios * 1.6, 1), transform: `scale(${0.6 + 0.4 * eAnios})`}}>
+				<div style={{position: 'absolute', left: (enVida ? X(O.anio) : (X(O.muere) + X(O.anio)) / 2) - 200, top: EJE - (enVida ? 200 : 150), width: 400, textAlign: 'center', opacity: Math.min(eAnios * 1.6, 1), transform: `scale(${0.6 + 0.4 * eAnios})`}}>
 					<span style={{display: 'inline-block', background: ROJO, color: '#fff', fontFamily: INTER, fontWeight: 900, fontSize: 44, padding: '10px 26px', borderRadius: 50, whiteSpace: 'nowrap'}}>
-						{O.anio - O.muere} años después
+						{O.etiqueta ?? `${O.anio - O.muere} años después`}
 					</span>
 				</div>
 			</div>

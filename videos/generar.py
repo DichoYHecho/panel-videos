@@ -48,7 +48,29 @@ FORMATO = (os.environ.get("FORMATO") or "clasico").strip().lower()
 # NO se rehacen todavía: se rehará todo junto cuando entren el gancho «¿Sabías que…?» y los motion graphics, para no
 # gastar la voz dos veces (decisión de Adrià, 27 nov).
 MARCA = "-quiz" if FORMATO == "quiz" else "-v2"
+# 28 nov 2026: FORMATO=mixto → frase célebre (clásico) y quiz ALTERNADOS por orden de creación, para que Make
+# (que publica la aprobada más antigua a las 20:00 y a las 02:00) saque 1 de cada al día. Los vídeos ya hechos
+# conservan su formato; FORMATO y MARCA se fijan para cada publicación antes de hacer su vídeo.
+MIXTO = FORMATO == "mixto"
+if MIXTO:
+    FORMATO, MARCA = "clasico", "-v2"
 BANCO = []  # formato quiz: [(Autor, título Wikipedia)] de toda la tabla Citas (de ahí salen las opciones falsas)
+FORMATOS = {}  # formato mixto: {rec_id: 'quiz' | 'clasico'}
+
+
+def formato_de_cada(regs):
+    """{rec_id: 'quiz' | 'clasico'}: el de su vídeo si ya lo tiene; si no, el contrario de la anterior."""
+    out, ultimo = {}, "quiz"
+    for r in regs:  # ya vienen por «Fecha de Creación»
+        nombres = " ".join(a.get("filename") or "" for a in r["fields"].get(CAMPO_VIDEO) or [])
+        f = "quiz" if "-quiz.mp4" in nombres else "clasico" if "-v2.mp4" in nombres else ("clasico" if ultimo == "quiz" else "quiz")
+        out[r["id"]] = ultimo = f
+    return out
+
+
+def fijar_formato(f):
+    global FORMATO, MARCA
+    FORMATO, MARCA = f, ("-quiz" if f == "quiz" else "-v2")
 
 
 # ---------- Airtable ----------
@@ -381,25 +403,33 @@ def main():
             print(f"Títulos de YouTube añadidos a {len(sin_titulo)} vídeo(s) ya hechos.")
         pendientes = [(r["id"], r["fields"]) for r in regs if not r["fields"].get(CAMPO_VIDEO) and r["fields"].get("Frase")]
         # Fase V2: los vídeos con la voz de antes se rehacen, después de los que no tienen vídeo
+        marcas = ("-quiz.mp4", "-v2.mp4") if MIXTO else (MARCA + ".mp4",)
         rehacer = [(r["id"], r["fields"]) for r in regs if REHACER and r["fields"].get("Frase") and r["fields"].get(CAMPO_VIDEO)
-                   and not any(MARCA + ".mp4" in (a.get("filename") or "") for a in r["fields"][CAMPO_VIDEO])]
+                   and not any(m in (a.get("filename") or "") for a in r["fields"][CAMPO_VIDEO] for m in marcas)]
+        FORMATOS.update(formato_de_cada(regs) if MIXTO else {})
+        if MIXTO:
+            print("Formato mixto: " + ", ".join(f"{p.get('Autor', '?')}={FORMATOS[i]}" for i, p in pendientes + rehacer))
         print(f"Publicaciones sin vídeo: {len(pendientes)}; con la voz de antes: {len(rehacer)}. "
               f"Se harán como mucho {LIMITE}.")
         # primero las aprobadas que esperan su quiz (24 nov 2026): son las siguientes en publicarse
         rehacer.sort(key=lambda x: x[1].get("Estado") != "Aprobado (falta quiz)")
         pendientes += rehacer
         citas = listar(T_CITAS, ["Cita", "Autor", "Wikipedia", "Fuente", "Foto manual"]) if pendientes else []
-        if FORMATO == "quiz":
+        if FORMATO == "quiz" or MIXTO:
             BANCO[:] = list(dict.fromkeys((c["fields"].get("Autor", "").strip(), c["fields"].get("Wikipedia"))
                                           for c in citas if c["fields"].get("Wikipedia")))
             print(f"Formato quiz: {len(BANCO)} autores en el banco para las opciones.")
 
-    if FORMATO == "quiz" and not PRUEBA and pendientes:
+    if (FORMATO == "quiz" or MIXTO) and not PRUEBA and pendientes:
         # 1.ª pasada (24 nov 2026): se preparan los Shorts sin pedir la voz, apuntando sus textos; luego se piden
         # varios Shorts en cada petición a Gemini (tts.precargar_quiz) y la 2.ª pasada (la normal) los encuentra en caché.
         import tts
         tts.DIFERIR = []
         for rec_id, pub in pendientes[:LIMITE]:
+            if MIXTO:
+                if FORMATOS.get(rec_id) != "quiz":
+                    continue
+                fijar_formato("quiz")
             try:
                 cita = buscar_cita(pub, citas)
                 if cita is not None:
@@ -417,6 +447,8 @@ def main():
         if hechos >= LIMITE or len(_agotados) >= len(MODELOS): break  # sin cupo de voz: otro día
         autor = pub.get("Autor", "?")
         t0 = time.time()
+        if MIXTO:
+            fijar_formato(FORMATOS.get(rec_id, "clasico"))
         try:
             cita = pub if PRUEBA else buscar_cita(pub, citas)
             if cita is None:

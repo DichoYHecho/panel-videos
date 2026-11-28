@@ -1,0 +1,62 @@
+{
+ "id": "s1_lodijo_francisco",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿La escribió San Francisco? «Señor, hazme un instrumento de tu paz»",
+ "descripcion": "La oración por la paz se reza en todo el mundo como si fuera de San Francisco de Asís, pero su primera aparición es de 1912, en una revista francesa y sin firma. Eso no le quita nada de su belleza.\n\n¿La rezas o la conocías?\n\n#citascelebres #dichoyhecho #sanfranciscodeasis #fe #oracion",
+ "fuentes": "Quote Investigator (22 dic 2011), «Prayer of Saint Francis»; Franciscan Archive. «La Clochette», n.º 12, diciembre de 1912.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que la famosa oración de San Francisco... ⟦giro⟧no la escribió San Francisco?\n\n⟦cita⟧Señor, hazme un instrumento de tu paz.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Aparece por primera vez en ⟦anio⟧1912, sin firma, en ⟦doc⟧una pequeña revista católica francesa, La Clochette.\n\n⟦autorNodo⟧Pero San Francisco vivió de ⟦vida0⟧1182 a ⟦vida1⟧1226: ⟦murio⟧murió casi ⟦anios⟧setecientos años antes.\n\n⟦pregunta⟧¿Sigue siendo igual de bonita para ti?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s1_lodijo_francisco.jpg",
+   "wiki": "Francis of Assisi"
+  }
+ ],
+ "props": {
+  "foto": "gen/s1_lodijo_francisco.jpg",
+  "foco": [
+   0.5,
+   0.35
+  ],
+  "fotoNodo": "gen/s1_lodijo_francisco.jpg",
+  "autor": "San Francisco de Asís",
+  "cita": "Señor, hazme un instrumento de tu *paz*.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que la famosa oración de San Francisco…",
+   "b": "no la escribió San Francisco?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1912,
+   "doc": "La Clochette",
+   "docSub": "revista católica francesa",
+   "nace": 1182,
+   "muere": 1226,
+   "etiqueta": "casi 700 años después"
+  },
+  "pregunta": "¿Sigue siendo igual de *bonita* para ti?"
+ },
+ "orden": 2
+}

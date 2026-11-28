@@ -156,5 +156,18 @@ export const BanderaIrak: React.FC = () => (
 	</svg>
 );
 
-/** Banderas dibujadas en SVG (sin descargas). Para producción: un juego completo con licencia libre. */
-export const BANDERAS: Record<string, React.FC> = {iq: BanderaIrak};
+/** Banderas de tres franjas (dibujos geométricos, sin derechos). `vertical`: franjas de izquierda a derecha. */
+const tricolor = (c: [string, string, string], vertical: boolean): React.FC => () => (
+	<svg viewBox="0 0 900 600" width="100%" height="100%" preserveAspectRatio="none">
+		{c.map((color, i) => (vertical ? <rect key={i} x={i * 300} width={300} height={600} fill={color} /> : <rect key={i} y={i * 200} width={900} height={200} fill={color} />))}
+	</svg>
+);
+
+/** Banderas dibujadas en SVG (sin descargas). Se añaden según las pida cada vídeo. */
+export const BANDERAS: Record<string, React.FC> = {
+	iq: BanderaIrak,
+	it: tricolor(['#009246', '#FFFFFF', '#CE2B37'], true),
+	fr: tricolor(['#002395', '#FFFFFF', '#ED2939'], true),
+	nl: tricolor(['#AE1C28', '#FFFFFF', '#21468B'], false),
+	de: tricolor(['#000000', '#DD0000', '#FFCE00'], false),
+};

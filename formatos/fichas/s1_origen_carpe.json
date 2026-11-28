@@ -1,0 +1,63 @@
+{
+ "id": "s1_origen_carpe",
+ "composicion": "Origen",
+ "formato": "El origen",
+ "titulo": "«Carpe diem» tiene una segunda parte que casi nadie conoce",
+ "descripcion": "Horacio no se quedó en «carpe diem». El verso completo dice «aprovecha el día y fíate lo menos posible del mañana». No era una invitación a hacer locuras, sino a no dejar la vida para después.\n\n¿Y tú? Escribe 1 o 2.\n\n#citascelebres #dichoyhecho #carpediem #horacio #vida",
+ "fuentes": "Horacio, «Odas», I, 11, a Leucónoe (libros I-III, hacia el 23 a. C.): «carpe diem, quam minimum credula postero».",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising piece of history. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue, with a clear one-second pause before the second part. Tell the story like a curious friend, at a lively but clear pace, with short pauses between ideas. Pause, then end with a warm, open question.",
+  "texto": "¿Sabías que «Carpe diem» tiene una segunda parte... ⟦giroB⟧que casi nadie conoce?\n\n⟦frase⟧Lo escribió el poeta romano Horacio, hacia el año veintitrés antes de Cristo, en una oda dedicada a Leucónoe.\n\n⟦frase2⟧El verso completo dice: «carpe diem, quam minimum credula postero». ⟦sub2⟧Es decir: aprovecha el día y fíate lo menos posible del mañana.\n\n⟦pictos⟧No hablaba de hacer locuras, ⟦pb⟧sino de no dejar la vida para después.\n\n⟦pregunta⟧¿Y tú, cómo vives?"
+ },
+ "musica": 7,
+ "props": {
+  "expresion": "Carpe diem",
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "tiene una segunda parte…",
+   "b": "que casi nadie conoce?",
+   "tB": "@giroB"
+  },
+  "escenas": [
+   {
+    "tipo": "frase",
+    "t": "@frase",
+    "rotulo": "Horacio · hacia el 23 a. C.",
+    "frase": "Carpe diem",
+    "sub": "«Aprovecha el día»"
+   },
+   {
+    "tipo": "frase",
+    "t": "@frase2",
+    "rotulo": "El verso completo",
+    "frase": "Carpe diem, quam minimum credula postero",
+    "sub": "…y fíate lo menos posible del mañana",
+    "tSub": "@sub2"
+   },
+   {
+    "tipo": "pictos",
+    "t": "@pictos",
+    "a": {
+     "icono": "reloj",
+     "txt": "no dejarlo para mañana…",
+     "t": "@pictos",
+     "tachar": true
+    },
+    "b": {
+     "icono": "sol",
+     "txt": "…vivir el hoy",
+     "t": "@pb"
+    }
+   }
+  ],
+  "tPregunta": "@pregunta",
+  "pregunta": "¿Y tú, cómo vives?",
+  "opciones": [
+   "Aprovecho el hoy",
+   "Pienso en el mañana"
+  ]
+ },
+ "orden": 3
+}

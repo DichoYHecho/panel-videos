@@ -1,0 +1,65 @@
+{
+ "id": "s1_contra_muerte",
+ "composicion": "ContraAutor",
+ "formato": "Autor contra autor",
+ "titulo": "Epicuro contra Quevedo: ¿la muerte es el final?",
+ "descripcion": "Para Epicuro, la muerte no es nada para nosotros: cuando ella está, nosotros ya no. Para Quevedo, el amor sobrevive incluso a la muerte: «polvo serán, mas polvo enamorado».\n\n¿Con cuál te quedas: 1 o 2?\n\n#citascelebres #dichoyhecho #quevedo #epicuro #muerte",
+ "fuentes": "Epicuro, «Carta a Meneceo» (en Diógenes Laercio, X, 125), traducción fiel. Francisco de Quevedo, soneto «Amor constante más allá de la muerte».",
+ "voz": {
+  "nombre": "Koda",
+  "semilla": "proto/contra_muerte_v1.wav",
+  "estilo": "Warm documentary narrator presenting a friendly debate. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue and a clear one-second pause before 'dicen justo lo contrario'. Introduce each author briefly, pause, then read each quote slowly and with feeling, like reading it aloud for the first time. The first quote is calm and rational; the second one is tender and passionate. End with a warm, inviting question.",
+  "texto": "¿Sabías que dos de las frases más famosas sobre la muerte... ⟦giroB⟧dicen justo lo contrario?\n\n⟦nombreA⟧Epicuro escribió:\n\n⟦citaA⟧Mientras existimos, la muerte no está; y cuando llega la muerte, ya no existimos.⟦/citaA⟧\n\n⟦nombreB⟧Quevedo, en cambio, creía que el amor sobrevive a la muerte:\n\n⟦citaB⟧Polvo serán, mas polvo enamorado.⟦/citaB⟧\n\n⟦pregunta⟧¿Y tú con quién estás? Te leo en comentarios."
+ },
+ "musica": 9,
+ "imagenes": [
+  {
+   "destino": "gen/s1_contra_muerte_a.jpg",
+   "commons": "File:Epicurus bust2.jpg"
+  }
+ ],
+ "props": {
+  "tema": "La muerte",
+  "a": {
+   "nombre": "Epicuro",
+   "foto": "gen/s1_contra_muerte_a.jpg",
+   "foco": [
+    0.5,
+    0.35
+   ],
+   "epoca": "Grecia · s. III a. C.",
+   "cita": "Mientras existimos, la *muerte* no está; y cuando llega la *muerte*, ya no existimos.",
+   "citaIdx": "@citaA.idx"
+  },
+  "b": {
+   "nombre": "Quevedo",
+   "foto": "proto/quevedo_sin_rotulo.jpg",
+   "foco": [
+    0.44,
+    0.38
+   ],
+   "epoca": "España · s. XVII",
+   "cita": "Polvo serán, mas polvo *enamorado*.",
+   "citaIdx": "@citaB.idx",
+   "desfase": 0.25
+  },
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "¿Sabías que dos de las frases más famosas sobre la muerte…",
+   "b": "dicen justo lo contrario?",
+   "tB": "@giroB"
+  },
+  "t": {
+   "vs": "@nombreA-0.85",
+   "nombreA": "@nombreA",
+   "citaA": "@citaA",
+   "nombreB": "@nombreB",
+   "citaB": "@citaB",
+   "pregunta": "@pregunta"
+  },
+  "pregunta": "¿Y tú con quién estás?",
+  "cierre": "Te leo en comentarios"
+ },
+ "orden": 1
+}
