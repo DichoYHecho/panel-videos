@@ -35,7 +35,7 @@ def h():
 def filas():
     out, offset = {}, None
     while True:
-        q = {"pageSize": 100, "fields[]": ["Nombre", "Estado", "Versión", "Miniatura"]}
+        q = {"pageSize": 100, "fields[]": ["Nombre", "Estado", "Versión", "Miniatura", "Comentario"]}
         if offset:
             q["offset"] = offset
         d = requests.get(URL, headers=h(), params=q, timeout=60).json()
@@ -69,11 +69,22 @@ def main():
         print("Falta el secret AIRTABLE_TOKEN_FORMATOS: los vídeos se quedan solo como artefacto de GitHub.")
         return
     hechos = sorted(glob.glob(os.path.join(RAIZ, "salida", "*.mp4")))
-    if not hechos:
-        print("No hay vídeos nuevos.")
-        return
     existentes = filas()
     resumen = []
+    # 28 nov 2026: comentario propio de YouTube (formatos/comentarios.json, aparte de las fichas para no rehacer vídeos).
+    # Solo se rellena si está vacío: lo que Adrià escriba o corrija en Airtable no se pisa.
+    comentarios = json.load(open(os.path.join(RAIZ, "formatos", "comentarios.json"), encoding="utf-8"))
+    for vid, r in existentes.items():
+        texto = comentarios.get(vid or "")
+        if texto and not r["fields"].get("Comentario") and not SOLO_MIRAR:
+            try:
+                requests.patch(URL, headers=h(), timeout=60, json={"records": [{"id": r["id"], "fields": {"Comentario": texto[:500]}}]}).raise_for_status()
+                r["fields"]["Comentario"] = texto
+                resumen.append(f"| {vid} | ✅ comentario de YouTube añadido |")
+            except Exception as e:
+                resumen.append(f"| {vid} | ⚠️ comentario: {str(e)[:200]} |")
+    if not hechos:
+        print("No hay vídeos nuevos.")
     for mp4 in hechos:
         vid = os.path.basename(mp4)[:-4]
         ruta_ficha = os.path.join(RAIZ, "formatos", "fichas", vid + ".json")
@@ -117,6 +128,8 @@ def main():
                 requests.patch(URL, headers=h(), timeout=60, json={"records": [{"id": rec_id, "fields": {**campos, "Vídeo": [], "Versión": version}}]}).raise_for_status()
             else:
                 campos.update({"Estado": "Aprobado" if vid in APROBADOS else "Por Revisar", "Versión": version, "Publicar el": cuando(formato, ficha.get("orden") or 1)})
+                if comentarios.get(vid):
+                    campos["Comentario"] = comentarios[vid][:500]
                 d = requests.post(URL, headers=h(), timeout=60, json={"records": [{"fields": campos}], "typecast": True})
                 d.raise_for_status()
                 rec_id = d.json()["records"][0]["id"]

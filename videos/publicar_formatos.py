@@ -7,6 +7,8 @@
   (los enlaces de los adjuntos de Airtable caducan en unas horas: no se pueden dejar programados). IDs en «ID Buffer».
 - Con las tres redes hechas, «Estado» pasa a «Publicado». Etiqueta de contenido hecho con IA en todas (voz sintética).
 - Nunca publica dos veces: cada red se apunta en Airtable en el momento en que sale.
+- Comentario propio (28 nov): cuando el Short ya es público, publica el texto de «Comentario» (lo revisa Adrià) y
+  apunta su id en «Comentario YouTube». 50 unidades por comentario.
 
 MODO ENSAYO por defecto: SOLO_MIRAR=1 (no sube ni escribe nada; solo dice qué haría). Para publicar de verdad hace
 falta SOLO_MIRAR=0, y eso solo se activa con el permiso de Adrià.
@@ -36,7 +38,8 @@ def aprobadas():
     while True:
         # también los publicados a los que aún les falta la miniatura de YouTube
         q = {"pageSize": 100, "sort[0][field]": "Publicar el", "filterByFormula":
-             "OR({Estado}='Aprobado', AND({Estado}='Publicado', {Miniatura}, FIND('miniatura', {YouTube}&'')=0))"}
+             "OR({Estado}='Aprobado', AND({Estado}='Publicado', {Miniatura}, FIND('miniatura', {YouTube}&'')=0),"
+             " AND({Estado}='Publicado', {Comentario}, {Comentario YouTube}=''))"}
         if offset:
             q["offset"] = offset
         d = requests.get(URL, headers=at(), params=q, timeout=60).json()
@@ -104,6 +107,16 @@ def yt_miniatura(tok, vid, url):
                       headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}, data=datos)
     if r.status_code >= 400:
         raise RuntimeError(f"miniatura {r.status_code}: {r.text[:200]}")
+
+
+def yt_comentar(tok, vid, texto):
+    """Comentario propio debajo del Short (50 unidades). La API no deja fijarlo: eso, a mano en Studio."""
+    r = requests.post(f"{YT}/commentThreads", params={"part": "snippet"}, timeout=60,
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                      json={"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": texto}}}})
+    if r.status_code >= 400:
+        raise RuntimeError(f"comentario {r.status_code}: {r.text[:200]}")
+    return r.json()["id"]
 
 
 # ---------------------------------------------------------------- Buffer (Reel + TikTok)
@@ -207,7 +220,23 @@ def main():
                 except Exception as e:
                     fallos.append(f"{nombre}: {e}")
                     hecho.append(f"Buffer ⚠️ {str(e)[:120]}")
-            if not SOLO_MIRAR and "youtu.be/" in (cambios.get("YouTube") or f.get("YouTube") or "") and \
+            # comentario propio en el Short (28 nov 2026), cuando ya es público; el texto lo revisa Adrià en «Comentario»
+            enlace = cambios.get("YouTube") or f.get("YouTube") or ""
+            m = re.search(r"youtu\.be/([\w-]+)", enlace)
+            texto = (f.get("Comentario") or "").strip()
+            if m and texto and not f.get("Comentario YouTube") and cuando + timedelta(minutes=10) <= ahora:
+                if SOLO_MIRAR:
+                    hecho.append("se publicaría el comentario")
+                else:
+                    try:
+                        tok = tok or yt_token()
+                        cid = yt_comentar(tok, m.group(1), texto[:500])
+                        guardar(r["id"], {"Comentario YouTube": f"✅ {cid}"})
+                        hecho.append("comentario ✅")
+                    except Exception as e:
+                        fallos.append(f"{nombre}: comentario: {e}")
+                        hecho.append(f"comentario ⚠️ {str(e)[:120]}")
+            if not SOLO_MIRAR and f.get("Estado") != "Publicado" and "youtu.be/" in (cambios.get("YouTube") or f.get("YouTube") or "") and \
                     (cambios.get("ID Buffer") or f.get("ID Buffer") or "").count("⚠️") == 0 and (cambios.get("ID Buffer") or f.get("ID Buffer")):
                 guardar(r["id"], {"Estado": "Publicado", "Comprobación": f"✅ {ahora:%d/%m %H:%M} · YouTube, Reel y TikTok"})
                 hecho.append("→ Publicado")

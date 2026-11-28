@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "15 */2 * * *"   # cada 2 h (solo cuando esté en main; YouTube sale a su hora gracias a publishAt)
   workflow_dispatch:
+    inputs:
+      ensayo:
+        description: "Solo mirar (no publica nada, aunque PUBLICAR_FORMATOS=si)"
+        type: boolean
+        default: false
 concurrency:
   group: publicar-formatos
   cancel-in-progress: false
@@ -21,7 +26,7 @@ jobs:
       - run: pip install requests
       - name: Publicar (o ensayar)
         env:
-          SOLO_MIRAR: ${{ vars.PUBLICAR_FORMATOS == 'si' && '0' || '1' }}
+          SOLO_MIRAR: ${{ (inputs.ensayo || vars.PUBLICAR_FORMATOS != 'si') && '1' || '0' }}
           AIRTABLE_TOKEN_FORMATOS: ${{ secrets.AIRTABLE_TOKEN_FORMATOS }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
