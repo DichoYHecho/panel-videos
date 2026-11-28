@@ -82,8 +82,12 @@ def voz(ficha):
     os.makedirs(CACHE, exist_ok=True)
     ruta = os.path.join(CACHE, f"{clave}.wav")
     semilla = os.path.join(PUB, v["semilla"]) if v.get("semilla") else None  # voz ya hecha en los prototipos
+    guardada = os.path.join(RAIZ, "formatos", "voces", f"{clave}.wav")  # voces guardadas en el repositorio (no caducan)
     if os.path.exists(ruta):
         print(f"  voz en caché ({clave})", flush=True)
+    elif os.path.exists(guardada):
+        shutil.copy(guardada, ruta)
+        print(f"  voz guardada en el repositorio ({clave})", flush=True)
     elif semilla and os.path.exists(semilla):
         shutil.copy(semilla, ruta)
         print(f"  voz del prototipo: {v['semilla']} (no gasta Gemini)", flush=True)
