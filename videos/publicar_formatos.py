@@ -1,0 +1,190 @@
+"""Fase 3.3 (28 nov 2026): publica los vídeos APROBADOS de los formatos nuevos (base «Formatos DyH»). Sin Make.
+
+- YouTube, por su API (Buffer gratis solo deja 2 Shorts de YouTube al día y ya los usan los Shorts de siempre):
+  desde 36 h antes de «Publicar el», se sube en privado con publishAt a esa hora exacta (YouTube lo publica solo,
+  aunque el cron de GitHub llegue tarde). Si la hora ya pasó, sale en público al momento. Enlace en «YouTube».
+- Instagram (Reel, sin repetirlo en la cuadrícula) y TikTok, por Buffer con «shareNow» en cuanto llega su hora
+  (los enlaces de los adjuntos de Airtable caducan en unas horas: no se pueden dejar programados). IDs en «ID Buffer».
+- Con las tres redes hechas, «Estado» pasa a «Publicado». Etiqueta de contenido hecho con IA en todas (voz sintética).
+- Nunca publica dos veces: cada red se apunta en Airtable en el momento en que sale.
+
+MODO ENSAYO por defecto: SOLO_MIRAR=1 (no sube ni escribe nada; solo dice qué haría). Para publicar de verdad hace
+falta SOLO_MIRAR=0, y eso solo se activa con el permiso de Adrià.
+Secrets: AIRTABLE_TOKEN_FORMATOS, BUFFER_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+Cupos: YouTube ~1.600 unidades por subida (3 al día + las 2 de siempre ≈ 8.000 de 10.000); Buffer 2 peticiones."""
+import json, os, re, sys, urllib.parse
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+import requests
+
+BASE, TABLA = "appvmfWCVMC1oQyiI", "Vídeos"
+URL = f"https://api.airtable.com/v0/{BASE}/{urllib.parse.quote(TABLA)}"
+SOLO_MIRAR = os.environ.get("SOLO_MIRAR", "1") != "0"
+MADRID = ZoneInfo("Europe/Madrid")
+CANAL_IG, CANAL_TT = "6ac6ce226a5c39ccb6482641", "6ac91cf66a5c39ccb663ca38"
+YT = "https://www.googleapis.com/youtube/v3"
+ANTES_YT = timedelta(hours=36)
+
+
+def at():
+    return {"Authorization": f"Bearer {os.environ['AIRTABLE_TOKEN_FORMATOS']}", "Content-Type": "application/json"}
+
+
+def aprobadas():
+    out, offset = [], None
+    while True:
+        q = {"pageSize": 100, "filterByFormula": "{Estado}='Aprobado'", "sort[0][field]": "Publicar el"}
+        if offset:
+            q["offset"] = offset
+        d = requests.get(URL, headers=at(), params=q, timeout=60).json()
+        if "error" in d:
+            sys.exit(f"Airtable: {d['error']}")
+        out += d["records"]
+        offset = d.get("offset")
+        if not offset:
+            return out
+
+
+def guardar(rec_id, campos):
+    if not SOLO_MIRAR:
+        requests.patch(URL, headers=at(), timeout=60, json={"records": [{"id": rec_id, "fields": campos}]}).raise_for_status()
+
+
+# ---------------------------------------------------------------- YouTube
+def yt_token():
+    r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
+        "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"})
+    r.raise_for_status()
+    return r.json()["access_token"]
+
+
+def yt_titulos(tok):
+    hh = {"Authorization": f"Bearer {tok}"}
+    canal = requests.get(f"{YT}/channels", headers=hh, params={"part": "contentDetails", "mine": "true"}, timeout=60).json()
+    lista = canal["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    items = requests.get(f"{YT}/playlistItems", headers=hh, timeout=60,
+                         params={"part": "snippet,contentDetails", "playlistId": lista, "maxResults": 50}).json().get("items", [])
+    return {i["snippet"]["title"].strip(): i["contentDetails"]["videoId"] for i in items}
+
+
+def yt_subir(tok, f, cuando):
+    datos = requests.get(f["Vídeo"][0]["url"], timeout=300).content
+    estado = {"privacyStatus": "public"} if cuando is None else \
+        {"privacyStatus": "private", "publishAt": cuando.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")}
+    estado.update(selfDeclaredMadeForKids=False, embeddable=True, license="youtube", containsSyntheticMedia=True)
+    cuerpo = {"snippet": {"title": f["Título"][:100], "description": (f.get("Descripción") or "").replace("<", "‹").replace(">", "›")[:4900],
+                          "categoryId": "27", "defaultLanguage": "es", "defaultAudioLanguage": "es"}, "status": estado}
+    r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos", timeout=120,
+                      params={"uploadType": "resumable", "part": "snippet,status", "notifySubscribers": "true"},
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
+                               "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(datos))},
+                      data=json.dumps(cuerpo))
+    if r.status_code >= 400:
+        raise RuntimeError(f"YouTube {r.status_code}: {r.text[:300]}")
+    r = requests.put(r.headers["Location"], data=datos, timeout=900, headers={"Authorization": f"Bearer {tok}"})
+    if r.status_code >= 400:
+        raise RuntimeError(f"YouTube {r.status_code}: {r.text[:300]}")
+    vid = r.json()["id"]
+    st = requests.get(f"{YT}/videos", headers={"Authorization": f"Bearer {tok}"}, params={"part": "status", "id": vid},
+                      timeout=60).json()["items"][0]["status"]
+    if st.get("privacyStatus") != ("public" if cuando is None else "private"):
+        raise RuntimeError(f"subido como https://youtu.be/{vid} pero en estado {st.get('privacyStatus')}")
+    return vid
+
+
+# ---------------------------------------------------------------- Buffer (Reel + TikTok)
+def buffer_publicar(f):
+    q = """mutation Publicar($t: String!, $v: String!) {
+ reel: createPost(input: { text: $t, channelId: "%s", schedulingType: automatic, mode: shareNow,
+   assets: [ { video: { url: $v, metadata: { thumbnailOffset: 1000 } } } ],
+   metadata: { instagram: { type: reel, shouldShareToFeed: false, isAiGenerated: true } } })
+   { ... on PostActionSuccess { post { id status } } ... on MutationError { message } }
+ tiktok: createPost(input: { text: $t, channelId: "%s", schedulingType: automatic, mode: shareNow,
+   assets: [ { video: { url: $v, metadata: { thumbnailOffset: 1000 } } } ],
+   metadata: { tiktok: { isAiGenerated: true } } })
+   { ... on PostActionSuccess { post { id status } } ... on MutationError { message } }
+}""" % (CANAL_IG, CANAL_TT)
+    r = requests.post("https://api.buffer.com", timeout=120, json={"query": q, "variables": {"t": (f.get("Descripción") or "")[:2200], "v": f["Vídeo"][0]["url"]}},
+                      headers={"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}", "Content-Type": "application/json"})
+    d = r.json()
+    if d.get("errors"):
+        raise RuntimeError("Buffer: " + json.dumps(d["errors"], ensure_ascii=False)[:300])
+    out = {}
+    for red in ("reel", "tiktok"):
+        x = (d.get("data") or {}).get(red) or {}
+        out[red] = x["post"]["id"] if x.get("post") else "⚠️ " + (x.get("message") or "sin respuesta")
+    return out
+
+
+# ---------------------------------------------------------------- principal
+def main():
+    if not os.environ.get("AIRTABLE_TOKEN_FORMATOS"):
+        print("Falta el secret AIRTABLE_TOKEN_FORMATOS: no se publica nada.")
+        return
+    ahora = datetime.now(MADRID)
+    regs = aprobadas()
+    print(f"{'ENSAYO (no publica nada)' if SOLO_MIRAR else 'PUBLICANDO DE VERDAD'} · {ahora:%d/%m %H:%M} · aprobadas: {len(regs)}", flush=True)
+    filas, fallos, tok, canal = [], [], None, None
+    for r in regs:
+        f, nombre = r["fields"], r["fields"].get("Nombre", r["id"])
+        if not f.get("Vídeo") or not f.get("Publicar el") or not f.get("Título"):
+            filas.append(f"| {nombre} | ⚠️ le falta vídeo, «Publicar el» o título |")
+            continue
+        cuando = datetime.fromisoformat(f["Publicar el"].replace("Z", "+00:00")).astimezone(MADRID)
+        if cuando - ahora > ANTES_YT:
+            filas.append(f"| {nombre} | espera ({cuando:%d/%m %H:%M}) |")
+            continue
+        cambios, hecho = {}, []
+        # YouTube: programado a su hora exacta
+        if "youtu.be/" in (f.get("YouTube") or ""):
+            hecho.append("YouTube ya")
+        elif SOLO_MIRAR:
+            hecho.append(f"YouTube: se subiría {'para el ' + format(cuando, '%d/%m %H:%M') if cuando > ahora else 'ya, en público'}")
+        else:
+            try:
+                tok = tok or yt_token()
+                canal = canal if canal is not None else yt_titulos(tok)
+                vid = canal.get(f["Título"].strip()) or yt_subir(tok, f, cuando if cuando > ahora + timedelta(minutes=20) else None)
+                cambios["YouTube"] = f"https://youtu.be/{vid} · sale {max(cuando, ahora):%d/%m %H:%M}"
+                guardar(r["id"], cambios)  # al momento: nunca se sube dos veces
+                hecho.append("YouTube ✅")
+            except Exception as e:
+                fallos.append(f"{nombre}: {e}")
+                hecho.append(f"YouTube ⚠️ {str(e)[:120]}")
+        # Instagram y TikTok: en cuanto llega su hora
+        if cuando <= ahora:
+            if f.get("ID Buffer"):
+                hecho.append("Buffer ya")
+            elif SOLO_MIRAR:
+                hecho.append("Reel y TikTok: se mandarían ya a Buffer")
+            else:
+                try:
+                    ids = buffer_publicar(f)
+                    cambios["ID Buffer"] = " · ".join(f"{k}: {v}" for k, v in ids.items())
+                    malos = [k for k, v in ids.items() if v.startswith("⚠️")]
+                    if malos:
+                        fallos.append(f"{nombre}: Buffer falló en {', '.join(malos)}")
+                    guardar(r["id"], {"ID Buffer": cambios["ID Buffer"]})
+                    hecho.append("Buffer ✅" if not malos else f"Buffer ⚠️ {cambios['ID Buffer'][:120]}")
+                except Exception as e:
+                    fallos.append(f"{nombre}: {e}")
+                    hecho.append(f"Buffer ⚠️ {str(e)[:120]}")
+            if not SOLO_MIRAR and "youtu.be/" in (cambios.get("YouTube") or f.get("YouTube") or "") and \
+                    (cambios.get("ID Buffer") or f.get("ID Buffer") or "").count("⚠️") == 0 and (cambios.get("ID Buffer") or f.get("ID Buffer")):
+                guardar(r["id"], {"Estado": "Publicado", "Comprobación": f"✅ {ahora:%d/%m %H:%M} · YouTube, Reel y TikTok"})
+                hecho.append("→ Publicado")
+        filas.append(f"| {nombre} | {cuando:%d/%m %H:%M} | {' · '.join(hecho)} |")
+    print("\n".join(filas))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+            out.write(f"## Publicar formatos nuevos ({'ensayo' if SOLO_MIRAR else 'de verdad'})\n\n| Vídeo | Hora | Qué |\n|---|---|---|\n" + "\n".join(filas) + "\n")
+            if fallos:
+                out.write("\n### ⚠️ Fallos\n\n" + "\n".join(f"- {x}" for x in fallos) + "\n")
+    if fallos:
+        sys.exit("FALLO: " + " | ".join(fallos))
+
+
+if __name__ == "__main__":
+    main()

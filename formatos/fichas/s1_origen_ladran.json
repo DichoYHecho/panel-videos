@@ -1,0 +1,72 @@
+{
+ "id": "s1_origen_ladran",
+ "composicion": "Origen",
+ "formato": "El origen",
+ "titulo": "«Ladran, Sancho, señal que cabalgamos» no está en el Quijote",
+ "descripcion": "La citamos como si fuera de Cervantes, pero no aparece en ninguna página del Quijote. La pista más antigua lleva a un poema de Goethe de 1808.\n\n¿Tú lo sabías? Escribe 1 o 2.\n\n#citascelebres #dichoyhecho #quijote #cervantes #expresiones",
+ "fuentes": "Chequeado, «En Don Quijote de la Mancha no se dice ‘Ladran, Sancho, señal que cabalgamos’»; J. W. von Goethe, poema «Kläffer» (1808).",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising piece of history. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue, with a clear one-second pause before the second part. Tell the story like a curious friend, at a lively but clear pace, with short pauses between ideas. Pause, then end with a warm, open question.",
+  "texto": "¿Sabías que «Ladran, Sancho, señal que cabalgamos» no aparece... ⟦giroB⟧en el Quijote?\n\n⟦frase⟧Es una de las frases más citadas de Cervantes, ⟦sello⟧pero no está en ninguna página del Quijote.\n\n⟦mapa⟧La pista más antigua lleva a ⟦pin⟧Alemania, ⟦obj⟧a un poema de Goethe de ⟦hace⟧mil ochocientos ocho: unos perros ladran detrás de quien va a caballo, y sus ladridos solo demuestran que avanza.\n\n⟦pregunta⟧¿Tú creías que era del Quijote?"
+ },
+ "musica": 7,
+ "props": {
+  "expresion": "Ladran, Sancho, señal que cabalgamos",
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "no aparece…",
+   "b": "en el Quijote?",
+   "tB": "@giroB"
+  },
+  "escenas": [
+   {
+    "tipo": "frase",
+    "t": "@frase",
+    "frase": "Ladran, Sancho, señal que cabalgamos",
+    "sello": {
+     "txt": "No está en el Quijote",
+     "t": "@sello"
+    }
+   },
+   {
+    "tipo": "mapa",
+    "t": "@mapa",
+    "tPin": "@pin",
+    "hace": "Año 1808",
+    "tHace": "@hace",
+    "mapa": {
+     "paisId": "276",
+     "pais": "Alemania",
+     "bandera": "de",
+     "margen": 1.6,
+     "lugar": {
+      "nombre": "Weimar",
+      "lon": 11.33,
+      "lat": 50.98
+     },
+     "vecinos": {
+      "250": "Francia",
+      "616": "Polonia",
+      "040": "Austria",
+      "528": "Países Bajos",
+      "208": "Dinamarca"
+     }
+    },
+    "objeto": {
+     "icono": "perro",
+     "rotulo": "Goethe, «Kläffer»",
+     "t": "@obj"
+    }
+   }
+  ],
+  "tPregunta": "@pregunta",
+  "pregunta": "¿Tú creías que era del Quijote?",
+  "opciones": [
+   "Sí, siempre",
+   "Ya lo sabía"
+  ]
+ },
+ "orden": 6
+}

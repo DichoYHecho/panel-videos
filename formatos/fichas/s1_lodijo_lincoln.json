@@ -1,0 +1,61 @@
+{
+ "id": "s1_lodijo_lincoln",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Lincoln? «No puedes engañar a todos todo el tiempo»",
+ "descripcion": "Se repite como frase de Abraham Lincoln, pero no hay ningún testimonio de su época. La primera atribución aparece en 1885, veinte años después de su muerte.\n\n¿Y tú qué crees, la dijo o no?\n\n#citascelebres #dichoyhecho #lincoln #frasesfalsas #historia",
+ "fuentes": "Quote Investigator (11 dic 2013), «You Can Fool All the People…»: carta de H. Clay Bascom en «The Voice» (Nueva York), 3 sep 1885.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase de Lincoln... ⟦giro⟧nadie la oyó de su boca?\n\n⟦cita⟧Puedes engañar a algunos todo el tiempo, pero no a todos todo el tiempo.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧La primera vez que se le atribuye es en ⟦anio⟧1885, en ⟦doc⟧la carta de un lector a un periódico de Nueva York.\n\n⟦autorNodo⟧Pero Lincoln vivió de ⟦vida0⟧1809 a ⟦vida1⟧1865: ⟦murio⟧llevaba ⟦anios⟧veinte años muerto.\n\n⟦pregunta⟧¿Crees que alguna vez la dijo?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s1_lodijo_lincoln.jpg",
+   "wiki": "Abraham Lincoln"
+  }
+ ],
+ "props": {
+  "foto": "gen/s1_lodijo_lincoln.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s1_lodijo_lincoln.jpg",
+  "autor": "Abraham Lincoln",
+  "cita": "Puedes engañar a algunos todo el tiempo, pero no a *todos* todo el tiempo.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase de Lincoln…",
+   "b": "nadie la oyó de su boca?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1885,
+   "doc": "carta a «The Voice»",
+   "docSub": "periódico de Nueva York",
+   "nace": 1809,
+   "muere": 1865
+  },
+  "pregunta": "¿Crees que alguna vez la *dijo*?"
+ },
+ "orden": 7
+}

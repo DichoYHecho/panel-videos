@@ -1,0 +1,67 @@
+{
+ "id": "s1_contra_razon",
+ "composicion": "ContraAutor",
+ "formato": "Autor contra autor",
+ "titulo": "Pascal contra Kant: ¿corazón o razón?",
+ "descripcion": "Pascal decía que el corazón tiene razones que la razón no conoce. Kant, que hay que atreverse a pensar por uno mismo. Dos maneras de decidir.\n\n¿Con cuál te quedas: 1 o 2?\n\n#citascelebres #dichoyhecho #pascal #kant #filosofia",
+ "fuentes": "Blaise Pascal, «Pensamientos», fragmento 277 (Brunschvicg) / 423 (Lafuma): «Le cœur a ses raisons que la raison ne connaît point». Immanuel Kant, «Respuesta a la pregunta: ¿qué es la Ilustración?» (1784): «Sapere aude! Habe Mut, dich deines eigenen Verstandes zu bedienen!».",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator presenting a friendly debate. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue and a clear one-second pause before the second part. Introduce each author briefly, pause, then read each quote slowly and with feeling, like reading it aloud for the first time. End with a warm, inviting question.",
+  "texto": "¿Sabías que dos frases muy famosas... ⟦giroB⟧no se ponen de acuerdo entre el corazón y la razón?\n\n⟦nombreA⟧Pascal escribió:\n\n⟦citaA⟧El corazón tiene razones que la razón no conoce.⟦/citaA⟧\n\n⟦nombreB⟧Kant, en cambio, pedía fiarse de la cabeza:\n\n⟦citaB⟧Atrévete a saber: ten el valor de servirte de tu propio entendimiento.⟦/citaB⟧\n\n⟦pregunta⟧¿Y tú con quién estás? Te leo en comentarios."
+ },
+ "musica": 9,
+ "imagenes": [
+  {
+   "destino": "gen/s1_contra_razon_a.jpg",
+   "wiki": "Blaise Pascal"
+  },
+  {
+   "destino": "gen/s1_contra_razon_b.jpg",
+   "wiki": "Immanuel Kant"
+  }
+ ],
+ "props": {
+  "tema": "Corazón o razón",
+  "a": {
+   "nombre": "Pascal",
+   "foto": "gen/s1_contra_razon_a.jpg",
+   "foco": [
+    0.5,
+    0.3
+   ],
+   "epoca": "Francia · s. XVII",
+   "cita": "El corazón tiene razones que la *razón* no conoce.",
+   "citaIdx": "@citaA.idx"
+  },
+  "b": {
+   "nombre": "Kant",
+   "foto": "gen/s1_contra_razon_b.jpg",
+   "foco": [
+    0.5,
+    0.3
+   ],
+   "epoca": "Prusia · s. XVIII",
+   "cita": "Atrévete a saber: ten el valor de servirte de tu propio *entendimiento*.",
+   "citaIdx": "@citaB.idx"
+  },
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "¿Sabías que dos frases muy famosas…",
+   "b": "no se ponen de acuerdo entre el corazón y la razón?",
+   "tB": "@giroB"
+  },
+  "t": {
+   "vs": "@nombreA-0.85",
+   "nombreA": "@nombreA",
+   "citaA": "@citaA",
+   "nombreB": "@nombreB",
+   "citaB": "@citaB",
+   "pregunta": "@pregunta"
+  },
+  "pregunta": "¿Y tú con quién estás?",
+  "cierre": "Te leo en comentarios"
+ },
+ "orden": 3
+}

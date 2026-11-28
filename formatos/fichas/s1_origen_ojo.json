@@ -1,0 +1,121 @@
+{
+ "id": "s1_origen_ojo",
+ "composicion": "Origen",
+ "formato": "El origen",
+ "titulo": "«Ojo por ojo» no nació para pedir venganza",
+ "descripcion": "«Ojo por ojo» aparece hace casi 4.000 años en el Código de Hammurabi, en Babilonia, y su idea era que el castigo no fuera mayor que el daño. Después pasó al Éxodo, y Jesús le dio la vuelta: pon la otra mejilla.\n\n¿Qué te parece más justo? Escribe 1 o 2.\n\n#citascelebres #dichoyhecho #biblia #historia #expresiones",
+ "fuentes": "Código de Hammurabi, ley 196 (Babilonia, h. 1754 a. C.); Éxodo 21, 24; Mateo 5, 38-39 (Reina-Valera 1960).",
+ "voz": {
+  "nombre": "Koda",
+  "semilla": "proto/origen_ojo_v1.wav",
+  "estilo": "Warm documentary narrator telling a surprising piece of history. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue, with a clear one-second pause before 'sino para ponerle límite'. Tell the story like a curious friend, at a lively but clear pace, with short pauses between ideas. Say the last sentence about Jesus gently. Pause, then end with a warm, open question.",
+  "texto": "¿Sabías que «ojo por ojo» no nació para pedir venganza... ⟦giroB⟧sino para ponerle límite?\n\n⟦mapa⟧Aparece hace casi ⟦hace⟧cuatro mil años, en el ⟦obj⟧Código de Hammurabi, en ⟦pin⟧Babilonia: ⟦ley⟧si alguien le saca un ojo a otro, ⟦ley2⟧se le sacará un ojo a él.\n\n⟦idea⟧La idea era que el castigo no fuera mayor que el daño.\n\n⟦linea⟧Siglos después pasó a la Biblia, ⟦h2⟧en el libro del Éxodo.\n\n⟦h3⟧Y Jesús le dio la vuelta: si te golpean en una mejilla, pon la otra.\n\n⟦pregunta⟧¿Tú qué crees que es más justo?"
+ },
+ "musica": 7,
+ "props": {
+  "expresion": "Ojo por ojo",
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "no nació para pedir venganza…",
+   "b": "sino para ponerle límite?",
+   "tB": "@giroB"
+  },
+  "escenas": [
+   {
+    "tipo": "mapa",
+    "t": "@mapa",
+    "tPin": "@pin",
+    "hace": "Hace casi 4.000 años",
+    "tHace": "@hace",
+    "mapa": {
+     "paisId": "368",
+     "pais": "Irak (actual)",
+     "lugar": {
+      "nombre": "Babilonia",
+      "lon": 44.42,
+      "lat": 32.54
+     },
+     "mares": [
+      {
+       "nombre": "Golfo Pérsico",
+       "lon": 50.6,
+       "lat": 27.3
+      }
+     ],
+     "vecinos": {
+      "760": "Siria",
+      "364": "Irán",
+      "682": "Arabia Saudí",
+      "400": "Jordania",
+      "792": "Turquía"
+     },
+     "bandera": "iq",
+     "margen": 1.7
+    },
+    "objeto": {
+     "icono": "estela",
+     "rotulo": "Código de Hammurabi",
+     "t": "@obj"
+    }
+   },
+   {
+    "tipo": "pictos",
+    "t": "@ley",
+    "rotulo": "Ley 196",
+    "a": {
+     "icono": "ojo",
+     "txt": "si le sacas un ojo a otro…",
+     "t": "@ley",
+     "tachar": true
+    },
+    "b": {
+     "icono": "ojo",
+     "txt": "…te sacarán un ojo a ti",
+     "t": "@ley2",
+     "tachar": true
+    }
+   },
+   {
+    "tipo": "limite",
+    "t": "@idea",
+    "titulo": "ni más, |ni menos",
+    "a": "daño",
+    "b": "castigo"
+   },
+   {
+    "tipo": "linea",
+    "t": "@linea",
+    "hitos": [
+     {
+      "titulo": "Hammurabi",
+      "sub": "Babilonia · h. 1754 a. C.",
+      "icono": "estela",
+      "t": "@linea"
+     },
+     {
+      "titulo": "Éxodo",
+      "sub": "la Biblia",
+      "icono": "libro",
+      "frase": "ojo por ojo, diente por diente",
+      "t": "@h2"
+     },
+     {
+      "titulo": "Jesús",
+      "sub": "los Evangelios",
+      "icono": "mejilla",
+      "frase": "pon la otra mejilla",
+      "t": "@h3"
+     }
+    ]
+   }
+  ],
+  "tPregunta": "@pregunta",
+  "pregunta": "¿Tú qué crees que es más justo?",
+  "opciones": [
+   "Ojo por ojo",
+   "Poner la otra mejilla"
+  ]
+ },
+ "orden": 1
+}

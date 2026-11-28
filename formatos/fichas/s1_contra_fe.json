@@ -1,0 +1,67 @@
+{
+ "id": "s1_contra_fe",
+ "composicion": "ContraAutor",
+ "formato": "Autor contra autor",
+ "titulo": "San Agustín contra Marx: ¿la fe da descanso o adormece?",
+ "descripcion": "Para San Agustín, el corazón no descansa hasta encontrar a Dios. Para Marx, la religión era el opio del pueblo. Dos frases que llevan siglos enfrentadas.\n\n¿Con cuál te quedas: 1 o 2?\n\n#citascelebres #dichoyhecho #sanagustin #marx #fe",
+ "fuentes": "San Agustín, «Confesiones», I, 1, 1 («fecisti nos ad te et inquietum est cor nostrum donec requiescat in te»). Karl Marx, «Contribución a la crítica de la filosofía del derecho de Hegel. Introducción», Deutsch-Französische Jahrbücher, París, 1844 («Sie ist das Opium des Volkes»).",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator presenting a friendly debate. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue and a clear one-second pause before the second part. Introduce each author briefly, pause, then read each quote slowly and with feeling, like reading it aloud for the first time. End with a warm, inviting question.",
+  "texto": "¿Sabías que dos de las frases más famosas sobre la fe... ⟦giroB⟧dicen justo lo contrario?\n\n⟦nombreA⟧San Agustín escribió:\n\n⟦citaA⟧Nos hiciste para ti, y nuestro corazón está inquieto hasta que descanse en ti.⟦/citaA⟧\n\n⟦nombreB⟧Karl Marx, en cambio, pensaba que la religión adormece:\n\n⟦citaB⟧La religión es el opio del pueblo.⟦/citaB⟧\n\n⟦pregunta⟧¿Y tú con quién estás? Te leo en comentarios."
+ },
+ "musica": 9,
+ "imagenes": [
+  {
+   "destino": "gen/s1_contra_fe_a.jpg",
+   "wiki": "Augustine of Hippo"
+  },
+  {
+   "destino": "gen/s1_contra_fe_b.jpg",
+   "wiki": "Karl Marx"
+  }
+ ],
+ "props": {
+  "tema": "La fe",
+  "a": {
+   "nombre": "San Agustín",
+   "foto": "gen/s1_contra_fe_a.jpg",
+   "foco": [
+    0.5,
+    0.3
+   ],
+   "epoca": "Hipona · s. V",
+   "cita": "Nos hiciste para ti, y nuestro corazón está *inquieto* hasta que descanse en ti.",
+   "citaIdx": "@citaA.idx"
+  },
+  "b": {
+   "nombre": "Karl Marx",
+   "foto": "gen/s1_contra_fe_b.jpg",
+   "foco": [
+    0.5,
+    0.28
+   ],
+   "epoca": "Alemania · s. XIX",
+   "cita": "La religión es el *opio* del pueblo.",
+   "citaIdx": "@citaB.idx"
+  },
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "¿Sabías que dos de las frases más famosas sobre la fe…",
+   "b": "dicen justo lo contrario?",
+   "tB": "@giroB"
+  },
+  "t": {
+   "vs": "@nombreA-0.85",
+   "nombreA": "@nombreA",
+   "citaA": "@citaA",
+   "nombreB": "@nombreB",
+   "citaB": "@citaB",
+   "pregunta": "@pregunta"
+  },
+  "pregunta": "¿Y tú con quién estás?",
+  "cierre": "Te leo en comentarios"
+ },
+ "orden": 2
+}

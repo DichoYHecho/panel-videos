@@ -1,0 +1,102 @@
+{
+ "id": "s1_origen_bruto",
+ "composicion": "Origen",
+ "formato": "El origen",
+ "titulo": "«¿Tú también, Bruto?»: lo que dijo César de verdad (o no)",
+ "descripcion": "La frase más famosa de la muerte de Julio César seguramente no la dijo así. Suetonio cuenta que murió sin decir nada, aunque según algunos dijo en griego «¿Tú también, hijo?». El «Et tu, Brute» lo hizo famoso Shakespeare.\n\n¿Qué crees que pasó? Escribe 1 o 2.\n\n#citascelebres #dichoyhecho #juliocesar #historia #roma",
+ "fuentes": "Suetonio, «Vida de los doce césares», Julio César, 82 (dice que no pronunció palabra, aunque algunos escribieron que dijo «καὶ σύ, τέκνον»); Dion Casio, 44, 19; William Shakespeare, «Julio César» (1599), acto III, escena 1.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising piece of history. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue, with a clear one-second pause before the second part. Tell the story like a curious friend, at a lively but clear pace, with short pauses between ideas. Pause, then end with a warm, open question.",
+  "texto": "¿Sabías que «¿Tú también, Bruto?» probablemente no la dijo César... ⟦giroB⟧y menos en latín?\n\n⟦mapa⟧En ⟦hace⟧el año cuarenta y cuatro antes de Cristo, en ⟦pin⟧Roma, ⟦obj⟧Julio César muere apuñalado.\n\n⟦frase⟧Suetonio cuenta que no dijo nada, aunque, según algunos, dijo en griego: ⟦sub⟧«¿Tú también, hijo?».\n\n⟦linea⟧La versión en latín, «Et tu, Brute», ⟦h2⟧la hizo famosa Shakespeare en mil quinientos noventa y nueve.\n\n⟦pregunta⟧¿Qué crees que pasó de verdad?"
+ },
+ "musica": 7,
+ "props": {
+  "expresion": "¿Tú también, Bruto?",
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "probablemente no la dijo César…",
+   "b": "y menos en latín?",
+   "tB": "@giroB"
+  },
+  "escenas": [
+   {
+    "tipo": "mapa",
+    "t": "@mapa",
+    "tPin": "@pin",
+    "hace": "Año 44 a. C.",
+    "tHace": "@hace",
+    "mapa": {
+     "paisId": "380",
+     "pais": "Italia",
+     "bandera": "it",
+     "margen": 1.6,
+     "vecinos": {
+      "250": "Francia",
+      "756": "Suiza",
+      "040": "Austria",
+      "705": "Eslovenia"
+     },
+     "mares": [
+      {
+       "nombre": "Mar Tirreno",
+       "lon": 11.5,
+       "lat": 40.0
+      },
+      {
+       "nombre": "Mar Adriático",
+       "lon": 15.2,
+       "lat": 43.2
+      }
+     ],
+     "lugar": {
+      "nombre": "Roma",
+      "lon": 12.5,
+      "lat": 41.9
+     }
+    },
+    "objeto": {
+     "icono": "punal",
+     "rotulo": "Julio César",
+     "t": "@obj"
+    }
+   },
+   {
+    "tipo": "frase",
+    "t": "@frase",
+    "rotulo": "Según algunos, en griego",
+    "frase": "Kai su, teknon",
+    "sub": "«¿Tú también, hijo?»",
+    "tSub": "@sub"
+   },
+   {
+    "tipo": "linea",
+    "t": "@linea",
+    "hitos": [
+     {
+      "titulo": "Suetonio",
+      "sub": "historiador romano",
+      "icono": "pergamino",
+      "frase": "¿Tú también, hijo?",
+      "t": "@linea"
+     },
+     {
+      "titulo": "Shakespeare",
+      "sub": "Londres · 1599",
+      "icono": "teatro",
+      "frase": "Et tu, Brute?",
+      "t": "@h2"
+     }
+    ]
+   }
+  ],
+  "tPregunta": "@pregunta",
+  "pregunta": "¿Qué crees que pasó de verdad?",
+  "opciones": [
+   "Dijo «¿tú también, hijo?»",
+   "No dijo nada"
+  ]
+ },
+ "orden": 5
+}

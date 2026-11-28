@@ -1,0 +1,56 @@
+{
+ "id": "s1_origen_manos",
+ "composicion": "Origen",
+ "formato": "El origen",
+ "titulo": "«Lavarse las manos»: el origen está en Poncio Pilato",
+ "descripcion": "Cuando decimos que alguien «se lava las manos», repetimos un gesto de hace dos mil años: el de Poncio Pilato ante el pueblo, según el Evangelio de Mateo.\n\n¿Pilato fue culpable? Escribe 1 o 2.\n\n#citascelebres #dichoyhecho #biblia #fe #expresiones",
+ "fuentes": "Evangelio de Mateo 27, 24 (Reina-Valera 1960). El gesto aparece antes en Deuteronomio 21, 6-7 y en el Salmo 26, 6.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising piece of history. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue, with a clear one-second pause before the second part. Tell the story like a curious friend, at a lively but clear pace, with short pauses between ideas. Pause, then end with a warm, open question.",
+  "texto": "¿Sabías que «Lavarse las manos» viene de un gesto... ⟦giroB⟧de Poncio Pilato?\n\n⟦frase⟧Lo cuenta el Evangelio de Mateo: Pilato tomó agua y se lavó las manos delante del pueblo, ⟦sub⟧diciendo: «Inocente soy yo de la sangre de este justo».\n\n⟦pictos⟧Era un gesto antiguo: lavarse para mostrar que no eras culpable. ⟦pb⟧Hoy decimos que alguien «se lava las manos» cuando no quiere hacerse responsable.\n\n⟦pregunta⟧¿Tú crees que Pilato fue culpable?"
+ },
+ "musica": 7,
+ "props": {
+  "expresion": "Lavarse las manos",
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "viene de un gesto…",
+   "b": "de Poncio Pilato?",
+   "tB": "@giroB"
+  },
+  "escenas": [
+   {
+    "tipo": "frase",
+    "t": "@frase",
+    "rotulo": "Evangelio de Mateo 27, 24",
+    "frase": "Se lavó las manos delante del pueblo",
+    "sub": "«Inocente soy yo de la sangre de este justo»",
+    "tSub": "@sub"
+   },
+   {
+    "tipo": "pictos",
+    "t": "@pictos",
+    "rotulo": "Entonces y hoy",
+    "a": {
+     "icono": "manos",
+     "txt": "lavarse = declararse inocente",
+     "t": "@pictos"
+    },
+    "b": {
+     "icono": "balanza",
+     "txt": "hoy: no querer responsabilidad",
+     "t": "@pb"
+    }
+   }
+  ],
+  "tPregunta": "@pregunta",
+  "pregunta": "¿Tú crees que Pilato fue culpable?",
+  "opciones": [
+   "Sí, pudo evitarlo",
+   "No, lo presionaron"
+  ]
+ },
+ "orden": 4
+}

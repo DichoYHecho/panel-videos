@@ -1,0 +1,100 @@
+# Formatos nuevos (fase 3.4, 28 nov 2026): renderiza las fichas de formatos/fichas/ (voz de Gemini en castellano,
+# Whisper, tiempos ajustados a las pausas y Remotion), guarda los MP4 como artefacto y, si existe el secret
+# AIRTABLE_TOKEN_FORMATOS, los sube a la base «Formatos DyH» como «Por Revisar». NO publica nada.
+# Lo ya renderizado no se rehace (caché formatos-videos-) y la voz no se vuelve a pedir (caché formatos-voces-).
+# Cupo de voz: la voz buena de Gemini da ~10 audios al día y la comparte el quiz. Los sábados y martes el lote del
+# domingo/miércoles (03:30, aún «el mismo día» para Google) necesita 7: esos días solo se piden 2 voces; el resto, 7.
+name: Prototipo render formatos
+on:
+  push:
+    branches: [prototipos-formatos]
+    paths: ["formatos/fichas/**", "videos/formatos.py", "videos/airtable_subir_formatos.py", "remotion/src/**", ".github/workflows/prototipo_render.yml"]
+  schedule:
+    - cron: "0 14 * * *"   # todos los días a las 15:00 de Madrid (solo cuando esté en main)
+  workflow_dispatch:
+    inputs:
+      fichas:
+        description: "Fichas a renderizar (patrón)"
+        default: "formatos/fichas/*.json"
+      max_voces:
+        description: "Voces nuevas como máximo (vacío = según el día)"
+        default: ""
+concurrency:
+  group: prototipo-render
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Instalar librerías de Python
+        run: pip install -r requirements.txt
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Instalar Remotion y su navegador
+        working-directory: remotion
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+      - name: Caché del modelo de Whisper «medium»
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-medium-v1
+      - name: Recuperar las voces ya hechas
+        uses: actions/cache/restore@v4
+        with:
+          path: cache/voces
+          key: formatos-voces-${{ github.run_id }}
+          restore-keys: formatos-voces-
+      - name: Recuperar los vídeos ya hechos
+        uses: actions/cache/restore@v4
+        with:
+          path: cache/videos
+          key: formatos-videos-${{ github.run_id }}
+          restore-keys: formatos-videos-
+      - name: Voces que se pueden pedir hoy
+        id: cupo
+        run: |
+          if [ -n "${{ inputs.max_voces }}" ]; then n="${{ inputs.max_voces }}"; else
+            d=$(TZ=Europe/Madrid date +%u)   # 2 = martes, 6 = sábado
+            if [ "$d" = 2 ] || [ "$d" = 6 ]; then n=2; else n=7; fi
+          fi
+          echo "n=$n" >> "$GITHUB_OUTPUT"; echo "Voces nuevas como máximo: $n"
+      - name: Renderizar las fichas
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAX_VOCES: ${{ steps.cupo.outputs.n }}
+        run: python videos/formatos.py "${{ inputs.fichas || 'formatos/fichas/*.json' }}"
+      - name: Guardar las voces
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache/voces
+          key: formatos-voces-${{ github.run_id }}
+      - name: Guardar los vídeos
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache/videos
+          key: formatos-videos-${{ github.run_id }}
+      - name: Subir a Airtable para revisar
+        if: always()
+        env:
+          AIRTABLE_TOKEN_FORMATOS: ${{ secrets.AIRTABLE_TOKEN_FORMATOS }}
+        run: python videos/airtable_subir_formatos.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: formatos-render
+          path: |
+            salida/*.mp4
+            salida/*.txt
+          retention-days: 7

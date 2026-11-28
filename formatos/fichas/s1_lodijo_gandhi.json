@@ -1,0 +1,61 @@
+{
+ "id": "s1_lodijo_gandhi",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Gandhi? «Sé el cambio que quieres ver en el mundo»",
+ "descripcion": "Es una de las frases más compartidas de Gandhi… y no aparece en ninguno de sus escritos. La primera vez que se documenta es en 1974, de la mano de una maestra de Brooklyn.\n\n¿Conocías el origen?\n\n#citascelebres #dichoyhecho #gandhi #frasesfalsas #reflexion",
+ "fuentes": "Quote Investigator (23 oct 2017): Arleen Lorrance, «The Love Project», en R. D. Kellough (ed.), «Developing Priorities and a Style», 1974.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase de Gandhi... ⟦giro⟧nunca la dijo Gandhi?\n\n⟦cita⟧Sé el cambio que quieres ver en el mundo.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧La idea aparece en ⟦anio⟧1974, en un ⟦doc⟧texto de una maestra de Brooklyn, Arleen Lorrance.\n\n⟦autorNodo⟧Pero Gandhi vivió de ⟦vida0⟧1869 a ⟦vida1⟧1948: ⟦murio⟧murió ⟦anios⟧veintiséis años antes.\n\n⟦pregunta⟧¿Tú también la habías compartido como suya?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s1_lodijo_gandhi.jpg",
+   "wiki": "Mahatma Gandhi"
+  }
+ ],
+ "props": {
+  "foto": "gen/s1_lodijo_gandhi.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s1_lodijo_gandhi.jpg",
+  "autor": "Mahatma Gandhi",
+  "cita": "Sé el *cambio* que quieres ver en el mundo.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase de Gandhi…",
+   "b": "nunca la dijo Gandhi?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1974,
+   "doc": "Arleen Lorrance",
+   "docSub": "maestra de Brooklyn",
+   "nace": 1869,
+   "muere": 1948
+  },
+  "pregunta": "¿Tú también la habías compartido como *suya*?"
+ },
+ "orden": 3
+}

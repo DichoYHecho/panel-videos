@@ -9,7 +9,9 @@ BASE, T_PUB = "appeuC0uIAlqqp1h9", "tbl7ynqI9bJrWtR0m"
 REHACER = os.environ.get("REHACER", "1") == "1"
 # Formato quiz (21 nov 2026): los vídeos sin «-quiz» se rehacen; en el formato clásico, los que no llevan «-v2»
 # 27 nov 2026: no se rehacen todavía los quiz con voz neutra (se rehará todo con el gancho nuevo). Igual que en generar.py.
-MARCA = "-quiz.mp4" if (os.environ.get("FORMATO") or "").strip().lower() == "quiz" else "-v2.mp4"
+# 28 nov 2026: FORMATO=mixto (frase célebre y quiz alternados, 1 de cada al día): valen las dos marcas.
+_F = (os.environ.get("FORMATO") or "").strip().lower()
+MARCAS = ("-quiz.mp4", "-v2.mp4") if _F == "mixto" else ("-quiz.mp4",) if _F == "quiz" else ("-v2.mp4",)
 params = [("pageSize", "100"), ("filterByFormula", "{Estado}!='Publicado'"),
           ("fields[]", "Frase"), ("fields[]", "Crédito foto"), ("fields[]", "Vídeo"), ("fields[]", "Título vídeo")]
 n, viejos, offset = 0, 0, None
@@ -27,7 +29,7 @@ while True:
         elif f.get("Vídeo") and not f.get("Título vídeo"):
             n += 1  # vídeo hecho al que le falta el título de YouTube
         elif (REHACER and f.get("Vídeo") and "[" not in (f.get("Crédito foto") or "")
-              and not any(MARCA in (a.get("filename") or "") for a in f["Vídeo"])):
+              and not any(m in (a.get("filename") or "") for a in f["Vídeo"] for m in MARCAS)):
             viejos += 1  # vídeo del formato o la voz de antes: se rehace
     offset = d.get("offset")
     if not offset: break

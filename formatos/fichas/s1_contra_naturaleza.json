@@ -1,0 +1,67 @@
+{
+ "id": "s1_contra_naturaleza",
+ "composicion": "ContraAutor",
+ "formato": "Autor contra autor",
+ "titulo": "Hobbes contra Rousseau: ¿nacemos buenos o malos?",
+ "descripcion": "Para Hobbes, sin leyes la vida humana sería «solitaria, pobre, desagradable, brutal y breve». Para Rousseau, todo sale bueno de las manos del Creador y se estropea en las nuestras.\n\n¿Con cuál te quedas: 1 o 2?\n\n#citascelebres #dichoyhecho #rousseau #hobbes #filosofia",
+ "fuentes": "Thomas Hobbes, «Leviatán» (1651), cap. XIII («solitary, poore, nasty, brutish, and short»). Jean-Jacques Rousseau, «Emilio o De la educación» (1762), libro I, primera frase («Tout est bien sortant des mains de l'Auteur des choses, tout dégénère entre les mains de l'homme»).",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator presenting a friendly debate. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue and a clear one-second pause before the second part. Introduce each author briefly, pause, then read each quote slowly and with feeling, like reading it aloud for the first time. End with a warm, inviting question.",
+  "texto": "¿Sabías que dos filósofos... ⟦giroB⟧veían al ser humano de forma opuesta?\n\n⟦nombreA⟧Thomas Hobbes escribió que, sin leyes, la vida del hombre es:\n\n⟦citaA⟧Solitaria, pobre, desagradable, brutal y breve.⟦/citaA⟧\n\n⟦nombreB⟧Rousseau, en cambio, creía que nacemos buenos:\n\n⟦citaB⟧Todo es bueno al salir de las manos del Creador; todo degenera en manos del hombre.⟦/citaB⟧\n\n⟦pregunta⟧¿Y tú qué crees: nacemos buenos o no? Te leo en comentarios."
+ },
+ "musica": 9,
+ "imagenes": [
+  {
+   "destino": "gen/s1_contra_naturaleza_a.jpg",
+   "wiki": "Thomas Hobbes"
+  },
+  {
+   "destino": "gen/s1_contra_naturaleza_b.jpg",
+   "wiki": "Jean-Jacques Rousseau"
+  }
+ ],
+ "props": {
+  "tema": "El ser humano",
+  "a": {
+   "nombre": "Hobbes",
+   "foto": "gen/s1_contra_naturaleza_a.jpg",
+   "foco": [
+    0.5,
+    0.3
+   ],
+   "epoca": "Inglaterra · s. XVII",
+   "cita": "Solitaria, pobre, desagradable, *brutal* y breve.",
+   "citaIdx": "@citaA.idx"
+  },
+  "b": {
+   "nombre": "Rousseau",
+   "foto": "gen/s1_contra_naturaleza_b.jpg",
+   "foco": [
+    0.5,
+    0.3
+   ],
+   "epoca": "Ginebra · s. XVIII",
+   "cita": "Todo es bueno al salir de las manos del Creador; todo *degenera* en manos del hombre.",
+   "citaIdx": "@citaB.idx"
+  },
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "¿Sabías que dos filósofos…",
+   "b": "veían al ser humano de forma opuesta?",
+   "tB": "@giroB"
+  },
+  "t": {
+   "vs": "@nombreA-0.85",
+   "nombreA": "@nombreA",
+   "citaA": "@citaA",
+   "nombreB": "@nombreB",
+   "citaB": "@citaB",
+   "pregunta": "@pregunta"
+  },
+  "pregunta": "¿Y tú qué crees: nacemos buenos o no?",
+  "cierre": "Te leo en comentarios"
+ },
+ "orden": 7
+}

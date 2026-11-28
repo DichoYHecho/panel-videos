@@ -1,0 +1,62 @@
+{
+ "id": "s1_lodijo_antonieta",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo María Antonieta? «Que coman pasteles»",
+ "descripcion": "La frase más famosa de María Antonieta no es suya. Rousseau cuenta la anécdota en sus Confesiones, escritas cuando ella era una niña de nueve años que vivía en Viena, y solo habla de «una gran princesa».\n\n¿Lo sabías?\n\n#citascelebres #dichoyhecho #mariaantonieta #historia #frasesfalsas",
+ "fuentes": "Rousseau, «Confesiones», libro VI (escrito hacia 1765-1767; publicado en 1782); Encyclopaedia Britannica, «Marie-Antoinette».",
+ "voz": {
+  "nombre": "Kore",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que María Antonieta... ⟦giro⟧nunca dijo «que coman pasteles»?\n\n⟦cita⟧Si no tienen pan, que coman pasteles.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧La anécdota la cuenta ⟦doc⟧Rousseau en sus Confesiones, escritas hacia ⟦anio⟧1765, y habla solo de «una gran princesa».\n\n⟦autorNodo⟧María Antonieta vivió de ⟦vida0⟧1755 a ⟦vida1⟧1793: ⟦murio⟧entonces era una niña de ⟦anios⟧nueve años que vivía en Viena.\n\n⟦pregunta⟧¿Tú también se lo habías oído a ella?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s1_lodijo_antonieta.jpg",
+   "wiki": "Marie Antoinette"
+  }
+ ],
+ "props": {
+  "foto": "gen/s1_lodijo_antonieta.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s1_lodijo_antonieta.jpg",
+  "autor": "María Antonieta",
+  "cita": "Si no tienen pan, que coman *pasteles*.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que María Antonieta…",
+   "b": "nunca dijo «que coman pasteles»?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1765,
+   "doc": "Rousseau",
+   "docSub": "«Confesiones»",
+   "nace": 1755,
+   "muere": 1793,
+   "etiqueta": "tenía 9 años"
+  },
+  "pregunta": "¿Tú también se lo habías oído a *ella*?"
+ },
+ "orden": 4
+}

@@ -1,0 +1,106 @@
+{
+ "id": "s1_origen_eppur",
+ "composicion": "Origen",
+ "formato": "El origen",
+ "titulo": "¿Dijo Galileo «Eppur si muove»? El origen de la frase",
+ "descripcion": "«Y sin embargo, se mueve»: la frase que Galileo habría murmurado tras su juicio en 1633. No aparece en las actas, y la primera vez que se imprime es en un libro publicado en Londres en 1757.\n\n¿Crees que la dijo? Escribe 1 o 2.\n\n#citascelebres #dichoyhecho #galileo #historia #ciencia",
+ "fuentes": "Giuseppe Baretti, «The Italian Library», Londres, 1757, p. 52 (primera aparición impresa); Encyclopaedia Britannica, «Galileo» (no hay pruebas de que la dijera en 1633); Wikipedia, «Eppur si muove».",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising piece of history. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue, with a clear one-second pause before the second part. Tell the story like a curious friend, at a lively but clear pace, with short pauses between ideas. Pause, then end with a warm, open question.",
+  "texto": "¿Sabías que «Eppur si muove» Galileo seguramente nunca lo dijo... ⟦giroB⟧ante sus jueces?\n\n⟦mapa⟧En ⟦hace⟧mil seiscientos treinta y tres, en ⟦pin⟧Roma, ⟦obj⟧Galileo tuvo que renegar de que la Tierra gira alrededor del Sol.\n\n⟦frase⟧Cuenta la leyenda que, al levantarse, murmuró: «y sin embargo, se mueve».\n\n⟦linea⟧Pero en las actas del juicio no aparece. ⟦h2⟧La frase se imprime por primera vez en Londres, en mil setecientos cincuenta y siete: ⟦h3⟧ciento veinticuatro años después.\n\n⟦pregunta⟧¿Tú crees que lo llegó a murmurar?"
+ },
+ "musica": 7,
+ "props": {
+  "expresion": "Eppur si muove",
+  "voz": "@voz",
+  "musica": "@musica",
+  "gancho": {
+   "a": "Galileo seguramente nunca lo dijo…",
+   "b": "ante sus jueces?",
+   "tB": "@giroB"
+  },
+  "escenas": [
+   {
+    "tipo": "mapa",
+    "t": "@mapa",
+    "tPin": "@pin",
+    "hace": "Año 1633",
+    "tHace": "@hace",
+    "mapa": {
+     "paisId": "380",
+     "pais": "Italia",
+     "bandera": "it",
+     "margen": 1.6,
+     "vecinos": {
+      "250": "Francia",
+      "756": "Suiza",
+      "040": "Austria",
+      "705": "Eslovenia"
+     },
+     "mares": [
+      {
+       "nombre": "Mar Tirreno",
+       "lon": 11.5,
+       "lat": 40.0
+      },
+      {
+       "nombre": "Mar Adriático",
+       "lon": 15.2,
+       "lat": 43.2
+      }
+     ],
+     "lugar": {
+      "nombre": "Roma",
+      "lon": 12.5,
+      "lat": 41.9
+     }
+    },
+    "objeto": {
+     "icono": "telescopio",
+     "rotulo": "Galileo Galilei",
+     "t": "@obj"
+    }
+   },
+   {
+    "tipo": "frase",
+    "t": "@frase",
+    "rotulo": "La leyenda",
+    "frase": "Eppur si muove",
+    "sub": "«Y sin embargo, se mueve»"
+   },
+   {
+    "tipo": "linea",
+    "t": "@linea",
+    "hitos": [
+     {
+      "titulo": "1633",
+      "sub": "el juicio, en Roma",
+      "icono": "balanza",
+      "frase": "no aparece en las actas",
+      "t": "@linea"
+     },
+     {
+      "titulo": "1757",
+      "sub": "un libro en Londres",
+      "icono": "libro",
+      "t": "@h2"
+     },
+     {
+      "titulo": "124 años",
+      "sub": "después del juicio",
+      "icono": "reloj",
+      "t": "@h3"
+     }
+    ]
+   }
+  ],
+  "tPregunta": "@pregunta",
+  "pregunta": "¿Tú crees que lo llegó a murmurar?",
+  "opciones": [
+   "Sí, lo dijo bajito",
+   "No, es una leyenda"
+  ]
+ },
+ "orden": 2
+}
