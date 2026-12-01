@@ -1,0 +1,45 @@
+name: Subir vídeo largo en privado (Einstein)
+
+# 1 dic 2026: solo se ejecuta al subir a la rama «subir-einstein». Baja el vídeo y la miniatura cifrados del release
+# «largo-einstein» (el repo es público), los descifra con el secret LARGO_CLAVE y los sube a YouTube EN PRIVADO.
+on:
+  push:
+    branches: [subir-einstein]
+
+concurrency:
+  group: subir-youtube
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  subir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LARGO_CLAVE: ${{ secrets.LARGO_CLAVE }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests cryptography
+      - name: Bajar y descifrar
+        run: |
+          gh release download largo-einstein -R "${{ github.repository }}" -D cifrado
+          python3 - <<'EOF'
+          import os
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          k = AESGCM(bytes.fromhex(os.environ["LARGO_CLAVE"].strip()))
+          for n in ("einstein_largo_subir.mp4", "miniatura_cine.jpg"):
+              b = open(f"cifrado/{n}.enc", "rb").read()
+              open(n, "wb").write(k.decrypt(b[:12], b[12:], None))
+              print("ok", n)
+          EOF
+      - name: Subir a YouTube (privado)
+        run: python3 videos/subir_largo_privado.py einstein_largo_subir.mp4 miniatura_cine.jpg .github/largo_einstein.json
