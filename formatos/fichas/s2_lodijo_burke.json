@@ -1,0 +1,61 @@
+{
+ "id": "s2_lodijo_burke",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Edmund Burke? «Lo único necesario para que triunfe el mal»",
+ "descripcion": "Se atribuye a Edmund Burke, pero nadie ha logrado encontrarla en sus obras. La versión más antigua que se conoce es de 1916, ciento diecinueve años después de su muerte.\n\n¿Qué haces tú cuando ves algo injusto?\n\n#citascelebres #dichoyhecho #edmundburke #frasesfalsas #justicia",
+ "fuentes": "Quote Investigator (4 dic 2010), «The Only Thing Necessary for the Triumph of Evil is that Good Men Do Nothing»: no se ha encontrado en las obras de Burke (Bartlett, 16.ª ed.); versión más antigua en el San Jose Mercury Herald, oct 1916 (discurso del reverendo Charles F. Aked); primera atribución a Burke: sir R. Murray Hyslop, 5 jul 1920.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase famosa de Edmund Burke... ⟦giro⟧no está en sus obras?\n\n⟦cita⟧Lo único necesario para que triunfe el mal es que los buenos no hagan nada.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Una versión parecida aparece en ⟦anio⟧1916, en ⟦doc⟧un discurso del pastor Charles F. Aked.\n\n⟦autorNodo⟧Pero Burke vivió de ⟦vida0⟧1729 a ⟦vida1⟧1797: ⟦murio⟧murió ⟦anios⟧ciento diecinueve años antes.\n\n⟦pregunta⟧¿Y tú, qué haces cuando ves algo injusto?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s2_lodijo_burke.jpg",
+   "wiki": "Edmund Burke"
+  }
+ ],
+ "props": {
+  "foto": "gen/s2_lodijo_burke.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s2_lodijo_burke.jpg",
+  "autor": "Edmund Burke",
+  "cita": "Lo único necesario para que triunfe el *mal* es que los buenos no hagan nada.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase famosa de Edmund Burke…",
+   "b": "no está en sus obras?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1916,
+   "doc": "Charles F. Aked",
+   "docSub": "discurso, San José",
+   "nace": 1729,
+   "muere": 1797
+  },
+  "pregunta": "¿Y tú, qué *haces* cuando ves algo injusto?"
+ },
+ "orden": 14
+}

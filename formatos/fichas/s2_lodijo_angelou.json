@@ -1,0 +1,62 @@
+{
+ "id": "s2_lodijo_angelou",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Maya Angelou? «Nunca olvidarán cómo les hiciste sentir»",
+ "descripcion": "Se comparte como de Maya Angelou, pero la primera vez que aparece es en un libro de citas de 1971, atribuida a Carl W. Buehner. A Angelou se la atribuyen en 2003.\n\n¿Dónde la habías leído tú?\n\n#citascelebres #dichoyhecho #mayaangelou #frasesfalsas #emociones",
+ "fuentes": "Richard L. Evans, «Richard Evans' Quote Book», 1971 (atribuida a Carl W. Buehner); Quote Investigator (6 abr 2014): primera atribución a Maya Angelou en una columna del 25 mar 2003 (Carolina Morning News), que QI considera sin respaldo.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase famosa de Maya Angelou... ⟦giro⟧no es de Maya Angelou?\n\n⟦cita⟧Olvidarán lo que dijiste, pero nunca olvidarán cómo les hiciste sentir.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Aparece en ⟦anio⟧1971, en ⟦doc⟧un libro de citas, atribuida a Carl W. Buehner.\n\n⟦autorNodo⟧Pero a Angelou, que vivió de ⟦vida0⟧1928 a ⟦vida1⟧2014, ⟦murio⟧se la atribuyen ⟦anios⟧mucho después, en 2003.\n\n⟦pregunta⟧¿A quién se la habías oído tú?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s2_lodijo_angelou.jpg",
+   "wiki": "Maya Angelou"
+  }
+ ],
+ "props": {
+  "foto": "gen/s2_lodijo_angelou.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s2_lodijo_angelou.jpg",
+  "autor": "Maya Angelou",
+  "cita": "Olvidarán lo que dijiste, pero nunca olvidarán cómo les hiciste *sentir*.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase famosa de Maya Angelou…",
+   "b": "no es de Maya Angelou?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1971,
+   "doc": "R. L. Evans",
+   "docSub": "«Richard Evans' Quote Book»",
+   "nace": 1928,
+   "muere": 2014,
+   "etiqueta": "no es suya"
+  },
+  "pregunta": "¿A quién se la habías *oído* tú?"
+ },
+ "orden": 11
+}

@@ -1,0 +1,61 @@
+{
+ "id": "s2_lodijo_einstein_pez",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Einstein? «Si juzgas a un pez por trepar a un árbol»",
+ "descripcion": "Es una de las frases más repetidas de Einstein, pero la primera versión conocida es de un libro de autoayuda de 2004, casi medio siglo después de su muerte. No figura en sus obras.\n\n¿Te la habían mandado?\n\n#citascelebres #dichoyhecho #einstein #frasesfalsas #educacion",
+ "fuentes": "Matthew Kelly, «The Rhythm of Life», 2004, cap. «Everybody is a Genius» (primera versión conocida); Quote Investigator (6 abr 2013): no hay pruebas de que Einstein la dijera; no figura en «The Ultimate Quotable Einstein» (Princeton University Press, 2010).",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase de Einstein sobre un pez... ⟦giro⟧nunca la dijo Einstein?\n\n⟦cita⟧Todo el mundo es un genio. Pero si juzgas a un pez por su capacidad de trepar a un árbol, pasará toda su vida creyendo que es un inútil.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Aparece en ⟦anio⟧2004, en ⟦doc⟧un libro de autoayuda de Matthew Kelly.\n\n⟦autorNodo⟧Pero Einstein vivió de ⟦vida0⟧1879 a ⟦vida1⟧1955: ⟦murio⟧murió ⟦anios⟧cuarenta y nueve años antes.\n\n⟦pregunta⟧¿Te la habían mandado alguna vez?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s2_lodijo_einstein_pez.jpg",
+   "wiki": "Albert Einstein"
+  }
+ ],
+ "props": {
+  "foto": "gen/s2_lodijo_einstein_pez.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s2_lodijo_einstein_pez.jpg",
+  "autor": "Albert Einstein",
+  "cita": "Todo el mundo es un genio. Pero si juzgas a un pez por su capacidad de *trepar* a un árbol, pasará toda su vida creyendo que es un inútil.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase de Einstein sobre un pez…",
+   "b": "nunca la dijo Einstein?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 2004,
+   "doc": "Matthew Kelly",
+   "docSub": "«The Rhythm of Life»",
+   "nace": 1879,
+   "muere": 1955
+  },
+  "pregunta": "¿Te la habían *mandado* alguna vez?"
+ },
+ "orden": 12
+}
