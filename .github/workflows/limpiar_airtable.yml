@@ -1,0 +1,36 @@
+# 9 dic 2026: limpieza semanal de adjuntos de los vídeos ya publicados en las dos bases de Airtable
+# (Formatos DyH: 7 días; Panel de Contenido: 14 días). No borra filas, solo «Vídeo» y «Miniatura».
+name: Limpieza de Airtable
+on:
+  schedule:
+    - cron: "40 5 * * 1"   # lunes, sobre las 06:40 de Madrid
+  workflow_dispatch:
+    inputs:
+      solo_mirar:
+        description: "Solo contar (no borra nada)"
+        type: boolean
+        default: false
+concurrency:
+  group: limpiar-airtable
+  cancel-in-progress: false
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Formatos DyH (7 días)
+        env:
+          AIRTABLE_TOKEN_FORMATOS: ${{ secrets.AIRTABLE_TOKEN_FORMATOS }}
+          SOLO_MIRAR: ${{ inputs.solo_mirar && '1' || '0' }}
+          DIAS: "7"
+        run: python videos/limpiar_formatos.py
+      - name: Panel de Contenido (14 días)
+        if: ${{ !inputs.solo_mirar }}
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          DIAS: "14"
+        run: python videos/limpiar.py

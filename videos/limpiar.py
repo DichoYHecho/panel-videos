@@ -4,7 +4,8 @@ Airtable Free tiene 1 GB de adjuntos por base. La imagen y el resto de campos no
 import json, os, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
-BASE, T_PUB, DIAS = "appeuC0uIAlqqp1h9", "tbl7ynqI9bJrWtR0m", 30
+BASE, T_PUB = "appeuC0uIAlqqp1h9", "tbl7ynqI9bJrWtR0m"
+DIAS = int(os.environ.get("DIAS") or 30)  # 9 dic 2026: ajustable (la limpieza semanal usa 14)
 CAB = {"Authorization": f"Bearer {os.environ['AIRTABLE_TOKEN']}", "Content-Type": "application/json"}
 
 
