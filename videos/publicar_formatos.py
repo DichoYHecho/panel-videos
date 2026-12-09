@@ -27,6 +27,13 @@ MADRID = ZoneInfo("Europe/Madrid")
 CANAL_IG, CANAL_TT = "6ac6ce226a5c39ccb6482641", "6ac91cf66a5c39ccb663ca38"
 YT = "https://www.googleapis.com/youtube/v3"
 ANTES_YT = timedelta(hours=36)
+# Antirráfaga (9 dic 2026): el 7 dic se aprobaron en bloque 16 vídeos con la hora ya pasada y salieron los 16 a la vez.
+# - Si un vídeo aprobado (aún sin publicar en ninguna red) lleva más de TARDE pasado de su hora, se reprograma al
+#   siguiente hueco libre de la hora de su formato, en vez de salir al instante.
+# - Cada pasada del script publica como máximo MAX_PASADA vídeos nuevos (el resto espera a la siguiente).
+TARDE = timedelta(hours=6)
+MAX_PASADA = 3
+HORAS = {"El origen": (17, 0), "¿Lo dijo o no lo dijo?": (23, 0), "Autor contra autor": (5, 0)}
 
 
 def at():
@@ -153,15 +160,34 @@ def main():
     ahora = datetime.now(MADRID)
     regs = aprobadas()
     print(f"{'ENSAYO (no publica nada)' if SOLO_MIRAR else 'PUBLICANDO DE VERDAD'} · {ahora:%d/%m %H:%M} · aprobadas: {len(regs)}", flush=True)
-    filas, fallos, tok, canal = [], [], None, None
+    filas, fallos, tok, canal, nuevos = [], [], None, None, 0
+    sin_salir = lambda f: "youtu.be/" not in (f.get("YouTube") or "") and not f.get("ID Buffer")
+    ocupados = {datetime.fromisoformat(x["fields"]["Publicar el"].replace("Z", "+00:00")).astimezone(MADRID)
+                for x in regs if x["fields"].get("Publicar el") and x["fields"].get("Estado") == "Aprobado"}
     for r in regs:
         f, nombre = r["fields"], r["fields"].get("Nombre", r["id"])
         if not f.get("Vídeo") or not f.get("Publicar el") or not f.get("Título"):
             filas.append(f"| {nombre} | ⚠️ le falta vídeo, «Publicar el» o título |")
             continue
         cuando = datetime.fromisoformat(f["Publicar el"].replace("Z", "+00:00")).astimezone(MADRID)
+        aviso = ""
+        if f.get("Estado") == "Aprobado" and sin_salir(f):
+            if cuando < ahora - TARDE:  # hora muy pasada: al siguiente hueco libre de su formato, no al instante
+                hh, mm = HORAS.get(f.get("Formato"), (cuando.hour, cuando.minute))
+                nuevo = ahora.replace(hour=hh, minute=mm, second=0, microsecond=0)
+                while nuevo <= ahora or nuevo in ocupados:
+                    nuevo += timedelta(days=1)
+                ocupados.add(nuevo)
+                guardar(r["id"], {"Publicar el": nuevo.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")})
+                aviso = f"hora pasada ({cuando:%d/%m %H:%M}) → reprogramado al {nuevo:%d/%m %H:%M} · "
+                cuando = nuevo
+            if cuando <= ahora + ANTES_YT:  # va a salir en esta pasada: respeta el tope
+                if nuevos >= MAX_PASADA:
+                    filas.append(f"| {nombre} | {cuando:%d/%m %H:%M} | {aviso}espera su turno (tope {MAX_PASADA} por pasada) |")
+                    continue
+                nuevos += 1
         if cuando - ahora > ANTES_YT:
-            filas.append(f"| {nombre} | espera ({cuando:%d/%m %H:%M}) |")
+            filas.append(f"| {nombre} | {aviso}espera ({cuando:%d/%m %H:%M}) |")
             continue
         cambios, hecho = {}, []
         # YouTube: programado a su hora exacta
