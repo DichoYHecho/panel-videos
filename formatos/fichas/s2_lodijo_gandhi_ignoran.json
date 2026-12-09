@@ -1,0 +1,62 @@
+{
+ "id": "s2_lodijo_gandhi_ignoran",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Gandhi? «Primero te ignoran, luego se ríen de ti»",
+ "descripcion": "Se atribuye a Gandhi desde 1982, pero la versión más antigua que se conoce es de un discurso del sindicalista Nicholas Klein en 1918. No hay pruebas de que Gandhi la dijera.\n\n¿Con cuál de las cuatro fases te quedas?\n\n#citascelebres #dichoyhecho #gandhi #frasesfalsas #superacion",
+ "fuentes": "Quote Investigator (13 ago 2017), «First They Ignore You…»: discurso de Nicholas Klein en la convención de los Amalgamated Clothing Workers of America, Baltimore, 15 may 1918; primera atribución a Gandhi en la revista WIN, enero de 1982.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase que se atribuye a Gandhi... ⟦giro⟧no la dijo Gandhi?\n\n⟦cita⟧Primero te ignoran, luego se ríen de ti, luego te atacan y luego ganas.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Una versión parecida es de ⟦anio⟧1918, en ⟦doc⟧un discurso del sindicalista Nicholas Klein.\n\n⟦autorNodo⟧Y a Gandhi, que vivió de ⟦vida0⟧1869 a ⟦vida1⟧1948, ⟦murio⟧se la atribuyen ⟦anios⟧por primera vez en 1982.\n\n⟦pregunta⟧¿Con cuál de las cuatro te quedas?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s2_lodijo_gandhi_ignoran.jpg",
+   "wiki": "Mahatma Gandhi"
+  }
+ ],
+ "props": {
+  "foto": "gen/s2_lodijo_gandhi_ignoran.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s2_lodijo_gandhi_ignoran.jpg",
+  "autor": "Mahatma Gandhi",
+  "cita": "Primero te ignoran, luego se ríen de ti, luego te atacan y luego *ganas*.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase que se atribuye a Gandhi…",
+   "b": "no la dijo Gandhi?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1918,
+   "doc": "Nicholas Klein",
+   "docSub": "discurso sindical",
+   "nace": 1869,
+   "muere": 1948,
+   "etiqueta": "no es suya"
+  },
+  "pregunta": "¿Con cuál de las cuatro te *quedas*?"
+ },
+ "orden": 13
+}
