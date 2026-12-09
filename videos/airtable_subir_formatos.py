@@ -35,7 +35,7 @@ def h():
 def filas():
     out, offset = {}, None
     while True:
-        q = {"pageSize": 100, "fields[]": ["Nombre", "Estado", "Versión", "Miniatura", "Comentario", "Descripción"]}
+        q = {"pageSize": 100, "fields[]": ["Nombre", "Estado", "Versión", "Miniatura", "Comentario", "Descripción", "Publicar el"]}
         if offset:
             q["offset"] = offset
         d = requests.get(URL, headers=h(), params=q, timeout=60).json()
@@ -53,6 +53,21 @@ def cuando(formato, orden):
     if hh < 12:  # las de madrugada van con el día anterior (05:00 del día siguiente)
         dia += timedelta(days=1)
     return dia.isoformat()
+
+
+HUECOS = [(5, 0), (11, 0), (17, 0), (23, 0)]  # 4 vídeos al día (9 dic 2026), igual que en publicar_formatos.py
+
+
+def siguiente_hueco(ocupados):
+    """Primer hueco de HUECOS libre a partir de ahora; lo añade a «ocupados»."""
+    ahora = datetime.now(MADRID)
+    dia = ahora.replace(hour=0, minute=0, second=0, microsecond=0)
+    while True:
+        libres = [c for c in (dia.replace(hour=hh, minute=mm) for hh, mm in HUECOS) if c > ahora and c not in ocupados]
+        if libres:
+            ocupados.add(libres[0])
+            return libres[0].isoformat()
+        dia += timedelta(days=1)
 
 
 def limpiar_creditos(texto):
@@ -87,6 +102,8 @@ def main():
         return
     hechos = sorted(glob.glob(os.path.join(RAIZ, "salida", "*.mp4")))
     existentes = filas()
+    ocupados = {datetime.fromisoformat(x["fields"]["Publicar el"].replace("Z", "+00:00")).astimezone(MADRID)
+                for x in existentes.values() if x["fields"].get("Publicar el")}
     resumen = []
     # 28 nov 2026: comentario propio de YouTube (formatos/comentarios.json, aparte de las fichas para no rehacer vídeos).
     # Solo se rellena si está vacío: lo que Adrià escriba o corrija en Airtable no se pisa.
@@ -151,7 +168,7 @@ def main():
                 rec_id = r["id"]
                 requests.patch(URL, headers=h(), timeout=60, json={"records": [{"id": rec_id, "fields": {**campos, "Vídeo": [], "Versión": version}}]}).raise_for_status()
             else:
-                campos.update({"Estado": "Aprobado" if vid in APROBADOS else "Por Revisar", "Versión": version, "Publicar el": cuando(formato, ficha.get("orden") or 1)})
+                campos.update({"Estado": "Aprobado" if vid in APROBADOS else "Por Revisar", "Versión": version, "Publicar el": siguiente_hueco(ocupados)})
                 if comentarios.get(vid):
                     campos["Comentario"] = comentarios[vid][:500]
                 d = requests.post(URL, headers=h(), timeout=60, json={"records": [{"fields": campos}], "typecast": True})

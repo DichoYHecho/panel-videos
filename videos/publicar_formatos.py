@@ -13,7 +13,7 @@
 MODO ENSAYO por defecto: SOLO_MIRAR=1 (no sube ni escribe nada; solo dice qué haría). Para publicar de verdad hace
 falta SOLO_MIRAR=0, y eso solo se activa con el permiso de Adrià.
 Secrets: AIRTABLE_TOKEN_FORMATOS, BUFFER_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
-Cupos: YouTube ~1.600 unidades por subida (3 al día + las 2 de siempre ≈ 8.000 de 10.000); Buffer 2 peticiones."""
+Cupos: YouTube ~1.600 unidades por subida (4 al día + las 2 de siempre ≈ 9.600 de 10.000: muy justo); Buffer 2 peticiones."""
 import json, os, re, sys, urllib.parse
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -32,8 +32,9 @@ ANTES_YT = timedelta(hours=36)
 #   siguiente hueco libre de la hora de su formato, en vez de salir al instante.
 # - Cada pasada del script publica como máximo MAX_PASADA vídeos nuevos (el resto espera a la siguiente).
 TARDE = timedelta(hours=6)
-MAX_PASADA = 3
-HORAS = {"El origen": (17, 0), "¿Lo dijo o no lo dijo?": (23, 0), "Autor contra autor": (5, 0)}
+MAX_PASADA = 4
+# 4 vídeos al día (9 dic 2026, a petición de Adrià), a estas horas de Madrid, sea cual sea su formato.
+HUECOS = [(5, 0), (11, 0), (17, 0), (23, 0)]
 
 
 def at():
@@ -172,10 +173,14 @@ def main():
         cuando = datetime.fromisoformat(f["Publicar el"].replace("Z", "+00:00")).astimezone(MADRID)
         aviso = ""
         if f.get("Estado") == "Aprobado" and sin_salir(f):
-            if cuando < ahora - TARDE:  # hora muy pasada: al siguiente hueco libre de su formato, no al instante
-                hh, mm = HORAS.get(f.get("Formato"), (cuando.hour, cuando.minute))
-                nuevo = ahora.replace(hour=hh, minute=mm, second=0, microsecond=0)
-                while nuevo <= ahora or nuevo in ocupados:
+            if cuando < ahora - TARDE:  # hora muy pasada: al siguiente hueco libre, no al instante
+                nuevo = ahora.replace(hour=0, minute=0, second=0, microsecond=0)
+                while True:  # primer hueco libre a partir de ahora
+                    cand = [nuevo.replace(hour=hh, minute=mm) for hh, mm in HUECOS]
+                    libre = [c for c in cand if c > ahora and c not in ocupados]
+                    if libre:
+                        nuevo = libre[0]
+                        break
                     nuevo += timedelta(days=1)
                 ocupados.add(nuevo)
                 guardar(r["id"], {"Publicar el": nuevo.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")})
