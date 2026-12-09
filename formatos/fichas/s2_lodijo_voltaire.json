@@ -1,0 +1,61 @@
+{
+ "id": "s2_lodijo_voltaire",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Voltaire? «Defenderé hasta la muerte tu derecho a decirlo»",
+ "descripcion": "Se cita en todas partes como de Voltaire, pero la escribió una biógrafa inglesa, Evelyn Beatrice Hall, en 1906, para resumir cómo pensaba el filósofo. Voltaire llevaba 128 años muerto.\n\n¿La conocías con su firma?\n\n#citascelebres #dichoyhecho #voltaire #frasesfalsas #libertad",
+ "fuentes": "Evelyn Beatrice Hall (S. G. Tallentyre), «The Friends of Voltaire», Smith, Elder & Co., Londres, 1906; Quote Investigator (1 jun 2015), «I Disapprove of What You Say, But I Will Defend to the Death Your Right to Say It».",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase famosa de Voltaire... ⟦giro⟧no la escribió Voltaire?\n\n⟦cita⟧No estoy de acuerdo con lo que dices, pero defenderé hasta la muerte tu derecho a decirlo.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Aparece por primera vez en ⟦anio⟧1906, en ⟦doc⟧un libro de Evelyn Beatrice Hall sobre Voltaire.\n\n⟦autorNodo⟧Pero Voltaire vivió de ⟦vida0⟧1694 a ⟦vida1⟧1778: ⟦murio⟧murió ⟦anios⟧ciento veintiocho años antes.\n\n⟦pregunta⟧¿Tú también la habías visto con su firma?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s2_lodijo_voltaire.jpg",
+   "wiki": "Voltaire"
+  }
+ ],
+ "props": {
+  "foto": "gen/s2_lodijo_voltaire.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s2_lodijo_voltaire.jpg",
+  "autor": "Voltaire",
+  "cita": "No estoy de acuerdo con lo que dices, pero defenderé hasta la muerte tu *derecho* a decirlo.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase famosa de Voltaire…",
+   "b": "no la escribió Voltaire?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1906,
+   "doc": "Evelyn B. Hall",
+   "docSub": "«Los amigos de Voltaire»",
+   "nace": 1694,
+   "muere": 1778
+  },
+  "pregunta": "¿Tú también la habías visto con su *firma*?"
+ },
+ "orden": 8
+}
