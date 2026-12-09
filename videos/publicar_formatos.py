@@ -3,7 +3,7 @@
 - YouTube, por su API (Buffer gratis solo deja 2 Shorts de YouTube al día y ya los usan los Shorts de siempre):
   desde 36 h antes de «Publicar el», se sube en privado con publishAt a esa hora exacta (YouTube lo publica solo,
   aunque el cron de GitHub llegue tarde). Si la hora ya pasó, sale en público al momento. Enlace en «YouTube».
-- Instagram (Reel, sin repetirlo en la cuadrícula) y TikTok, por Buffer con «shareNow» en cuanto llega su hora
+- Instagram (Reel, sin repetirlo en la cuadrícula) y Facebook (Reel; TikTok descartado el 9 dic 2026), por Buffer con «shareNow» en cuanto llega su hora
   (los enlaces de los adjuntos de Airtable caducan en unas horas: no se pueden dejar programados). IDs en «ID Buffer».
 - Con las tres redes hechas, «Estado» pasa a «Publicado». Etiqueta de contenido hecho con IA en todas (voz sintética).
 - Nunca publica dos veces: cada red se apunta en Airtable en el momento en que sale.
@@ -24,7 +24,7 @@ BASE, TABLA = "appvmfWCVMC1oQyiI", "Vídeos"
 URL = f"https://api.airtable.com/v0/{BASE}/{urllib.parse.quote(TABLA)}"
 SOLO_MIRAR = os.environ.get("SOLO_MIRAR", "1") != "0"
 MADRID = ZoneInfo("Europe/Madrid")
-CANAL_IG, CANAL_TT = "6ac6ce226a5c39ccb6482641", "6ac91cf66a5c39ccb663ca38"
+CANAL_IG = "6ac6ce226a5c39ccb6482641"
 YT = "https://www.googleapis.com/youtube/v3"
 ANTES_YT = timedelta(hours=36)
 # Antirráfaga (9 dic 2026): el 7 dic se aprobaron en bloque 16 vídeos con la hora ya pasada y salieron los 16 a la vez.
@@ -127,29 +127,69 @@ def yt_comentar(tok, vid, texto):
     return r.json()["id"]
 
 
-# ---------------------------------------------------------------- Buffer (Reel + TikTok)
+# ---------------------------------------------------------------- Buffer (Reel + Facebook)
+ORG = "6ac6ccc45fecc6a92564dae9"
+_fb = "sin mirar"
+
+
+def buffer_gql(q, variables=None):
+    r = requests.post("https://api.buffer.com", timeout=120, json={"query": q, "variables": variables or {}},
+                      headers={"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}", "Content-Type": "application/json"})
+    return r.json()
+
+
+def canal_facebook():
+    """9 dic 2026: Adrià descarta TikTok y pasa a Facebook. El canal se busca solo en Buffer (servicio facebook);
+    si aún no está conectado devuelve None y simplemente no se publica en Facebook."""
+    global _fb
+    if _fb == "sin mirar":
+        _fb = None
+        try:
+            d = buffer_gql('query { channels(input: { organizationId: "%s" }) { id service name } }' % ORG)
+            for c in (d.get("data") or {}).get("channels") or []:
+                if (c.get("service") or "").lower() == "facebook":
+                    _fb = c["id"]
+                    break
+        except Exception as e:
+            print(f"(no se pudo buscar el canal de Facebook: {str(e)[:120]})")
+    return _fb
+
+
 def buffer_publicar(f):
+    """Reel de Instagram (obligatorio) y Reel de Facebook (si hay canal). Un fallo de Facebook no bloquea lo demás:
+    se apunta sin «⚠️» (que sí bloquea el paso a «Publicado»)."""
+    portada = int((f.get("Portada (s)") or 1) * 1000)
+    var = {"t": (f.get("Descripción") or "")[:2200], "v": f["Vídeo"][0]["url"]}
     q = """mutation Publicar($t: String!, $v: String!) {
  reel: createPost(input: { text: $t, channelId: "%s", schedulingType: automatic, mode: shareNow,
-   assets: [ { video: { url: $v, metadata: { thumbnailOffset: 1000 } } } ],
+   assets: [ { video: { url: $v, metadata: { thumbnailOffset: %d } } } ],
    metadata: { instagram: { type: reel, shouldShareToFeed: false, isAiGenerated: true } } })
    { ... on PostActionSuccess { post { id status } } ... on MutationError { message } }
- tiktok: createPost(input: { text: $t, channelId: "%s", schedulingType: automatic, mode: shareNow,
-   assets: [ { video: { url: $v, metadata: { thumbnailOffset: 1000 } } } ],
-   metadata: { tiktok: { isAiGenerated: true } } })
-   { ... on PostActionSuccess { post { id status } } ... on MutationError { message } }
-}""" % (CANAL_IG, CANAL_TT)
-    # portada de Reels y TikTok: el fotograma más llamativo de su formato (lo calcula el render)
-    q = q.replace("thumbnailOffset: 1000", f"thumbnailOffset: {int((f.get('Portada (s)') or 1) * 1000)}")
-    r = requests.post("https://api.buffer.com", timeout=120, json={"query": q, "variables": {"t": (f.get("Descripción") or "")[:2200], "v": f["Vídeo"][0]["url"]}},
-                      headers={"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}", "Content-Type": "application/json"})
-    d = r.json()
+}""" % (CANAL_IG, portada)
+    d = buffer_gql(q, var)
     if d.get("errors"):
         raise RuntimeError("Buffer: " + json.dumps(d["errors"], ensure_ascii=False)[:300])
-    out = {}
-    for red in ("reel", "tiktok"):
-        x = (d.get("data") or {}).get(red) or {}
-        out[red] = x["post"]["id"] if x.get("post") else "⚠️ " + (x.get("message") or "sin respuesta")
+    x = (d.get("data") or {}).get("reel") or {}
+    out = {"reel": x["post"]["id"] if x.get("post") else "⚠️ " + (x.get("message") or "sin respuesta")}
+    fb = canal_facebook()
+    if fb:
+        try:
+            q = """mutation Publicar($t: String!, $v: String!) {
+ facebook: createPost(input: { text: $t, channelId: "%s", schedulingType: automatic, mode: shareNow,
+   assets: [ { video: { url: $v } } ],
+   metadata: { facebook: { type: reel } } })
+   { ... on PostActionSuccess { post { id status } } ... on MutationError { message } }
+}""" % fb
+            d = buffer_gql(q, var)
+            if d.get("errors"):
+                out["facebook"] = "fallo (" + json.dumps(d["errors"], ensure_ascii=False)[:150] + ")"
+            else:
+                x = (d.get("data") or {}).get("facebook") or {}
+                out["facebook"] = x["post"]["id"] if x.get("post") else "fallo (" + (x.get("message") or "sin respuesta") + ")"
+        except Exception as e:
+            out["facebook"] = f"fallo ({str(e)[:150]})"
+    else:
+        out["facebook"] = "sin canal en Buffer"
     return out
 
 
@@ -233,12 +273,12 @@ def main():
             except Exception as e:
                 fallos.append(f"{nombre}: {e}")
                 hecho.append(f"YouTube ⚠️ {str(e)[:120]}")
-        # Instagram y TikTok: en cuanto llega su hora
+        # Instagram y Facebook: en cuanto llega su hora
         if cuando <= ahora:
             if f.get("ID Buffer"):
                 hecho.append("Buffer ya")
             elif SOLO_MIRAR:
-                hecho.append("Reel y TikTok: se mandarían ya a Buffer")
+                hecho.append("Reel y Facebook: se mandarían ya a Buffer")
             else:
                 try:
                     ids = buffer_publicar(f)
@@ -269,7 +309,7 @@ def main():
                         hecho.append(f"comentario ⚠️ {str(e)[:120]}")
             if not SOLO_MIRAR and f.get("Estado") != "Publicado" and "youtu.be/" in (cambios.get("YouTube") or f.get("YouTube") or "") and \
                     (cambios.get("ID Buffer") or f.get("ID Buffer") or "").count("⚠️") == 0 and (cambios.get("ID Buffer") or f.get("ID Buffer")):
-                guardar(r["id"], {"Estado": "Publicado", "Comprobación": f"✅ {ahora:%d/%m %H:%M} · YouTube, Reel y TikTok"})
+                guardar(r["id"], {"Estado": "Publicado", "Comprobación": f"✅ {ahora:%d/%m %H:%M} · YouTube, Reel y Facebook"})
                 hecho.append("→ Publicado")
         filas.append(f"| {nombre} | {cuando:%d/%m %H:%M} | {' · '.join(hecho)} |")
     print("\n".join(filas))

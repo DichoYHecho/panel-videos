@@ -158,7 +158,7 @@ def resultado(pub, posts):
     esperadas = ["Foto"]
     hay_video = any(c in mejor for c in ("Reel", "TikTok", "YouTube"))
     if hay_video or (f.get("Vídeo") and cuando and cuando >= VIDEO_DESDE):
-        esperadas += ["Reel", "TikTok", "YouTube"]
+        esperadas += ["Reel", "YouTube"]  # 9 dic 2026: TikTok descartado (sigue contándose si sale)
     directo = bool(re.search(r"youtu\.be/|youtube\.com/watch", f.get("Comentario YouTube") or ""))
     if directo and "YouTube" not in mejor:  # 24 nov 2026: subido por la API (subir_youtube.py), no por Buffer
         esperadas = [c for c in esperadas if c != "YouTube"]
