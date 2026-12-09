@@ -1,0 +1,62 @@
+{
+ "id": "s2_lodijo_mandela",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Mandela? «Nuestro mayor miedo es ser poderosos»",
+ "descripcion": "Se repite como parte del discurso de investidura de Nelson Mandela, pero es de la escritora Marianne Williamson y se publicó en 1992. La Fundación Mandela confirma que no la pronunció.\n\n¿Te la habían contado como suya?\n\n#citascelebres #dichoyhecho #mandela #frasesfalsas #superacion",
+ "fuentes": "Marianne Williamson, «A Return to Love», HarperCollins, 1992, cap. 7; Quote Investigator (30 jun 2019), «Our Deepest Fear Is Not That We Are Inadequate…»: primera atribución a Mandela en una columna de The Tennessean, 16 feb 1996; la Fundación Nelson Mandela dice que no la usó en sus tres discursos de investidura de 1994.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase que se atribuye a Mandela... ⟦giro⟧nunca la dijo Mandela?\n\n⟦cita⟧Nuestro mayor miedo no es ser inadecuados. Nuestro mayor miedo es ser poderosos más allá de toda medida.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Aparece en ⟦anio⟧1992, en ⟦doc⟧un libro de la escritora Marianne Williamson.\n\n⟦autorNodo⟧Pero Mandela nació en ⟦vida0⟧1918 y murió en ⟦vida1⟧2013: ⟦murio⟧su fundación asegura que ⟦anios⟧no la dijo en su investidura.\n\n⟦pregunta⟧¿Te la habían atribuido a él?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s2_lodijo_mandela.jpg",
+   "wiki": "Nelson Mandela"
+  }
+ ],
+ "props": {
+  "foto": "gen/s2_lodijo_mandela.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s2_lodijo_mandela.jpg",
+  "autor": "Nelson Mandela",
+  "cita": "Nuestro mayor miedo no es ser inadecuados. Nuestro mayor miedo es ser *poderosos* más allá de toda medida.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase que se atribuye a Mandela…",
+   "b": "nunca la dijo Mandela?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1992,
+   "doc": "Marianne Williamson",
+   "docSub": "«A Return to Love»",
+   "nace": 1918,
+   "muere": 2013,
+   "etiqueta": "no es suya"
+  },
+  "pregunta": "¿Te la habían *atribuido* a él?"
+ },
+ "orden": 9
+}
