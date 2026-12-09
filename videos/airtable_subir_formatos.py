@@ -150,7 +150,7 @@ def main():
         estado = (r or {}).get("fields", {}).get("Estado")
         # 28 nov 2026: a los ya aprobados o publicados solo se les añade la miniatura si no la tienen (el vídeo no se toca)
         if r and estado != "Por Revisar" or (r and version and r["fields"].get("Versión") == version):
-            if os.path.exists(mini) and not r["fields"].get("Miniatura") and not SOLO_MIRAR:
+            if os.path.exists(mini) and not r["fields"].get("Miniatura") and estado != "Publicado" and not SOLO_MIRAR:  # a los Publicado no se les devuelve (limpieza semanal)
                 try:
                     requests.patch(URL, headers=h(), timeout=60, json={"records": [{"id": r["id"], "fields": {"Portada (s)": portada}}]}).raise_for_status()
                     subir_adjunto(r["id"], mini, "Miniatura", "image/jpeg")
