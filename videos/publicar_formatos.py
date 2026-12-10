@@ -14,7 +14,7 @@ MODO ENSAYO por defecto: SOLO_MIRAR=1 (no sube ni escribe nada; solo dice qué h
 falta SOLO_MIRAR=0, y eso solo se activa con el permiso de Adrià.
 Secrets: AIRTABLE_TOKEN_FORMATOS, BUFFER_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
 Cupos: YouTube ~1.600 unidades por subida (4 al día + las 2 de siempre ≈ 9.600 de 10.000: muy justo); Buffer 2 peticiones."""
-import json, os, re, sys, urllib.parse
+import base64, json, os, re, sys, time, urllib.parse
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -25,6 +25,7 @@ URL = f"https://api.airtable.com/v0/{BASE}/{urllib.parse.quote(TABLA)}"
 SOLO_MIRAR = os.environ.get("SOLO_MIRAR", "1") != "0"
 MADRID = ZoneInfo("Europe/Madrid")
 CANAL_IG = "6ac6ce226a5c39ccb6482641"
+REPO, RAMA_VIDEOS = "DichoYHecho/panel-videos", "videos-publicos"
 YT = "https://www.googleapis.com/youtube/v3"
 ANTES_YT = timedelta(hours=36)
 # Antirráfaga (9 dic 2026): el 7 dic se aprobaron en bloque 16 vídeos con la hora ya pasada y salieron los 16 a la vez.
@@ -155,17 +156,58 @@ def canal_facebook():
     return _fb
 
 
-def buffer_publicar(f):
-    """Reel de Instagram (obligatorio) y Reel de Facebook (si hay canal). Un fallo de Facebook no bloquea lo demás:
+def gh():
+    return {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"}
+
+
+def alojar(nombre, cuando, url_airtable):
+    """10 dic 2026: los enlaces de los adjuntos de Airtable caducan en horas y Buffer descarga el vídeo a la hora de
+    publicar. Para dejar el Reel PROGRAMADO a su hora exacta, el vídeo se aloja en la rama pública «videos-publicos»
+    del repositorio (enlace permanente) y se borra a los 2 días. Devuelve la URL directa."""
+    ruta = f"{cuando:%Y%m%d}_{nombre}.mp4"
+    api = f"https://api.github.com/repos/{REPO}/contents/{ruta}"
+    raw = f"https://raw.githubusercontent.com/{REPO}/{RAMA_VIDEOS}/{ruta}"
+    ya = requests.get(api, headers=gh(), params={"ref": RAMA_VIDEOS}, timeout=60)
+    if ya.status_code != 200:
+        datos = requests.get(url_airtable, timeout=300).content
+        r = requests.put(api, headers=gh(), timeout=300, json={"message": f"Vídeo {nombre}", "branch": RAMA_VIDEOS,
+                                                              "content": base64.b64encode(datos).decode()})
+        if r.status_code >= 400:
+            raise RuntimeError(f"alojar {r.status_code}: {r.text[:200]}")
+    for _ in range(12):  # espera a que el enlace funcione
+        h = requests.head(raw, timeout=30, allow_redirects=True)
+        if h.status_code == 200 and "video" in h.headers.get("content-type", ""):
+            return raw
+        time.sleep(5)
+    raise RuntimeError(f"el enlace {raw} no responde como vídeo")
+
+
+def limpiar_alojados():
+    """Borra de la rama pública los vídeos de hace más de 2 días (el nombre empieza por su fecha AAAAMMDD)."""
+    r = requests.get(f"https://api.github.com/repos/{REPO}/contents/", headers=gh(), params={"ref": RAMA_VIDEOS}, timeout=60)
+    if r.status_code != 200:
+        return
+    corte = (datetime.now(MADRID) - timedelta(days=2)).strftime("%Y%m%d")
+    for x in r.json():
+        m = re.match(r"(\d{8})_.*\.mp4$", x["name"])
+        if m and m.group(1) < corte:
+            requests.delete(x["url"], headers=gh(), timeout=60,
+                            json={"message": f"Borrar {x['name']}", "sha": x["sha"], "branch": RAMA_VIDEOS})
+
+
+def buffer_publicar(f, url=None, cuando=None):
+    """Reel de Instagram (obligatorio) y Reel de Facebook (si hay canal). Con «cuando» (futuro) se PROGRAMA en Buffer a
+    esa hora exacta (customScheduled); sin él sale ya (shareNow). Un fallo de Facebook no bloquea lo demás:
     se apunta sin «⚠️» (que sí bloquea el paso a «Publicado»)."""
     portada = int((f.get("Portada (s)") or 1) * 1000)
-    var = {"t": (f.get("Descripción") or "")[:2200], "v": f["Vídeo"][0]["url"]}
+    var = {"t": (f.get("Descripción") or "")[:2200], "v": url or f["Vídeo"][0]["url"]}
+    modo = "shareNow" if cuando is None else 'customScheduled, dueAt: "%s"' % cuando.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     q = """mutation Publicar($t: String!, $v: String!) {
- reel: createPost(input: { text: $t, channelId: "%s", schedulingType: automatic, mode: shareNow,
+ reel: createPost(input: { text: $t, channelId: "%s", schedulingType: automatic, mode: %s,
    assets: [ { video: { url: $v, metadata: { thumbnailOffset: %d } } } ],
    metadata: { instagram: { type: reel, shouldShareToFeed: false, isAiGenerated: true } } })
    { ... on PostActionSuccess { post { id status } } ... on MutationError { message } }
-}""" % (CANAL_IG, portada)
+}""" % (CANAL_IG, modo, portada)
     d = buffer_gql(q, var)
     if d.get("errors"):
         raise RuntimeError("Buffer: " + json.dumps(d["errors"], ensure_ascii=False)[:300])
@@ -175,11 +217,11 @@ def buffer_publicar(f):
     if fb:
         try:
             q = """mutation Publicar($t: String!, $v: String!) {
- facebook: createPost(input: { text: $t, channelId: "%s", schedulingType: automatic, mode: shareNow,
+ facebook: createPost(input: { text: $t, channelId: "%s", schedulingType: automatic, mode: %s,
    assets: [ { video: { url: $v } } ],
    metadata: { facebook: { type: reel } } })
    { ... on PostActionSuccess { post { id status } } ... on MutationError { message } }
-}""" % fb
+}""" % (fb, modo)
             d = buffer_gql(q, var)
             if d.get("errors"):
                 out["facebook"] = "fallo (" + json.dumps(d["errors"], ensure_ascii=False)[:150] + ")"
@@ -273,6 +315,25 @@ def main():
             except Exception as e:
                 fallos.append(f"{nombre}: {e}")
                 hecho.append(f"YouTube ⚠️ {str(e)[:120]}")
+        # Instagram y Facebook: si su hora aún no ha llegado, se PROGRAMAN en Buffer a su hora exacta (10 dic 2026)
+        if cuando > ahora + timedelta(minutes=5):
+            if f.get("ID Buffer"):
+                hecho.append("Buffer ya (programado)")
+            elif SOLO_MIRAR:
+                hecho.append(f"Reel y Facebook: se programarían en Buffer para las {cuando:%H:%M}")
+            else:
+                try:
+                    url = alojar(nombre, cuando, f["Vídeo"][0]["url"])
+                    ids = buffer_publicar(f, url, cuando)
+                    cambios["ID Buffer"] = " · ".join(f"{k}: {v}" for k, v in ids.items()) + f" · programado {cuando:%d/%m %H:%M}"
+                    guardar(r["id"], {"ID Buffer": cambios["ID Buffer"]})
+                    malos = [k for k, v in ids.items() if v.startswith("⚠️")]
+                    if malos:
+                        fallos.append(f"{nombre}: Buffer falló al programar {', '.join(malos)}")
+                    hecho.append("Buffer programado ✅" if not malos else f"Buffer ⚠️ {cambios['ID Buffer'][:120]}")
+                except Exception as e:
+                    fallos.append(f"{nombre}: {e}")
+                    hecho.append(f"Buffer ⚠️ {str(e)[:120]}")
         # Instagram y Facebook: en cuanto llega su hora
         if cuando <= ahora:
             if f.get("ID Buffer"):
@@ -312,6 +373,8 @@ def main():
                 guardar(r["id"], {"Estado": "Publicado", "Comprobación": f"✅ {ahora:%d/%m %H:%M} · YouTube, Reel y Facebook"})
                 hecho.append("→ Publicado")
         filas.append(f"| {nombre} | {cuando:%d/%m %H:%M} | {' · '.join(hecho)} |")
+    if not SOLO_MIRAR and os.environ.get("GITHUB_TOKEN"):
+        limpiar_alojados()
     print("\n".join(filas))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:

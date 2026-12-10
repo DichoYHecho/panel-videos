@@ -13,6 +13,8 @@ on:
         description: "Solo mirar (no publica nada, aunque PUBLICAR_FORMATOS=si)"
         type: boolean
         default: false
+permissions:
+  contents: write   # aloja los vídeos en la rama «videos-publicos» (10 dic 2026)
 concurrency:
   group: publicar-formatos
   cancel-in-progress: false
@@ -34,4 +36,5 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python videos/publicar_formatos.py
