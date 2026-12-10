@@ -4,7 +4,9 @@
 name: Publicar formatos nuevos
 on:
   schedule:
-    - cron: "15 */2 * * *"   # cada 2 h (solo cuando esté en main; YouTube sale a su hora gracias a publishAt)
+    # 10 dic 2026: GitHub solo lanzaba 1-3 de las 12 ejecuciones diarias (el Reel de Instagram sale al ejecutarse, no a su hora).
+    # Ahora cada hora, a un minuto poco cargado (no a en punto). YouTube sale a su hora gracias a publishAt.
+    - cron: "22 * * * *"
   workflow_dispatch:
     inputs:
       ensayo:
