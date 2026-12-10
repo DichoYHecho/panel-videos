@@ -176,10 +176,10 @@ def alojar(nombre, cuando, url_airtable):
             raise RuntimeError(f"alojar {r.status_code}: {r.text[:200]}")
     for _ in range(12):  # espera a que el enlace funcione
         h = requests.head(raw, timeout=30, allow_redirects=True)
-        if h.status_code == 200 and "video" in h.headers.get("content-type", ""):
+        if h.status_code == 200 and int(h.headers.get("content-length") or 0) > 10000:  # raw sirve el .mp4 como octet-stream
             return raw
         time.sleep(5)
-    raise RuntimeError(f"el enlace {raw} no responde como vídeo")
+    raise RuntimeError(f"el enlace {raw} no responde")
 
 
 def limpiar_alojados():
