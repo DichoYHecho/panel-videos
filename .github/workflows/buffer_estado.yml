@@ -1,0 +1,16 @@
+# 12 dic 2026: diagnóstico de solo lectura de Buffer (canales y estado de los posts de los últimos días). Solo a mano.
+name: Estado de Buffer
+on:
+  workflow_dispatch:
+jobs:
+  estado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python videos/buffer_estado.py
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
