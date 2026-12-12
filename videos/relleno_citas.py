@@ -1,6 +1,7 @@
 """Relleno automático (12 dic 2026, pedido por Adrià): que nunca pase un día sin vídeo.
 
-Si en «Formatos DyH» NO queda ningún vídeo en «Aprobado» (ni programado ni pendiente de salir), se aprueba UNA
+Si en «Formatos DyH» NO queda ningún vídeo en «Aprobado» (ni programado ni pendiente de salir), primero se aprueba uno «Por Revisar»
+de esos mismos formatos (con vídeo y sin avisos) y, si no hay, se aprueba UNA
 publicación de las frases célebres de siempre («Panel de Contenido» → Publicaciones) para que Make la publique en su
 siguiente hueco (12:00 o 17:00). Solo se aprueba una que:
   - esté «Por Revisar», tenga «Vídeo» y NO tenga ningún aviso en «Avisos» (crédito pendiente, sin texto, etc.);
@@ -37,6 +38,15 @@ def main():
     if nuevos:
         print(f"Quedan {len(nuevos)} vídeos aprobados de los formatos nuevos: no hace falta relleno.")
         return
+    # 1.º: un vídeo «Por Revisar» de los propios formatos nuevos (con vídeo y sin avisos): sale por GitHub sin depender de Make
+    propios = listar(FORMATOS, T_VID, "AND({Estado}='Por Revisar', {Vídeo}, LEN({Avisos}&'')=0)", ["Nombre"], orden="Publicar el", tope=3, token=tf)
+    if propios:
+        n = propios[0]["fields"].get("Nombre", "?")
+        print(f"Formatos nuevos vacío: se aprueba el vídeo «{n}» de los propios formatos nuevos" + (" [solo mirar]" if SOLO_MIRAR else ""))
+        if not SOLO_MIRAR:
+            api("PATCH", f"https://api.airtable.com/v0/{FORMATOS}/{urllib.parse.quote(T_VID)}", tf, {"records": [{"id": propios[0]["id"], "fields": {"Estado": "Aprobado"}}]})
+        return
+    # 2.º: una frase célebre de siempre (Panel de Contenido), que publica Make
     esperando = listar(PANEL, T_PUB, "{Estado}='Aprobado'", ["Autor"], token=tp)
     if len(esperando) >= MAX_ESPERANDO:
         print(f"Formatos nuevos vacío, pero ya hay {len(esperando)} frases aprobadas esperando en Panel de Contenido: nada que hacer.")
