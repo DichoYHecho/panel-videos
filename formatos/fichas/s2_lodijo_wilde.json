@@ -1,0 +1,61 @@
+{
+ "id": "s2_lodijo_wilde",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Oscar Wilde? «Sé tú mismo; los demás puestos ya están ocupados»",
+ "descripcion": "Se cita en todas partes como de Oscar Wilde, pero no está en ninguna de sus obras. La primera vez que aparece es en un mensaje anónimo de internet de 1999, casi cien años después de su muerte.\n\n¿Dónde la habías leído tú?\n\n#citascelebres #dichoyhecho #oscarwilde #frasesfalsas #autoestima",
+ "fuentes": "Quote Investigator (20 ene 2014), «Be Yourself. Everyone Else Is Already Taken»: no figura en la obra de Wilde (tampoco en «The Wit & Wisdom of Oscar Wilde», R. Keyes, 1996); primera aparición exacta en un mensaje de Usenet del 27 dic 1999, sin atribución; primera atribución a Wilde en una página web del 8 sep 2000.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase tan popular de Oscar Wilde... ⟦giro⟧no es de Wilde?\n\n⟦cita⟧Sé tú mismo; los demás puestos ya están ocupados.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Aparece por primera vez en ⟦anio⟧1999, en ⟦doc⟧un mensaje anónimo de un foro de internet.\n\n⟦autorNodo⟧Pero Wilde vivió de ⟦vida0⟧1854 a ⟦vida1⟧1900: ⟦murio⟧murió ⟦anios⟧noventa y nueve años antes.\n\n⟦pregunta⟧¿Dónde la habías leído tú?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s2_lodijo_wilde.jpg",
+   "wiki": "Oscar Wilde"
+  }
+ ],
+ "props": {
+  "foto": "gen/s2_lodijo_wilde.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s2_lodijo_wilde.jpg",
+  "autor": "Oscar Wilde",
+  "cita": "Sé tú *mismo*; los demás puestos ya están ocupados.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase tan popular de Oscar Wilde…",
+   "b": "no es de Wilde?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1999,
+   "doc": "Usenet",
+   "docSub": "foro de internet",
+   "nace": 1854,
+   "muere": 1900
+  },
+  "pregunta": "¿Dónde la habías *leído* tú?"
+ },
+ "orden": 15
+}
