@@ -1,0 +1,32 @@
+# 12 dic 2026: si no quedan vídeos aprobados de los formatos nuevos, aprueba UNA frase célebre de siempre (Panel de
+# Contenido) para que Make la publique a las 12:00 o a las 17:00. Varias horas de intento porque GitHub se salta
+# muchas ejecuciones programadas (a Madrid en invierno: 08:12 UTC = 09:12, antes de las 12:00; 14:12 UTC = 15:12, antes de las 17:00).
+name: Relleno de frases
+on:
+  schedule:
+    - cron: "12 7,8,9,10 * * *"
+    - cron: "12 12,13,14,15 * * *"
+  workflow_dispatch:
+    inputs:
+      solo_mirar:
+        description: "Solo mirar (no aprueba nada)"
+        type: boolean
+        default: false
+concurrency:
+  group: relleno-citas
+  cancel-in-progress: false
+jobs:
+  relleno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Rellenar si hace falta
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          AIRTABLE_TOKEN_FORMATOS: ${{ secrets.AIRTABLE_TOKEN_FORMATOS }}
+          SOLO_MIRAR: ${{ inputs.solo_mirar && '1' || '0' }}
+        run: python videos/relleno_citas.py
