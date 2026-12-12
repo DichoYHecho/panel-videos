@@ -1,0 +1,61 @@
+{
+ "id": "s2_lodijo_disney",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Walt Disney? «Si puedes soñarlo, puedes hacerlo»",
+ "descripcion": "Es la frase de Walt Disney por excelencia, pero lo más probable es que la escribiera el imaginero Tom Fitzgerald en 1983 para una atracción de EPCOT, diecisiete años después de la muerte de Disney.\n\n¿Y tú, qué sueñas hacer?\n\n#citascelebres #dichoyhecho #waltdisney #frasesfalsas #suenos",
+ "fuentes": "Notes from Neverland, «Did Walt Disney Ever Say the “If You Can Dream It, You Can Do It” Quote?»: el imaginero Tom Fitzgerald es «probablemente el verdadero autor» y la habría escrito para Horizons (EPCOT Center, 1983); no hay pruebas de que Walt Disney (1901-1966) la dijera en vida.",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase que se atribuye a Walt Disney... ⟦giro⟧probablemente no la dijo él?\n\n⟦cita⟧Si puedes soñarlo, puedes hacerlo.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Se atribuye al imaginero Tom Fitzgerald, en ⟦anio⟧1983, para ⟦doc⟧una atracción de EPCOT llamada Horizons.\n\n⟦autorNodo⟧Pero Disney vivió de ⟦vida0⟧1901 a ⟦vida1⟧1966: ⟦murio⟧murió ⟦anios⟧diecisiete años antes.\n\n⟦pregunta⟧¿Y tú, qué sueñas hacer?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/s2_lodijo_disney.jpg",
+   "wiki": "Walt Disney"
+  }
+ ],
+ "props": {
+  "foto": "gen/s2_lodijo_disney.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/s2_lodijo_disney.jpg",
+  "autor": "Walt Disney",
+  "cita": "Si puedes *soñarlo*, puedes hacerlo.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase que se atribuye a Walt Disney…",
+   "b": "probablemente no la dijo él?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1983,
+   "doc": "Tom Fitzgerald",
+   "docSub": "atracción Horizons, EPCOT",
+   "nace": 1901,
+   "muere": 1966
+  },
+  "pregunta": "¿Y tú, qué *sueñas* hacer?"
+ },
+ "orden": 16
+}
