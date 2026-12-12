@@ -1,4 +1,4 @@
-# Estadísticas de YouTube · Dicho y Hecho (11/12/2026)
+# Estadísticas de YouTube · Dicho y Hecho (12/12/2026)
 
 Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
@@ -6,8 +6,8 @@ Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
 | Formato | Shorts | A los 2 días | A los 7 días | Total hoy |
 |---|---|---|---|---|
-| quiz | 29 | 467 (29) | 473 (21) | 473 |
-| clásico | 104 | 1066 (100) | 1139 (82) | 1063 |
+| quiz | 29 | 467 (29) | 473 (23) | 473 |
+| clásico | 105 | 1050 (104) | 1139 (82) | 1065 |
 
 Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún no es fiable).
 
@@ -16,28 +16,28 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | Hora | Shorts | Visitas medianas |
 |---|---|---|
 | 02:00 | 13 | 701 |
-| 05:00 | 4 | 539 |
+| 05:00 | 5 | 436 |
 | 10:00 | 1 | 339 |
-| 11:00 | 1 | 93 |
+| 11:00 | 1 | 181 |
 | 12:00 | 31 | 1322 |
-| 13:00 | 1 | 47 |
-| 16:00 | 17 | 349 |
+| 13:00 | 1 | 48 |
+| 16:00 | 17 | 350 |
 | 17:00 | 45 | 1114 |
 | 18:00 | 1 | 1135 |
 | 20:00 | 12 | 360 |
-| 21:00 | 1 | 161 |
+| 21:00 | 1 | 175 |
 | 22:00 | 2 | 726 |
-| 23:00 | 4 | 296 |
+| 23:00 | 4 | 505 |
 
 ## Por día de la semana
 
 | Día | Shorts | Visitas medianas |
 |---|---|---|
 | lunes | 32 | 642 |
-| martes | 15 | 1007 |
+| martes | 15 | 1008 |
 | miércoles | 17 | 749 |
-| jueves | 17 | 332 |
-| viernes | 14 | 1176 |
+| jueves | 17 | 481 |
+| viernes | 15 | 1174 |
 | sábado | 20 | 1071 |
 | domingo | 18 | 1116 |
 
@@ -45,16 +45,16 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 
 | Título | Formato | Visitas | Me gusta | Comentarios |
 |---|---|---|---|---|
-| Frase de Santa Teresa de Jesús: «Nada te turbe, nada te espante, todo  | clásico | 2364 | 233 | 6 |
-| Frase de José Martí: «Ser bueno es el único modo de ser dichoso. Ser c | clásico | 1800 | 63 | 1 |
+| Frase de José Martí: «Ser bueno es el único modo de ser dichoso. Ser c | clásico | 1805 | 63 | 1 |
 | Frase de Blaise Pascal: «El corazón tiene sus razones, que la razón no | clásico | 1477 | 42 | 1 |
 | Frase de Francisco de Quevedo: «Poderoso caballero es don Dinero.» | clásico | 1451 | 23 | 1 |
 | Frase de Gabriela Mistral: «Amarás la belleza, que es la sombra de Dio | clásico | 1431 | 43 | 1 |
-| Frase de Rubén Darío: «Juventud, divino tesoro, ¡ya te vas para no vol | clásico | 1383 | 44 | 1 |
 | Frase de Victor Hugo: «Se resiste a la invasión de los ejércitos; no s | clásico | 1315 | 24 | 1 |
-| Frase de Simón Bolívar: «Moral y luces son los polos de una República; | clásico | 1276 | 13 | 3 |
+| Frase de Simón Bolívar: «Moral y luces son los polos de una República; | clásico | 1277 | 13 | 3 |
 | Frase de Galileo Galilei: «La filosofía está escrita en este grandísim | clásico | 1236 | 34 | 1 |
-| Frase de Miguel Hernández: «Para la libertad sangro, lucho, pervivo.» | clásico | 1223 | 21 | 3 |
+| Frase de Miguel Hernández: «Para la libertad sangro, lucho, pervivo.» | clásico | 1226 | 21 | 3 |
+| Frase de Jane Austen: «Hay en mí una obstinación que nunca tolera que  | clásico | 1215 | 30 | 1 |
+| Frase de Voltaire: «Eso está bien dicho —respondió Cándido—, pero hay  | clásico | 1199 | 23 | 1 |
 
 ## Los 10 con menos visitas (últimas 4 semanas)
 
@@ -69,4 +69,4 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | ¿Lo dijo Lincoln? «No puedes engañar a todos todo el tiempo» | clásico | 9 | 0 | 1 |
 | «Ladran, Sancho, señal que cabalgamos» no está en el Quijote | clásico | 14 | 0 | 1 |
 | ¿Frase de Simone Weil, Simone de Beauvoir o Julio Cortázar? «No se nac | quiz | 16 | 1 | 1 |
-| Hobbes contra Rousseau: ¿nacemos buenos o malos? | clásico | 20 | 1 | 1 |
+| Hobbes contra Rousseau: ¿nacemos buenos o malos? | clásico | 22 | 1 | 1 |
