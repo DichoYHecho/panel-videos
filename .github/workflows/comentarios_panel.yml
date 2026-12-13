@@ -1,0 +1,36 @@
+# 13 dic 2026: panel central de comentarios (tabla «Comentarios» de Formatos DyH en Airtable).
+# Trae los comentarios nuevos, deja 3 respuestas sugeridas y envía las filas marcadas «Enviar».
+# GitHub se salta muchas ejecuciones programadas: para enviar una respuesta al momento, usa «Run workflow».
+name: Panel de comentarios
+on:
+  schedule:
+    - cron: "25 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      solo_mirar:
+        description: "Solo mirar (no guarda ni envía nada)"
+        type: boolean
+        default: false
+concurrency:
+  group: comentarios-panel
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Traer comentarios y enviar respuestas
+        env:
+          AIRTABLE_TOKEN_FORMATOS: ${{ secrets.AIRTABLE_TOKEN_FORMATOS }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SOLO_MIRAR: ${{ inputs.solo_mirar && '1' || '0' }}
+        run: python videos/comentarios_panel.py
