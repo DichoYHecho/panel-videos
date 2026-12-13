@@ -55,7 +55,7 @@ def cuando(formato, orden):
     return dia.isoformat()
 
 
-HUECOS = [(5, 0), (11, 0), (17, 0), (23, 0)]  # 4 vídeos al día (9 dic 2026), igual que en publicar_formatos.py
+HUECOS = [(12, 0), (12, 30), (17, 0), (17, 30)]  # 13 dic 2026: las horas que mejor rinden en YouTube (12:00 y 17:00); 4 al día
 
 
 def siguiente_hueco(ocupados):

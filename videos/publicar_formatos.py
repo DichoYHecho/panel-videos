@@ -35,7 +35,7 @@ ANTES_YT = timedelta(hours=36)
 TARDE = timedelta(hours=6)
 MAX_PASADA = 4
 # 4 vídeos al día (9 dic 2026, a petición de Adrià), a estas horas de Madrid, sea cual sea su formato.
-HUECOS = [(5, 0), (11, 0), (17, 0), (23, 0)]
+HUECOS = [(12, 0), (12, 30), (17, 0), (17, 30)]  # 13 dic 2026: las horas que mejor rinden en YouTube (12:00 y 17:00); 4 al día
 
 
 def at():
