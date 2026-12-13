@@ -3,7 +3,7 @@ Airtable (base «Formatos DyH»), deja 3 respuestas sugeridas y envía las que A
 
 Cada ejecución:
 1. TRAER: comentarios nuevos de los últimos Shorts de YouTube (1 unidad de cuota por página de 100). Se saltan
-   los del propio canal y los que el canal ya contestó. Cada uno se guarda con Estado «Nuevo», y Gemini (nivel
+   los del propio canal; los que el canal ya contestó se guardan como «Enviado» (histórico). Cada nuevo se guarda con Estado «Nuevo», y Gemini (nivel
    gratuito) escribe 3 respuestas sugeridas, en el idioma del comentario y sin inventar datos.
 2. ENVIAR: las filas con Estado «Enviar» y la columna «Respuesta» rellena se publican como respuesta en la red
    de origen (YouTube: 50 unidades cada una, de 10.000 al día) y pasan a «Enviado» (o «Error» con el motivo).
@@ -129,8 +129,9 @@ def yt_nuevos(token, conocidos):
         if tl["id"] in conocidos or (s.get("authorChannelId") or {}).get("value") == canal:
             continue
         resp = (it.get("replies") or {}).get("comments", [])
-        if any((r["snippet"].get("authorChannelId") or {}).get("value") == canal for r in resp):
-            continue  # ya lo contestó el canal
+        mias = [r["snippet"].get("textDisplay") or r["snippet"].get("textOriginal") or ""
+                for r in resp if (r["snippet"].get("authorChannelId") or {}).get("value") == canal]
+        s = dict(s, _respuesta=mias[0] if mias else None)  # ya contestado por el canal: se guarda como histórico
         pend.append((tl["id"], s))
     titulos = {}
     ids = sorted({s["videoId"] for _, s in pend})
@@ -142,6 +143,7 @@ def yt_nuevos(token, conocidos):
         fecha = datetime.fromisoformat(s["publishedAt"].replace("Z", "+00:00")).isoformat()
         out.append({"id": cid, "red": "YouTube", "autor": s.get("authorDisplayName", ""),
                     "texto": s.get("textDisplay") or s.get("textOriginal") or "", "fecha": fecha,
+                    "respuesta": s.get("_respuesta"),
                     "publicacion": titulos.get(s["videoId"], s["videoId"]),
                     "enlace": f"https://www.youtube.com/watch?v={s['videoId']}&lc={cid}"})
     return out
@@ -168,16 +170,20 @@ def main():
     print(f"Comentarios nuevos de YouTube: {len(nuevos)}")
     registros = []
     for n in nuevos[:40]:
-        print(f"  · {n['autor']}: {n['texto'][:70]!r} ({n['publicacion'][:40]})")
+        print(f"  · {n['autor']}: {n['texto'][:70]!r} ({n['publicacion'][:40]})" + (" [ya contestado]" if n["respuesta"] else ""))
         if SOLO_MIRAR:
             continue
-        sug = sugerencias(n["texto"], n["publicacion"])
-        time.sleep(4)
-        reg = {"Comentario": n["texto"], "Estado": "Nuevo", "Red": n["red"], "Autor": n["autor"],
+        sug = [] if n["respuesta"] else sugerencias(n["texto"], n["publicacion"])
+        if not n["respuesta"]:
+            time.sleep(4)
+        reg = {"Comentario": n["texto"], "Estado": "Enviado" if n["respuesta"] else "Nuevo", "Red": n["red"], "Autor": n["autor"],
                "Publicación": n["publicacion"], "Fecha": n["fecha"], "Enlace": n["enlace"],
                "ID comentario": n["id"]}
         for i, s in enumerate(sug, 1):
             reg[f"Sugerencia {i}"] = s
+        if n["respuesta"]:
+            reg["Respuesta"] = n["respuesta"]
+            reg["Resultado"] = "Contestado antes desde fuera del panel"
         registros.append(reg)
     if registros:
         guardar_nuevas(registros)
