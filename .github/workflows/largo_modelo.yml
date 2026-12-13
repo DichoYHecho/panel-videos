@@ -26,3 +26,24 @@ jobs:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python videos/largo_modelo.py
+      - name: Miniatura y fotogramas (si YouTube deja descargar)
+        continue-on-error: true
+        env:
+          VIDEO: ${{ inputs.video }}
+        run: |
+          mkdir -p salida
+          curl -sL "https://i.ytimg.com/vi/$VIDEO/maxresdefault.jpg" -o salida/miniatura.jpg || true
+          pip install -q yt-dlp
+          sudo apt-get install -y -q ffmpeg >/dev/null
+          yt-dlp -q -f "worst[ext=mp4]/worst" -o salida/v.mp4 "https://www.youtube.com/watch?v=$VIDEO" || echo "yt-dlp no pudo descargar"
+          if [ -f salida/v.mp4 ]; then
+            ffmpeg -loglevel error -i salida/v.mp4 -vf "fps=1/15,scale=480:-1,tile=4x8" -frames:v 1 salida/fotogramas.jpg
+            rm salida/v.mp4
+          fi
+          ls -la salida
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modelo
+          path: salida
+          if-no-files-found: ignore
