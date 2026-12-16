@@ -26,7 +26,7 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | 16:00 | 17 | 350 |
 | 17:00 | 45 | 1118 |
 | 18:00 | 1 | 1136 |
-| 20:00 | 14 | 293 |
+| 20:00 | 14 | 297 |
 | 21:00 | 1 | 180 |
 | 22:00 | 2 | 728 |
 | 23:00 | 5 | 394 |
@@ -49,7 +49,7 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 |---|---|---|---|---|
 | Frase de Blaise Pascal: «El corazón tiene sus razones, que la razón no | clásico | 1480 | 42 | 1 |
 | Frase de Victor Hugo: «Se resiste a la invasión de los ejércitos; no s | clásico | 1316 | 24 | 1 |
-| Frase de Galileo Galilei: «La filosofía está escrita en este grandísim | clásico | 1242 | 34 | 1 |
+| Frase de Galileo Galilei: «La filosofía está escrita en este grandísim | clásico | 1246 | 34 | 1 |
 | Frase de Jane Austen: «Hay en mí una obstinación que nunca tolera que  | clásico | 1215 | 30 | 1 |
 | Frase de Voltaire: «Eso está bien dicho —respondió Cándido—, pero hay  | clásico | 1205 | 23 | 1 |
 | Frase de William Shakespeare: «Estamos hechos de la misma materia que  | clásico | 1159 | 44 | 2 |
@@ -64,7 +64,7 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 |---|---|---|---|---|
 | Hipócrates contra Séneca: ¿la vida es corta o la malgastamos? | clásico | 0 | 0 | 1 |
 | ¿Lo escribió la Madre Teresa? «Haz el bien de todos modos» | clásico | 1 | 1 | 1 |
-| «Pienso, luego existo» se escribió primero en francés | clásico | 3 | 0 | 2 |
+| «Pienso, luego existo» se escribió primero en francés | clásico | 4 | 0 | 2 |
 | Aristóteles contra Pascal: ¿necesitamos a los demás o saber estar solo | clásico | 6 | 0 | 1 |
 | ¿Frase de Charlotte Brontë, George Eliot o Emily Brontë? «Sean del mat | quiz | 6 | 0 | 1 |
 | ¿Frase de Lope de Vega, Luis de Góngora o Francisco de Quevedo? «Ándem | quiz | 7 | 1 | 1 |
