@@ -1,4 +1,4 @@
-# Estadísticas de YouTube · Dicho y Hecho (15/12/2026)
+# Estadísticas de YouTube · Dicho y Hecho (16/12/2026)
 
 Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
@@ -6,8 +6,8 @@ Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
 | Formato | Shorts | A los 2 días | A los 7 días | Total hoy |
 |---|---|---|---|---|
-| quiz | 35 | 390 (33) | 473 (29) | 339 |
-| clásico | 107 | 1042 (107) | 1078 (98) | 1048 |
+| quiz | 37 | 361 (34) | 473 (29) | 339 |
+| clásico | 107 | 1042 (107) | 1075 (100) | 1048 |
 
 Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún no es fiable).
 
@@ -15,19 +15,19 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 
 | Hora | Shorts | Visitas medianas |
 |---|---|---|
-| 02:00 | 15 | 650 |
+| 02:00 | 16 | 590 |
 | 05:00 | 6 | 323 |
-| 07:00 | 2 | 139 |
-| 09:00 | 1 | 140 |
+| 07:00 | 2 | 143 |
+| 09:00 | 1 | 151 |
 | 10:00 | 1 | 339 |
 | 11:00 | 1 | 209 |
-| 12:00 | 31 | 1329 |
+| 12:00 | 31 | 1330 |
 | 13:00 | 1 | 48 |
 | 16:00 | 17 | 350 |
 | 17:00 | 45 | 1118 |
-| 18:00 | 1 | 1135 |
-| 20:00 | 13 | 317 |
-| 21:00 | 1 | 178 |
+| 18:00 | 1 | 1136 |
+| 20:00 | 14 | 293 |
+| 21:00 | 1 | 180 |
 | 22:00 | 2 | 728 |
 | 23:00 | 5 | 394 |
 
@@ -35,9 +35,9 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 
 | Día | Shorts | Visitas medianas |
 |---|---|---|
-| lunes | 33 | 636 |
-| martes | 16 | 991 |
-| miércoles | 17 | 749 |
+| lunes | 33 | 638 |
+| martes | 17 | 972 |
+| miércoles | 18 | 745 |
 | jueves | 17 | 481 |
 | viernes | 15 | 1174 |
 | sábado | 21 | 1048 |
@@ -53,10 +53,10 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | Frase de Jane Austen: «Hay en mí una obstinación que nunca tolera que  | clásico | 1215 | 30 | 1 |
 | Frase de Voltaire: «Eso está bien dicho —respondió Cándido—, pero hay  | clásico | 1205 | 23 | 1 |
 | Frase de William Shakespeare: «Estamos hechos de la misma materia que  | clásico | 1159 | 44 | 2 |
-| «Ojo por ojo» no nació para pedir venganza | clásico | 1135 | 23 | 1 |
+| «Ojo por ojo» no nació para pedir venganza | clásico | 1136 | 23 | 1 |
 | Epicuro contra Quevedo: ¿la muerte es el final? | clásico | 1113 | 24 | 1 |
 | Pascal contra Kant: ¿corazón o razón? | clásico | 1074 | 25 | 5 |
-| Frase de Lope de Vega: «Creer que un cielo en un infierno cabe, dar la | clásico | 1065 | 20 | 1 |
+| Frase de Michel de Montaigne: «Cada hombre lleva en sí la forma entera | clásico | 1044 | 25 | 1 |
 
 ## Los 10 con menos visitas (últimas 4 semanas)
 
@@ -68,7 +68,7 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | Aristóteles contra Pascal: ¿necesitamos a los demás o saber estar solo | clásico | 6 | 0 | 1 |
 | ¿Frase de Charlotte Brontë, George Eliot o Emily Brontë? «Sean del mat | quiz | 6 | 0 | 1 |
 | ¿Frase de Lope de Vega, Luis de Góngora o Francisco de Quevedo? «Ándem | quiz | 7 | 1 | 1 |
-| ¿Lo dijo Lincoln? «No puedes engañar a todos todo el tiempo» | clásico | 9 | 0 | 1 |
+| ¿Lo dijo Lincoln? «No puedes engañar a todos todo el tiempo» | clásico | 10 | 0 | 1 |
 | «Ladran, Sancho, señal que cabalgamos» no está en el Quijote | clásico | 18 | 0 | 1 |
 | ¿Frase de Simone Weil, Simone de Beauvoir o Julio Cortázar? «No se nac | quiz | 20 | 1 | 1 |
-| ¿Frase de Sor Juana Inés de la Cruz, Miyamoto Musashi o Matsuo Bashō?  | quiz | 21 | 0 | 1 |
+| Hobbes contra Rousseau: ¿nacemos buenos o malos? | clásico | 23 | 2 | 1 |
