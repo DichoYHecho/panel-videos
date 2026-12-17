@@ -1,4 +1,4 @@
-# Estadísticas de YouTube · Dicho y Hecho (16/12/2026)
+# Estadísticas de YouTube · Dicho y Hecho (17/12/2026)
 
 Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
@@ -6,8 +6,8 @@ Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
 | Formato | Shorts | A los 2 días | A los 7 días | Total hoy |
 |---|---|---|---|---|
-| quiz | 37 | 361 (34) | 473 (29) | 339 |
-| clásico | 107 | 1042 (107) | 1075 (100) | 1048 |
+| quiz | 38 | 392 (36) | 473 (29) | 394 |
+| clásico | 107 | 1042 (107) | 1050 (104) | 1048 |
 
 Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún no es fiable).
 
@@ -15,21 +15,21 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 
 | Hora | Shorts | Visitas medianas |
 |---|---|---|
-| 02:00 | 16 | 590 |
+| 02:00 | 17 | 530 |
 | 05:00 | 6 | 323 |
 | 07:00 | 2 | 143 |
-| 09:00 | 1 | 151 |
+| 09:00 | 1 | 150 |
 | 10:00 | 1 | 339 |
 | 11:00 | 1 | 209 |
-| 12:00 | 31 | 1330 |
+| 12:00 | 31 | 1332 |
 | 13:00 | 1 | 48 |
 | 16:00 | 17 | 350 |
-| 17:00 | 45 | 1118 |
+| 17:00 | 45 | 1120 |
 | 18:00 | 1 | 1136 |
-| 20:00 | 14 | 297 |
+| 20:00 | 14 | 356 |
 | 21:00 | 1 | 180 |
 | 22:00 | 2 | 728 |
-| 23:00 | 5 | 394 |
+| 23:00 | 5 | 397 |
 
 ## Por día de la semana
 
@@ -38,7 +38,7 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | lunes | 33 | 638 |
 | martes | 17 | 972 |
 | miércoles | 18 | 745 |
-| jueves | 17 | 481 |
+| jueves | 18 | 418 |
 | viernes | 15 | 1174 |
 | sábado | 21 | 1048 |
 | domingo | 23 | 1012 |
@@ -49,14 +49,14 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 |---|---|---|---|---|
 | Frase de Blaise Pascal: «El corazón tiene sus razones, que la razón no | clásico | 1480 | 42 | 1 |
 | Frase de Victor Hugo: «Se resiste a la invasión de los ejércitos; no s | clásico | 1316 | 24 | 1 |
-| Frase de Galileo Galilei: «La filosofía está escrita en este grandísim | clásico | 1246 | 34 | 1 |
-| Frase de Jane Austen: «Hay en mí una obstinación que nunca tolera que  | clásico | 1215 | 30 | 1 |
+| Frase de Galileo Galilei: «La filosofía está escrita en este grandísim | clásico | 1248 | 34 | 1 |
 | Frase de Voltaire: «Eso está bien dicho —respondió Cándido—, pero hay  | clásico | 1205 | 23 | 1 |
-| Frase de William Shakespeare: «Estamos hechos de la misma materia que  | clásico | 1159 | 44 | 2 |
 | «Ojo por ojo» no nació para pedir venganza | clásico | 1136 | 23 | 1 |
 | Epicuro contra Quevedo: ¿la muerte es el final? | clásico | 1113 | 24 | 1 |
-| Pascal contra Kant: ¿corazón o razón? | clásico | 1074 | 25 | 5 |
+| Pascal contra Kant: ¿corazón o razón? | clásico | 1076 | 25 | 5 |
 | Frase de Michel de Montaigne: «Cada hombre lleva en sí la forma entera | clásico | 1044 | 25 | 1 |
+| ¿Frase de Simone Weil, Albert Camus o Julio Cortázar? «La atención es  | quiz | 1030 | 18 | 1 |
+| ¿Frase de Franz Kafka, Albert Einstein o Rainer Maria Rilke? «Un libro | quiz | 1015 | 14 | 1 |
 
 ## Los 10 con menos visitas (últimas 4 semanas)
 
