@@ -154,6 +154,10 @@ def main():
                 else:
                     print(f"[aviso] sin foto libre para «{tit}»", flush=True)
             v["foto"] = cache_fotos[tit][0]
+            if v["foto"]:
+                from PIL import Image
+                with Image.open(os.path.join(quiz.REMOTION, "public", v["foto"])) as im:
+                    v["aspecto"] = round(im.width / im.height, 3)
 
     # ---- música creada con código
     subprocess.run([sys.executable, os.path.join(quiz.AQUI, "musica.py"), os.path.join(PUB, "musica.wav"), f"{total:.1f}", "11"],
