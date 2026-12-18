@@ -1,0 +1,77 @@
+{
+  "id": "01_gandhi",
+  "titulo": "Lo que Gandhi dijo DE VERDAD (y las frases falsas que le atribuyen)",
+  "etiquetas": ["gandhi", "frases de gandhi", "frases falsas", "citas celebres", "sé el cambio", "marcha de la sal", "gandhi frases falsas", "mahatma gandhi"],
+  "gancho_descripcion": "Todos citan a Gandhi. Pocos saben qué dijo de verdad. Hoy comprobamos «Sé el cambio que quieres ver en el mundo», «ojo por ojo» y «primero te ignoran» contra los documentos.\n\n🎮 Ronda rápida de 5 preguntas al final: ¿cuántas aciertas? Déjalo en los comentarios.",
+  "fuentes": [
+    "Indian Opinion, 9 de agosto de 1913 (The Collected Works of Mahatma Gandhi, vol. XII).",
+    "Quote Investigator: «Be the Change You Wish to See in the World» (quoteinvestigator.com/2017/10/23/be-change/).",
+    "Quote Investigator: «An Eye for an Eye Will Make the Whole World Blind» (quoteinvestigator.com/?p=1790).",
+    "Quote Investigator: «My Life Is My Message» (quoteinvestigator.com/2021/07/31/life-message/).",
+    "Yale Book of Quotations (2006). Brian Morton, The New York Times, 2011.",
+    "Gizmodo (Matt Novak, 2015): «7 Gandhi quotes that are totally fake».",
+    "History.com: La Marcha de la Sal."
+  ],
+  "hashtags": "#gandhi #citascelebres #frasesfalsas",
+  "capitulos": [
+    {"titulo": "Gancho", "bloques": [
+      {"voz": "Gandhi murió en mil novecientos cuarenta y ocho.", "v": {"tipo": "retrato", "wiki": "Mahatma Gandhi", "pie": "Mahatma Gandhi · 1869-1948"}},
+      {"voz": "Y la frase que más se le atribuye en el mundo no aparece impresa hasta mil novecientos setenta y cuatro. Veintiséis años después de su muerte.", "v": {"tipo": "cifra", "num": "1974", "rotulo": "primera vez impresa: 26 años después de su muerte"}},
+      {"voz": "Hoy la verás en tazas, camisetas y discursos. Pero ¿la dijo alguna vez?", "v": {"tipo": "cita", "texto": "Sé el cambio que quieres ver en el mundo.", "autor": "Atribuida a Gandhi"}},
+      {"voz": "Hoy vamos a comprobar, con documentos y fechas, qué dijo Gandhi de verdad y qué no. Y al final, una ronda rápida de cinco preguntas: ¿cuántas aciertas? Déjalo en los comentarios.", "v": {"tipo": "cifra", "num": "5", "rotulo": "preguntas al final · ¿cuántas aciertas?"}}
+    ]},
+    {"titulo": "El mito: «sé el cambio»", "bloques": [
+      {"voz": "Empecemos por el mito. «Sé el cambio que quieres ver en el mundo».", "v": {"tipo": "cita", "texto": "Sé el cambio que quieres ver en el mundo.", "autor": "Atribuida a Gandhi", "sello": "¿DE GANDHI?", "selloColor": "amarillo"}},
+      {"voz": "Está en libros, en carteles y en miles de discursos, siempre con su nombre debajo. Pero cuando los investigadores buscan esa frase en sus escritos, no la encuentran.", "v": {"tipo": "retrato", "wiki": "Mahatma Gandhi", "pie": "Sus escritos no la contienen"}},
+      {"voz": "En dos mil seis, el Yale Book of Quotations recogió que la familia de Gandhi afirma que él lo decía, pero que la frase no está en sus escritos. Y en dos mil once, un artículo de The New York Times señaló lo mismo: no hay prueba documental.", "v": {"tipo": "linea", "hitos": [{"anio": "2006", "texto": "Yale Book of Quotations"}, {"anio": "2011", "texto": "The New York Times: no hay prueba"}], "activo": 1}}
+    ]},
+    {"titulo": "Lo que escribió de verdad", "bloques": [
+      {"voz": "Entonces, ¿qué escribió? Lo más parecido está en un artículo del nueve de agosto de mil novecientos trece, en la revista Indian Opinion. Ojo: el artículo trata de las mordeduras de serpiente.", "v": {"tipo": "documento", "cabecera": "Indian Opinion", "fecha": "9 de agosto de 1913", "texto": "Si pudiéramos cambiarnos a nosotros mismos, las tendencias del mundo también cambiarían.", "resalta": "cambiarnos a nosotros mismos"}},
+      {"voz": "Dice: «Si pudiéramos cambiarnos a nosotros mismos, las tendencias del mundo también cambiarían». Es una traducción al inglés de sus Obras completas, volumen doce.", "v": {"tipo": "documento", "cabecera": "Obras completas de Gandhi · vol. XII", "fecha": "Traducción al inglés", "texto": "Si pudiéramos cambiarnos a nosotros mismos, las tendencias del mundo también cambiarían.", "resalta": "cambiarnos a nosotros mismos"}},
+      {"voz": "La idea se parece. Las palabras, el tono y el eslogan, no.", "v": {"tipo": "cita", "texto": "La idea se parece. El eslogan, no."}}
+    ]},
+    {"titulo": "De dónde sale la frase", "bloques": [
+      {"voz": "Entonces, ¿de dónde sale? El rastro más antiguo que han encontrado es de mil novecientos setenta y cuatro. Una autora llamada Arleen Lorrance escribió un capítulo titulado «The Love Project», dentro de un libro de educación.", "v": {"tipo": "documento", "cabecera": "Developing Priorities and a Style", "fecha": "1974 · capítulo «The Love Project»", "texto": "«Sé el cambio que quieres ver que ocurra.»", "resalta": "Sé el cambio"}},
+      {"voz": "Ella escribió algo muy parecido, con sus propias palabras. Sin mencionar a Gandhi.", "v": {"tipo": "retrato", "foto": null, "pie": "Arleen Lorrance, 1974"}},
+      {"voz": "Después, la frase se fue repitiendo en la prensa de Estados Unidos entre mil novecientos setenta y cinco y mil novecientos setenta y ocho.", "v": {"tipo": "linea", "hitos": [{"anio": "1974", "texto": "Arleen Lorrance"}, {"anio": "1975-78", "texto": "La prensa de EE. UU. la repite"}, {"anio": "1987", "texto": "Un periódico se la atribuye a Gandhi"}], "activo": 1}},
+      {"voz": "Y en mil novecientos ochenta y siete, un periódico de Nuevo México, el Santa Fe New Mexican, la atribuye por primera vez a Gandhi, con el nombre debajo.", "v": {"tipo": "linea", "hitos": [{"anio": "1974", "texto": "Arleen Lorrance"}, {"anio": "1975-78", "texto": "La prensa de EE. UU. la repite"}, {"anio": "1987", "texto": "Un periódico se la atribuye a Gandhi"}], "activo": 2}}
+    ]},
+    {"titulo": "Segundo mito: «ojo por ojo»", "bloques": [
+      {"voz": "Segundo mito. «Ojo por ojo y el mundo acabará ciego».", "v": {"tipo": "cita", "texto": "Ojo por ojo y el mundo acabará ciego.", "autor": "Atribuida a Gandhi", "sello": "¿DE GANDHI?", "selloColor": "amarillo"}},
+      {"voz": "El Gandhi Institute for Nonviolence ha buscado y no ha encontrado ningún uso de esta frase por parte de Gandhi.", "v": {"tipo": "cifra", "num": "0", "rotulo": "usos documentados por Gandhi"}},
+      {"voz": "La versión más antigua con «ciegos» que han localizado es de mil novecientos catorce. La dijo un político canadiense, George Perry Graham, en la Cámara de los Comunes, en un debate sobre la pena de muerte.", "v": {"tipo": "linea", "hitos": [{"anio": "1914", "texto": "George P. Graham, Cámara de los Comunes"}, {"anio": "1947", "texto": "Louis Fischer, «Gandhi and Stalin»"}, {"anio": "1958", "texto": "Martin Luther King"}, {"anio": "1982", "texto": "La película «Gandhi»"}], "activo": 0}},
+      {"voz": "En mil novecientos cuarenta y siete, el periodista Louis Fischer la usa en su libro «Gandhi y Stalin», con su propia voz. Fue el primer texto que la relaciona con Gandhi.", "v": {"tipo": "linea", "hitos": [{"anio": "1914", "texto": "George P. Graham, Cámara de los Comunes"}, {"anio": "1947", "texto": "Louis Fischer, «Gandhi and Stalin»"}, {"anio": "1958", "texto": "Martin Luther King"}, {"anio": "1982", "texto": "La película «Gandhi»"}], "activo": 1}},
+      {"voz": "Martin Luther King la usó en mil novecientos cincuenta y ocho. Y en mil novecientos ochenta y dos, la película «Gandhi» se la puso en boca a su protagonista. Ahí se terminó de fijar.", "v": {"tipo": "linea", "hitos": [{"anio": "1914", "texto": "George P. Graham, Cámara de los Comunes"}, {"anio": "1947", "texto": "Louis Fischer, «Gandhi and Stalin»"}, {"anio": "1958", "texto": "Martin Luther King"}, {"anio": "1982", "texto": "La película «Gandhi»"}], "activo": 3}}
+    ]},
+    {"titulo": "Tercer mito: «primero te ignoran»", "bloques": [
+      {"voz": "Tercer mito. «Primero te ignoran, luego se ríen de ti, luego te combaten, luego ganas».", "v": {"tipo": "cita", "texto": "Primero te ignoran, luego se ríen de ti, luego te combaten, luego ganas.", "autor": "Atribuida a Gandhi", "sello": "FALSO", "selloColor": "rojo"}},
+      {"voz": "Es de un sindicalista estadounidense, Nicholas Klein, en un discurso de mil novecientos dieciocho. Lo cita el Christian Science Monitor.", "v": {"tipo": "cifra", "num": "1918", "rotulo": "Nicholas Klein, sindicalista de EE. UU."}},
+      {"voz": "Y «Vive como si fueras a morir mañana, aprende como si fueras a vivir siempre» aparece impresa, en versiones parecidas, desde mil ochocientos sesenta y siete. Gandhi nació en mil ochocientos sesenta y nueve.", "v": {"tipo": "linea", "hitos": [{"anio": "1867", "texto": "Primeras versiones impresas de «vive como si…»"}, {"anio": "1869", "texto": "Nace Gandhi"}], "activo": 1}}
+    ]},
+    {"titulo": "Lo que sí hizo", "bloques": [
+      {"voz": "Pero Gandhi no necesita frases que no dijo. Lo que sí hizo habla por él.", "v": {"tipo": "retrato", "wiki": "Salt March", "pie": "La Marcha de la Sal, 1930"}},
+      {"voz": "El doce de marzo de mil novecientos treinta salió caminando de su ashram de Sabarmati, con unas decenas de seguidores. Iba hacia el mar. Unos trescientos ochenta y seis kilómetros.", "v": {"tipo": "cifra", "num": "386 km", "rotulo": "a pie, desde el 12 de marzo de 1930"}},
+      {"voz": "El motivo era una ley: los británicos prohibían a los indios recoger o vender sal, y se quedaban con el monopolio y el impuesto. Gandhi llegó a Dandi con decenas de miles de personas detrás.", "v": {"tipo": "retrato", "wiki": "Salt March", "pie": "El impuesto de la sal"}},
+      {"voz": "Y al día siguiente caminó hasta la orilla del mar y recogió un puñado de sal natural del barro. Un gesto pequeño, que desafiaba una ley entera.", "v": {"tipo": "cifra", "num": "1 puñado", "rotulo": "de sal del barro. Desafió la ley."}},
+      {"voz": "Las autoridades británicas arrestaron a más de sesenta mil personas. Gandhi fue detenido el cinco de mayo.", "v": {"tipo": "cifra", "num": "+60.000", "rotulo": "personas detenidas · Gandhi, el 5 de mayo"}},
+      {"voz": "Y una frase suya sí la dijo, aunque no la inventó: «Mi vida es mi mensaje». En mil novecientos cuarenta y cinco, un periodista del Chicago Defender lo visitó en un día de silencio. Gandhi le contestó por escrito, en una libreta.", "v": {"tipo": "cita", "texto": "Mi vida es mi mensaje.", "autor": "Gandhi, años 40", "sello": "REAL", "selloColor": "verde"}},
+      {"voz": "En su libreta puso: «Mi vida es su propio mensaje». Y en mil novecientos cuarenta y siete, según el Newark Advocate, le dijo a un editor estadounidense: «Mi vida es mi mensaje». Pero ya la había dicho antes un misionero, Charles Garst, que murió en mil ochocientos noventa y ocho.", "v": {"tipo": "linea", "hitos": [{"anio": "1898", "texto": "Muere Charles Garst, que ya la decía"}, {"anio": "1945", "texto": "Gandhi, en su libreta"}, {"anio": "1947", "texto": "Newark Advocate"}], "activo": 2}}
+    ]},
+    {"titulo": "Ronda rápida: ¿verdadero o falso?", "bloques": [
+      {"voz": "Ronda rápida. Cinco afirmaciones. Verdadero o falso. Pregunta uno. Gandhi escribió tal cual «Sé el cambio que quieres ver en el mundo».", "v": {"tipo": "vf", "n": 1, "afirmacion": "Gandhi escribió «Sé el cambio que quieres ver en el mundo» tal cual."}},
+      {"voz": "Falso. Aparece por primera vez en mil novecientos setenta y cuatro, escrita por Arleen Lorrance.", "v": {"tipo": "vf", "n": 1, "afirmacion": "Gandhi escribió «Sé el cambio que quieres ver en el mundo» tal cual.", "revela": true, "respuesta": false, "explica": "Falso: la escribió Arleen Lorrance en 1974."}},
+      {"voz": "Pregunta dos. «Primero te ignoran, luego se ríen de ti» es de Gandhi.", "v": {"tipo": "vf", "n": 2, "afirmacion": "«Primero te ignoran, luego se ríen de ti…» es de Gandhi."}},
+      {"voz": "Falso. Es del sindicalista Nicholas Klein, en mil novecientos dieciocho.", "v": {"tipo": "vf", "n": 2, "afirmacion": "«Primero te ignoran, luego se ríen de ti…» es de Gandhi.", "revela": true, "respuesta": false, "explica": "Falso: es de Nicholas Klein, 1918."}},
+      {"voz": "Pregunta tres. En mil novecientos trece, Gandhi escribió que si pudiéramos cambiarnos a nosotros mismos, las tendencias del mundo también cambiarían.", "v": {"tipo": "vf", "n": 3, "afirmacion": "En 1913, Gandhi escribió que si pudiéramos cambiarnos a nosotros mismos, el mundo también cambiaría."}},
+      {"voz": "Verdadero. Está en Indian Opinion, el nueve de agosto de mil novecientos trece.", "v": {"tipo": "vf", "n": 3, "afirmacion": "En 1913, Gandhi escribió que si pudiéramos cambiarnos a nosotros mismos, el mundo también cambiaría.", "revela": true, "respuesta": true, "explica": "Verdadero: Indian Opinion, 9 de agosto de 1913."}},
+      {"voz": "Pregunta cuatro. La frase del «ojo por ojo» con el mundo ciego ya existía en mil novecientos catorce.", "v": {"tipo": "vf", "n": 4, "afirmacion": "La frase del «ojo por ojo» con el mundo ciego ya existía en 1914."}},
+      {"voz": "Verdadero. La usó el político canadiense George Perry Graham, treinta y cuatro años antes de la muerte de Gandhi.", "v": {"tipo": "vf", "n": 4, "afirmacion": "La frase del «ojo por ojo» con el mundo ciego ya existía en 1914.", "revela": true, "respuesta": true, "explica": "Verdadero: George Perry Graham, 1914."}},
+      {"voz": "Pregunta cinco, la última. La Marcha de la Sal recorrió unos trescientos ochenta y seis kilómetros.", "v": {"tipo": "vf", "n": 5, "afirmacion": "La Marcha de la Sal recorrió unos 386 kilómetros."}},
+      {"voz": "Verdadero. Doscientas cuarenta millas, desde Sabarmati hasta Dandi.", "v": {"tipo": "vf", "n": 5, "afirmacion": "La Marcha de la Sal recorrió unos 386 kilómetros.", "revela": true, "respuesta": true, "explica": "Verdadero: 240 millas, de Sabarmati a Dandi."}}
+    ]},
+    {"titulo": "Cierre", "bloques": [
+      {"voz": "Entonces, ¿qué dijo Gandhi de verdad? Menos eslóganes de lo que creemos, y más actos. Su mejor cita no está en una taza: fue caminar trescientos ochenta y seis kilómetros a buscar un puñado de sal.", "v": {"tipo": "retrato", "wiki": "Mahatma Gandhi", "pie": "Menos eslóganes. Más actos."}},
+      {"voz": "Si te ha servido, suscríbete: cada día, comprobamos lo que dijeron de verdad. Y cuéntame en los comentarios cuántas has acertado.", "v": {"tipo": "cierre", "texto": "¿Cuántas has acertado?"}}
+    ]}
+  ]
+}

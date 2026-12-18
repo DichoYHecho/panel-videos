@@ -1,0 +1,97 @@
+name: Vídeo largo documental (sin publicar)
+
+# 18 dic 2026: monta un vídeo largo «Lo que X dijo DE VERDAD» a partir de un guion de largos/*.json.
+# NO publica nada: deja el vídeo y los metadatos (título, descripción con capítulos, etiquetas) como artefacto «documental».
+# voz = prueba → voz falsa en silencio, solo para revisar las imágenes (no gasta cupo de Gemini).
+# voz = real   → voz de Gemini (3-4 audios del cupo diario, que comparten los Shorts y el quiz); se guarda en caché.
+# Además sube unos fotogramas pequeños a la rama «vista-documental» para poder revisar el aspecto sin descargar el vídeo.
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Guion"
+        default: "largos/01_gandhi.json"
+      voz:
+        description: "prueba (silencio, no gasta cupo) o real (voz de Gemini)"
+        default: "prueba"
+
+concurrency:
+  group: videos   # nunca a la vez que el montaje diario
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  documental:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      VOZ_PRUEBA: ${{ inputs.voz != 'real' && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Instalar FFmpeg
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+      - name: Instalar librerías de Python
+        run: pip install -r requirements.txt
+      - name: Instalar Remotion y su navegador
+        working-directory: remotion
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+      - name: Caché del modelo de Whisper «medium»
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-medium-v1
+      - name: Recuperar las voces ya hechas
+        uses: actions/cache/restore@v4
+        with:
+          path: cache/voces
+          key: voces-${{ github.run_id }}
+          restore-keys: voces-
+      - name: Montar el vídeo (no publica nada)
+        run: python videos/documental.py "${{ inputs.guion }}"
+        env:
+          DEPURAR_VOZ: salida_documental/depurar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: documental
+          path: |
+            salida_documental/*.mp4
+            salida_documental/metadatos.json
+            salida_documental/props.json
+            salida_documental/depurar
+          retention-days: 14
+      - name: Guardar las voces (para no gastar cupo si se repite)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache/voces
+          key: voces-${{ github.run_id }}
+      - name: Fotogramas de revisión (rama vista-documental)
+        if: always()
+        run: |
+          set -e
+          V=$(ls salida_documental/*.mp4 | head -1)
+          mkdir -p vista
+          ffmpeg -loglevel error -i "$V" -vf "fps=1/12,scale=960:-1" -q:v 4 vista/f%03d.jpg
+          cp salida_documental/metadatos.json vista/
+          cd vista
+          git init -q -b vista-documental
+          git config user.name "dicho-y-hecho-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A; git commit -qm "Fotogramas del documental (run ${{ github.run_id }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vista-documental
