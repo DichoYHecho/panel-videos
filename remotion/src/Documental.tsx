@@ -101,7 +101,7 @@ const Retrato: React.FC<{v: Extract<Visual, {tipo: 'retrato'}>; t: number; dur: 
 				</>
 			) : null}
 			{v.pie ? (
-				<div style={{position: 'absolute', left: 120, bottom: 210, opacity: rampa(t, 0.4, 0.5), transform: `translateY(${(1 - rampa(t, 0.4, 0.5)) * 18}px)`}}>
+				<div style={{position: 'absolute', left: 120, bottom: 250, opacity: rampa(t, 0.4, 0.5), transform: `translateY(${(1 - rampa(t, 0.4, 0.5)) * 18}px)`}}>
 					<div style={{width: 90, height: 6, background: AMARILLO, marginBottom: 18}} />
 					<div style={{fontFamily: PLAYFAIR, fontWeight: 800, fontSize: 64, color: '#fff', textShadow: '0 4px 18px rgba(0,0,0,0.7)'}}>{v.pie}</div>
 				</div>
