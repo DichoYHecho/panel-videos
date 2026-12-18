@@ -8,7 +8,7 @@ import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentF
 import {AMARILLO, FPS, INTER, PLAYFAIR, PLAYFAIR_IT, ROJO, VERDE, azar, pop, rampa} from './base';
 
 export type Visual =
-	| {tipo: 'retrato'; foto?: string | null; pie?: string; foco?: [number, number]}
+	| {tipo: 'retrato'; foto?: string | null; pie?: string; foco?: [number, number]; aspecto?: number}
 	| {tipo: 'cita'; texto: string; autor?: string; sello?: string; selloColor?: 'rojo' | 'verde' | 'amarillo'}
 	| {tipo: 'documento'; cabecera: string; fecha?: string; texto: string; resalta?: string}
 	| {tipo: 'cifra'; num: string; rotulo: string}
@@ -60,7 +60,29 @@ const Retrato: React.FC<{v: Extract<Visual, {tipo: 'retrato'}>; t: number; dur: 
 	const [fx, fy] = v.foco ?? [0.5, 0.35];
 	return (
 		<AbsoluteFill>
-			{v.foto ? (
+			{v.foto && (v.aspecto ?? 2) < 1.45 ? (
+				<>
+					<Img
+						src={staticFile(v.foto)}
+						style={{position: 'absolute', inset: -60, width: 'calc(100% + 120px)', height: 'calc(100% + 120px)', objectFit: 'cover', filter: 'blur(40px) brightness(0.35)'}}
+					/>
+					<Img
+						src={staticFile(v.foto)}
+						style={{
+							position: 'absolute',
+							right: 190,
+							top: 40,
+							height: 1000,
+							width: 1000 * (v.aspecto ?? 0.75),
+							objectFit: 'cover',
+							borderRadius: 10,
+							boxShadow: '0 30px 80px rgba(0,0,0,0.7)',
+							transform: `scale(${1 + f * 0.04})`,
+							filter: 'grayscale(0.2) contrast(1.05)',
+						}}
+					/>
+				</>
+			) : v.foto ? (
 				<>
 					<Img
 						src={staticFile(v.foto)}
@@ -79,7 +101,7 @@ const Retrato: React.FC<{v: Extract<Visual, {tipo: 'retrato'}>; t: number; dur: 
 				</>
 			) : null}
 			{v.pie ? (
-				<div style={{position: 'absolute', left: 120, bottom: 150, opacity: rampa(t, 0.4, 0.5), transform: `translateY(${(1 - rampa(t, 0.4, 0.5)) * 18}px)`}}>
+				<div style={{position: 'absolute', left: 120, bottom: 210, opacity: rampa(t, 0.4, 0.5), transform: `translateY(${(1 - rampa(t, 0.4, 0.5)) * 18}px)`}}>
 					<div style={{width: 90, height: 6, background: AMARILLO, marginBottom: 18}} />
 					<div style={{fontFamily: PLAYFAIR, fontWeight: 800, fontSize: 64, color: '#fff', textShadow: '0 4px 18px rgba(0,0,0,0.7)'}}>{v.pie}</div>
 				</div>
@@ -241,9 +263,7 @@ const VerdaderoFalso: React.FC<{v: Extract<Visual, {tipo: 'vf'}>; t: number}> = 
 					);
 				})}
 			</div>
-			{v.revela && v.explica ? (
-				<div style={{fontFamily: INTER, fontWeight: 600, fontSize: 40, color: col, marginTop: 54, textAlign: 'center', maxWidth: 1400, lineHeight: 1.3, opacity: rampa(t, 0.7, 0.5)}}>{v.explica}</div>
-			) : null}
+			<div style={{fontFamily: INTER, fontWeight: 600, fontSize: 40, color: col, marginTop: 54, textAlign: 'center', maxWidth: 1400, lineHeight: 1.3, minHeight: 52, opacity: v.revela && v.explica ? rampa(t, 0.7, 0.5) : 0}}>{v.explica ?? ' '}</div>
 		</AbsoluteFill>
 	);
 };
