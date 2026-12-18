@@ -11,7 +11,19 @@ import {ContraAutor, duracionContra, type DatosContra} from './ContraAutor';
 import {CONTRA_MUERTE} from './datosContra';
 import {Origen, duracionOrigen, type DatosOrigen} from './Origen';
 import {ORIGEN_OJO} from './datosOrigen';
+import {Documental, duracionDocumental, type DatosDocumental} from './Documental';
 import {MiniaturaFormato, type DatosMiniaturaFormato} from './MiniaturaFormatos';
+
+const DOCUMENTAL_EJEMPLO: DatosDocumental = {
+	titulo: 'Ejemplo',
+	total: 8,
+	audios: [],
+	musica: 'documental/musica.wav',
+	bloques: [
+		{desde: 0, dur: 4, vozDur: 3, sub: ['Una frase de ejemplo.'], v: {tipo: 'cita', texto: 'Sé el cambio que quieres ver en el mundo.', autor: 'Atribuida a Gandhi', sello: 'FALSO'}},
+		{desde: 4, dur: 4, vozDur: 3, sub: ['Otra frase.'], v: {tipo: 'cifra', num: '1974', rotulo: 'primera vez impresa'}},
+	],
+};
 
 const MINI_EJEMPLO: DatosMiniaturaFormato = {tipo: 'lodijo', autor: 'Albert Einstein', cita: 'La locura es hacer lo mismo una y otra vez…', foto: 'proto/einstein.jpg', foco: [0.5, 0.3]};
 
@@ -38,6 +50,16 @@ export const Root: React.FC = () => (
 			defaultProps={QUIZ_LARGO_PRUEBA}
 			durationInFrames={duracionQuizLargo(QUIZ_LARGO_PRUEBA)}
 			calculateMetadata={({props}) => ({durationInFrames: duracionQuizLargo(props as DatosQuizLargo)})}
+			fps={30}
+			width={1920}
+			height={1080}
+		/>
+		<Composition
+			id="Documental"
+			component={Documental}
+			defaultProps={DOCUMENTAL_EJEMPLO}
+			durationInFrames={duracionDocumental(DOCUMENTAL_EJEMPLO)}
+			calculateMetadata={({props}) => ({durationInFrames: duracionDocumental(props as DatosDocumental)})}
 			fps={30}
 			width={1920}
 			height={1080}
