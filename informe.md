@@ -1,4 +1,4 @@
-# Estadísticas de YouTube · Dicho y Hecho (20/12/2026)
+# Estadísticas de YouTube · Dicho y Hecho (21/12/2026)
 
 Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
@@ -6,7 +6,7 @@ Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
 | Formato | Shorts | A los 2 días | A los 7 días | Total hoy |
 |---|---|---|---|---|
-| quiz | 43 | 390 (41) | 404 (33) | 395 |
+| quiz | 44 | 390 (43) | 371 (34) | 385 |
 | clásico | 107 | 1042 (107) | 1042 (107) | 1048 |
 
 Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún no es fiable).
@@ -24,39 +24,39 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | 12:00 | 31 | 1334 |
 | 13:00 | 1 | 48 |
 | 16:00 | 17 | 350 |
-| 17:00 | 45 | 1122 |
+| 17:00 | 45 | 1130 |
 | 18:00 | 1 | 1136 |
-| 20:00 | 17 | 317 |
-| 21:00 | 1 | 182 |
+| 20:00 | 18 | 309 |
+| 21:00 | 1 | 184 |
 | 22:00 | 2 | 728 |
-| 23:00 | 5 | 398 |
+| 23:00 | 5 | 399 |
 
 ## Por día de la semana
 
 | Día | Shorts | Visitas medianas |
 |---|---|---|
 | lunes | 33 | 640 |
-| martes | 17 | 973 |
+| martes | 17 | 976 |
 | miércoles | 18 | 747 |
-| jueves | 19 | 373 |
+| jueves | 19 | 375 |
 | viernes | 17 | 1111 |
 | sábado | 23 | 1048 |
-| domingo | 23 | 1012 |
+| domingo | 24 | 993 |
 
 ## Los 10 con más visitas (últimas 4 semanas)
 
 | Título | Formato | Visitas | Me gusta | Comentarios |
 |---|---|---|---|---|
-| Frase de Galileo Galilei: «La filosofía está escrita en este grandísim | clásico | 1248 | 34 | 1 |
 | «Ojo por ojo» no nació para pedir venganza | clásico | 1136 | 23 | 1 |
 | Epicuro contra Quevedo: ¿la muerte es el final? | clásico | 1114 | 24 | 1 |
 | Pascal contra Kant: ¿corazón o razón? | clásico | 1078 | 25 | 5 |
+| ¿Frase de Rigoberta Menchú, Alfonsina Storni o Diego Maradona? «Un poc | quiz | 1039 | 2 | 1 |
 | ¿Frase de Simone Weil, Albert Camus o Julio Cortázar? «La atención es  | quiz | 1031 | 18 | 1 |
-| ¿Frase de Rigoberta Menchú, Alfonsina Storni o Diego Maradona? «Un poc | quiz | 1030 | 2 | 1 |
 | ¿Frase de Franz Kafka, Albert Einstein o Rainer Maria Rilke? «Un libro | quiz | 1015 | 14 | 1 |
 | «Lavarse las manos»: el origen está en Poncio Pilato | clásico | 1014 | 23 | 1 |
-| ¿Frase de Mahatma Gandhi, Jawaharlal Nehru o Rabindranath Tagore? «La  | quiz | 1012 | 12 | 1 |
 | ¿Frase de Jacinto Benavente, Ramón del Valle-Inclán o Miguel de Unamun | quiz | 1007 | 23 | 1 |
+| «¿Tú también, Bruto?»: lo que dijo César de verdad (o no) | clásico | 975 | 19 | 1 |
+| ¿Frase de Mary Wollstonecraft, William Blake o Mary Shelley? «No deseo | quiz | 948 | 13 | 1 |
 
 ## Los 10 con menos visitas (últimas 4 semanas)
 
