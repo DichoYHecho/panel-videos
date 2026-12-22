@@ -1,4 +1,4 @@
-# Estadísticas de YouTube · Dicho y Hecho (21/12/2026)
+# Estadísticas de YouTube · Dicho y Hecho (22/12/2026)
 
 Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
@@ -6,7 +6,7 @@ Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
 | Formato | Shorts | A los 2 días | A los 7 días | Total hoy |
 |---|---|---|---|---|
-| quiz | 44 | 390 (43) | 371 (34) | 385 |
+| quiz | 45 | 381 (44) | 400 (36) | 375 |
 | clásico | 107 | 1042 (107) | 1042 (107) | 1048 |
 
 Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún no es fiable).
@@ -15,18 +15,18 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 
 | Hora | Shorts | Visitas medianas |
 |---|---|---|
-| 02:00 | 19 | 517 |
+| 02:00 | 19 | 518 |
 | 05:00 | 6 | 323 |
 | 07:00 | 2 | 143 |
 | 09:00 | 1 | 150 |
 | 10:00 | 1 | 339 |
 | 11:00 | 1 | 209 |
-| 12:00 | 31 | 1334 |
+| 12:00 | 31 | 1336 |
 | 13:00 | 1 | 48 |
-| 16:00 | 17 | 350 |
-| 17:00 | 45 | 1130 |
+| 16:00 | 17 | 354 |
+| 17:00 | 45 | 1134 |
 | 18:00 | 1 | 1136 |
-| 20:00 | 18 | 309 |
+| 20:00 | 19 | 301 |
 | 21:00 | 1 | 184 |
 | 22:00 | 2 | 728 |
 | 23:00 | 5 | 399 |
@@ -35,8 +35,8 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 
 | Día | Shorts | Visitas medianas |
 |---|---|---|
-| lunes | 33 | 640 |
-| martes | 17 | 976 |
+| lunes | 34 | 563 |
+| martes | 17 | 977 |
 | miércoles | 18 | 747 |
 | jueves | 19 | 375 |
 | viernes | 17 | 1111 |
@@ -52,10 +52,10 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | Pascal contra Kant: ¿corazón o razón? | clásico | 1078 | 25 | 5 |
 | ¿Frase de Rigoberta Menchú, Alfonsina Storni o Diego Maradona? «Un poc | quiz | 1039 | 2 | 1 |
 | ¿Frase de Simone Weil, Albert Camus o Julio Cortázar? «La atención es  | quiz | 1031 | 18 | 1 |
-| ¿Frase de Franz Kafka, Albert Einstein o Rainer Maria Rilke? «Un libro | quiz | 1015 | 14 | 1 |
-| «Lavarse las manos»: el origen está en Poncio Pilato | clásico | 1014 | 23 | 1 |
+| ¿Frase de Franz Kafka, Albert Einstein o Rainer Maria Rilke? «Un libro | quiz | 1016 | 14 | 1 |
+| «Lavarse las manos»: el origen está en Poncio Pilato | clásico | 1015 | 23 | 1 |
 | ¿Frase de Jacinto Benavente, Ramón del Valle-Inclán o Miguel de Unamun | quiz | 1007 | 23 | 1 |
-| «¿Tú también, Bruto?»: lo que dijo César de verdad (o no) | clásico | 975 | 19 | 1 |
+| «¿Tú también, Bruto?»: lo que dijo César de verdad (o no) | clásico | 976 | 19 | 1 |
 | ¿Frase de Mary Wollstonecraft, William Blake o Mary Shelley? «No deseo | quiz | 948 | 13 | 1 |
 
 ## Los 10 con menos visitas (últimas 4 semanas)
