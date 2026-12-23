@@ -19,9 +19,14 @@ on:
       max_voces:
         description: "Voces nuevas como máximo (vacío = según el día)"
         default: ""
+      fichas_nuevas:
+        description: "Fichas automáticas nuevas a generar (0 = ninguna)"
+        default: "4"
 concurrency:
   group: prototipo-render
   cancel-in-progress: false
+permissions:
+  contents: write   # para guardar las fichas automáticas en la rama fichas-auto
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -60,6 +65,27 @@ jobs:
           path: cache/videos
           key: formatos-videos-${{ github.run_id }}
           restore-keys: formatos-videos-
+      - name: Fichas automáticas (traer las hechas y generar 4 nuevas a partir de Wikiquote)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if git ls-remote --exit-code --heads origin fichas-auto >/dev/null 2>&1; then
+            git fetch -q origin fichas-auto
+            git --work-tree=formatos/fichas checkout origin/fichas-auto -- . && git reset -q
+          fi
+          ls formatos/fichas | grep -c '^auto_' || true
+          python videos/generar_fichas.py formatos/fichas "${{ inputs.fichas_nuevas || '4' }}"
+      - name: Guardar las fichas automáticas en la rama fichas-auto
+        if: always()
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p /tmp/auto && rm -rf /tmp/auto/* && cp formatos/fichas/auto_*.json /tmp/auto/
+          cd /tmp/auto && git init -q -b fichas-auto
+          git config user.name "dicho-y-hecho-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A; git commit -qm "Fichas automáticas (run ${{ github.run_id }})" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fichas-auto
       - name: Voces que se pueden pedir hoy
         id: cupo
         run: |

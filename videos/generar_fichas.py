@@ -89,6 +89,7 @@ def extraer(autor, texto):
         '- "cita_en": la frase COPIADA LETRA POR LETRA del texto (sin comillas ni notas),\n'
         '- "nota": un trozo de 40 a 300 caracteres COPIADO LETRA POR LETRA del texto que contenga el año y el origen real,\n'
         '- "anio": el año (número) en que aparece por primera vez o la escribió el autor real,\n'
+        '- "tipo": «origen» si el año es cuando otra persona real escribió o publicó la frase; «atribucion» si es solo cuando empezó a atribuirse al autor famoso,\n'
         '- "origen_real": nombre de la persona u obra de ese origen, tal como aparece en la nota,\n'
         '- "cita_es": traducción fiel y natural al español de España de cita_en (máx. 140 caracteres; si no cabe, descarta la entrada),\n'
         '- "doc_es": cómo decir el origen en español, empezando por un artículo, p. ej. «un libro de Evelyn Beatrice Hall» o «un artículo de la historiadora Laurel Thatcher Ulrich» (solo con datos de la nota),\n'
@@ -112,7 +113,7 @@ def extraer(autor, texto):
 
 def valido(it, texto, nace, muere):
     """Comprobaciones propias, sin fiarse de la IA. Devuelve el motivo del descarte o None si vale."""
-    for k in ("cita_en", "nota", "anio", "origen_real", "cita_es", "doc_es", "doc_corto", "doc_sub", "nombre_es", "apellido"):
+    for k in ("cita_en", "nota", "anio", "tipo", "origen_real", "cita_es", "doc_es", "doc_corto", "doc_sub", "nombre_es", "apellido"):
         if not it.get(k):
             return f"falta {k}"
     t = norm(texto)
@@ -130,6 +131,8 @@ def valido(it, texto, nace, muere):
         return "el origen real no figura en la nota"
     if len(it["cita_es"]) > 140 or len(it["cita_en"]) > 220:
         return "frase demasiado larga"
+    if it["tipo"] not in ("origen", "atribucion"):
+        return "tipo desconocido"
     if not (nace and muere):
         return "sin fechas del autor en Wikidata"
     if not a > muere:
@@ -156,8 +159,13 @@ def construir(autor_wiki, it, nace, muere, url):
     if a > muere:
         n = a - muere
         vida = f"Pero {ap} vivió de ⟦vida0⟧{nace} a ⟦vida1⟧{muere}: ⟦murio⟧murió ⟦anios⟧{en_palabras(n)} años antes."
-        origen = f"Aparece por primera vez en ⟦anio⟧{a}, en ⟦doc⟧{it['doc_es'].strip().rstrip('.')}."
-        desc_cuerpo = f"Se atribuye a {nombre}, pero el origen que se conoce es de {a}, {n} años después de su muerte."
+        doc = it["doc_es"].strip().rstrip(".")
+        if it["tipo"] == "origen":
+            origen = f"Aparece por primera vez en ⟦anio⟧{a}, en ⟦doc⟧{doc}."
+            desc_cuerpo = f"Se atribuye a {nombre}, pero el origen que se conoce es de {a}, {n} años después de su muerte."
+        else:
+            origen = f"Se le atribuye por primera vez en ⟦anio⟧{a}, en ⟦doc⟧{doc}."
+            desc_cuerpo = f"Se atribuye a {nombre}, pero no hay rastro de ella en su época: se le atribuye por primera vez en {a}, {n} años después de su muerte."
     else:
         n = nace - a
         vida = f"Pero {ap} nació en ⟦vida0⟧{nace}: ⟦murio⟧la frase ya existía ⟦anios⟧{en_palabras(n)} años antes, y ⟦vida1⟧murió en {muere}."
