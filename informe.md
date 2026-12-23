@@ -1,4 +1,4 @@
-# Estadísticas de YouTube · Dicho y Hecho (22/12/2026)
+# Estadísticas de YouTube · Dicho y Hecho (23/12/2026)
 
 Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
@@ -6,7 +6,7 @@ Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
 | Formato | Shorts | A los 2 días | A los 7 días | Total hoy |
 |---|---|---|---|---|
-| quiz | 45 | 381 (44) | 400 (36) | 375 |
+| quiz | 46 | 372 (45) | 401 (37) | 357 |
 | clásico | 107 | 1042 (107) | 1042 (107) | 1048 |
 
 Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún no es fiable).
@@ -24,9 +24,9 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | 12:00 | 31 | 1336 |
 | 13:00 | 1 | 48 |
 | 16:00 | 17 | 354 |
-| 17:00 | 45 | 1134 |
+| 17:00 | 45 | 1143 |
 | 18:00 | 1 | 1136 |
-| 20:00 | 19 | 301 |
+| 20:00 | 20 | 286 |
 | 21:00 | 1 | 184 |
 | 22:00 | 2 | 728 |
 | 23:00 | 5 | 399 |
@@ -36,7 +36,7 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | Día | Shorts | Visitas medianas |
 |---|---|---|
 | lunes | 34 | 563 |
-| martes | 17 | 977 |
+| martes | 18 | 878 |
 | miércoles | 18 | 747 |
 | jueves | 19 | 375 |
 | viernes | 17 | 1111 |
