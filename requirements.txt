@@ -4,3 +4,4 @@ scipy>=1.13
 soundfile>=0.12
 requests>=2.31
 faster-whisper==1.2.1
+num2words>=0.5.13

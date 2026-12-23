@@ -1,0 +1,56 @@
+name: Fichas automáticas (¿Lo dijo o no lo dijo?)
+
+# 23 dic 2026: genera solo fichas nuevas a partir de Wikiquote (sección «Misattributed»), con Gemini como simple
+# extractor y comprobaciones propias (la frase y la nota deben estar literales en la página). Las guarda en la rama
+# «fichas-auto»; el render de los formatos las coge de ahí. No toca Airtable ni publica nada.
+# seco = true → solo muestra lo que saldría, sin guardar.
+on:
+  workflow_dispatch:
+    inputs:
+      cuantas:
+        description: "Fichas nuevas como máximo"
+        default: "4"
+      seco:
+        description: "true = solo mirar, no guardar"
+        default: "true"
+
+concurrency:
+  group: fichas-auto
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  generar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Traer las fichas automáticas ya hechas
+        run: |
+          mkdir -p fichas_auto
+          if git ls-remote --exit-code --heads origin fichas-auto >/dev/null 2>&1; then
+            git fetch -q origin fichas-auto
+            git --work-tree=fichas_auto checkout origin/fichas-auto -- . && git reset -q
+          fi
+          ls fichas_auto | wc -l
+      - name: Generar
+        run: python videos/generar_fichas.py fichas_auto "${{ inputs.cuantas || '4' }}" ${{ inputs.seco != 'false' && '--seco' || '' }}
+      - name: Guardar en la rama fichas-auto
+        if: ${{ inputs.seco == 'false' }}
+        run: |
+          set -e
+          cd fichas_auto
+          rm -rf .git
+          git init -q -b fichas-auto
+          git config user.name "dicho-y-hecho-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A; git commit -qm "Fichas automáticas (run ${{ github.run_id }})" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fichas-auto
