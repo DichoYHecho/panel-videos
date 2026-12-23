@@ -215,7 +215,8 @@ def main():
             print(f"- {autor}: sin sección «Misattributed»", flush=True)
             continue
         datos = quiz.entidades([autor]).get(autor) or {}
-        nace, muere = datos.get("nace"), datos.get("muere")
+        # Wikidata da (año, precisión); solo vale si tiene al menos precisión de año (9) y el año es d. C.
+        nace, muere = [(x[0] if x and x[1] >= 9 and x[0] > 0 else None) for x in (datos.get("nace"), datos.get("muere"))]
         items = extraer(autor, texto)
         if items is None:
             sys.exit("Gemini no responde: se repite otro día")
