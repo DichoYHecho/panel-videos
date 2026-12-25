@@ -1,4 +1,4 @@
-# Estadísticas de YouTube · Dicho y Hecho (24/12/2026)
+# Estadísticas de YouTube · Dicho y Hecho (25/12/2026)
 
 Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
@@ -6,8 +6,8 @@ Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
 | Formato | Shorts | A los 2 días | A los 7 días | Total hoy |
 |---|---|---|---|---|
-| quiz | 47 | 352 (46) | 396 (39) | 339 |
-| clásico | 111 | 1042 (107) | 1042 (107) | 1041 |
+| quiz | 48 | 333 (47) | 396 (41) | 336 |
+| clásico | 112 | 1020 (111) | 1042 (107) | 1035 |
 
 Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún no es fiable).
 
@@ -16,17 +16,17 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | Hora | Shorts | Visitas medianas |
 |---|---|---|
 | 02:00 | 19 | 518 |
-| 05:00 | 6 | 323 |
+| 05:00 | 6 | 324 |
 | 07:00 | 2 | 143 |
 | 09:00 | 1 | 150 |
 | 10:00 | 1 | 339 |
 | 11:00 | 1 | 210 |
-| 12:00 | 31 | 1336 |
+| 12:00 | 32 | 1316 |
 | 13:00 | 1 | 48 |
-| 16:00 | 20 | 113 |
-| 17:00 | 46 | 1120 |
+| 16:00 | 20 | 114 |
+| 17:00 | 46 | 1121 |
 | 18:00 | 1 | 1136 |
-| 20:00 | 21 | 271 |
+| 20:00 | 22 | 247 |
 | 21:00 | 1 | 184 |
 | 22:00 | 2 | 728 |
 | 23:00 | 5 | 399 |
@@ -36,10 +36,10 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | Día | Shorts | Visitas medianas |
 |---|---|---|
 | lunes | 34 | 563 |
-| martes | 18 | 878 |
+| martes | 18 | 879 |
 | miércoles | 23 | 436 |
-| jueves | 19 | 378 |
-| viernes | 17 | 1111 |
+| jueves | 20 | 356 |
+| viernes | 18 | 1075 |
 | sábado | 23 | 1048 |
 | domingo | 24 | 993 |
 
@@ -55,13 +55,14 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | ¿Frase de Franz Kafka, Albert Einstein o Rainer Maria Rilke? «Un libro | quiz | 1016 | 14 | 1 |
 | «Lavarse las manos»: el origen está en Poncio Pilato | clásico | 1015 | 23 | 1 |
 | ¿Frase de Jacinto Benavente, Ramón del Valle-Inclán o Miguel de Unamun | quiz | 1007 | 23 | 1 |
-| «¿Tú también, Bruto?»: lo que dijo César de verdad (o no) | clásico | 977 | 19 | 1 |
+| «¿Tú también, Bruto?»: lo que dijo César de verdad (o no) | clásico | 978 | 19 | 1 |
 | ¿Frase de Mary Wollstonecraft, William Blake o Mary Shelley? «No deseo | quiz | 948 | 13 | 1 |
 
 ## Los 10 con menos visitas (últimas 4 semanas)
 
 | Título | Formato | Visitas | Me gusta | Comentarios |
 |---|---|---|---|---|
+| ¿Lo dijo Thomas Jefferson? «La disidencia es la forma más alta de patr | clásico | 0 | 0 | 0 |
 | Hipócrates contra Séneca: ¿la vida es corta o la malgastamos? | clásico | 0 | 0 | 1 |
 | ¿Lo escribió la Madre Teresa? «Haz el bien de todos modos» | clásico | 1 | 1 | 1 |
 | «Pienso, luego existo» se escribió primero en francés | clásico | 4 | 0 | 2 |
@@ -71,4 +72,3 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | ¿Lo dijo Thomas Jefferson? «Cuando los gobiernos temen al pueblo, hay… | clásico | 11 | 0 | 0 |
 | ¿Lo dijo Lincoln? «No puedes engañar a todos todo el tiempo» | clásico | 12 | 0 | 1 |
 | «Ladran, Sancho, señal que cabalgamos» no está en el Quijote | clásico | 18 | 0 | 1 |
-| Hobbes contra Rousseau: ¿nacemos buenos o malos? | clásico | 23 | 2 | 1 |
