@@ -1,0 +1,62 @@
+{
+ "id": "auto_lodijo_jefferson_1974_8c45c",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Thomas Jefferson? «Un gobierno lo suficientemente grande como para…»",
+ "descripcion": "Se atribuye a Thomas Jefferson, pero el origen que se conoce es de 1974, 148 años después de su muerte.\n\n¿Te la habían mandado alguna vez?\n\n#citascelebres #dichoyhecho #jefferson #frasesfalsas",
+ "fuentes": "Wikiquote (en), «Thomas Jefferson», sección Misattributed: «this quotation is actually from an address by President Gerald Ford to the US Congress (12 August 1974)» — https://en.wikiquote.org/wiki/Thomas_Jefferson#Misattributed (generada automáticamente; frase y nota comprobadas literalmente en la página).",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase que se atribuye a Thomas Jefferson... ⟦giro⟧no es de Thomas Jefferson?\n\n⟦cita⟧Un gobierno lo suficientemente grande como para darte todo lo que necesitas es capaz de quitarte todo lo que tienes.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Aparece por primera vez en ⟦anio⟧1974, en ⟦doc⟧un discurso del presidente Gerald Ford.\n\n⟦autorNodo⟧Pero Jefferson vivió de ⟦vida0⟧1743 a ⟦vida1⟧1826: ⟦murio⟧murió ⟦anios⟧ciento cuarenta y ocho años antes.\n\n⟦pregunta⟧¿Te la habían mandado alguna vez?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/auto_lodijo_jefferson_1974_8c45c.jpg",
+   "wiki": "Thomas Jefferson"
+  }
+ ],
+ "props": {
+  "foto": "gen/auto_lodijo_jefferson_1974_8c45c.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/auto_lodijo_jefferson_1974_8c45c.jpg",
+  "autor": "Thomas Jefferson",
+  "cita": "Un gobierno lo *suficientemente* grande como para darte todo lo que necesitas es capaz de quitarte todo lo que tienes.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase que se atribuye a Thomas Jefferson…",
+   "b": "no es de Thomas Jefferson?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1974,
+   "doc": "Gerald Ford",
+   "docSub": "discurso de 1974",
+   "nace": 1743,
+   "muere": 1826,
+   "etiqueta": "no es suya"
+  },
+  "pregunta": "¿Te la habían *mandado* alguna vez?"
+ },
+ "auto": true
+}
