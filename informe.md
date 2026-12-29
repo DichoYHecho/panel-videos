@@ -1,4 +1,4 @@
-# Estadísticas de YouTube · Dicho y Hecho (28/12/2026)
+# Estadísticas de YouTube · Dicho y Hecho (29/12/2026)
 
 Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
@@ -6,8 +6,8 @@ Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
 | Formato | Shorts | A los 2 días | A los 7 días | Total hoy |
 |---|---|---|---|---|
-| quiz | 48 | 331 (48) | 378 (45) | 337 |
-| clásico | 120 | 1013 (114) | 1042 (107) | 999 |
+| quiz | 48 | 331 (48) | 358 (46) | 337 |
+| clásico | 121 | 998 (118) | 1042 (107) | 984 |
 
 Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún no es fiable).
 
@@ -20,14 +20,14 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | 07:00 | 2 | 143 |
 | 09:00 | 1 | 150 |
 | 10:00 | 1 | 339 |
-| 11:00 | 3 | 15 |
-| 12:00 | 34 | 1285 |
+| 11:00 | 3 | 14 |
+| 12:00 | 35 | 1261 |
 | 13:00 | 1 | 48 |
 | 16:00 | 20 | 115 |
 | 17:00 | 48 | 1095 |
-| 18:00 | 2 | 593 |
-| 19:00 | 1 | 70 |
-| 20:00 | 22 | 247 |
+| 18:00 | 2 | 595 |
+| 19:00 | 1 | 88 |
+| 20:00 | 22 | 249 |
 | 21:00 | 1 | 186 |
 | 22:00 | 2 | 728 |
 | 23:00 | 5 | 400 |
@@ -36,8 +36,8 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 
 | Día | Shorts | Visitas medianas |
 |---|---|---|
-| lunes | 36 | 484 |
-| martes | 18 | 879 |
+| lunes | 36 | 485 |
+| martes | 19 | 780 |
 | miércoles | 23 | 436 |
 | jueves | 20 | 356 |
 | viernes | 18 | 1075 |
@@ -53,7 +53,7 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | ¿Frase de Simone Weil, Albert Camus o Julio Cortázar? «La atención es  | quiz | 1032 | 18 | 1 |
 | «Lavarse las manos»: el origen está en Poncio Pilato | clásico | 1017 | 23 | 1 |
 | ¿Frase de Jacinto Benavente, Ramón del Valle-Inclán o Miguel de Unamun | quiz | 1007 | 23 | 1 |
-| «¿Tú también, Bruto?»: lo que dijo César de verdad (o no) | clásico | 983 | 19 | 1 |
+| «¿Tú también, Bruto?»: lo que dijo César de verdad (o no) | clásico | 984 | 19 | 1 |
 | ¿Lo dijo María Antonieta? «Que coman pasteles» | clásico | 916 | 25 | 1 |
 | ¿La escribió San Francisco? «Señor, hazme un instrumento de tu paz» | clásico | 907 | 15 | 1 |
 | ¿Lo dijo Mark Twain? «Si lees el periódico, estás mal informado» | clásico | 898 | 13 | 1 |
@@ -63,13 +63,13 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 
 | Título | Formato | Visitas | Me gusta | Comentarios |
 |---|---|---|---|---|
+| ¿Lo dijo Isaac Newton? «Los hombres construyen demasiados muros y poco | clásico | 0 | 0 | 0 |
 | ¿Lo dijo Isaac Newton? «El tacto es la habilidad de exponer un punto s | clásico | 0 | 0 | 0 |
 | ¿Lo dijo Isaac Newton? «El tacto es la habilidad de dejar clara una…» | clásico | 0 | 0 | 0 |
 | Hipócrates contra Séneca: ¿la vida es corta o la malgastamos? | clásico | 0 | 0 | 1 |
-| Einstein nunca dijo lo del pez y el árbol #shorts | clásico | 2 | 0 | 1 |
-| Pessoa: el poeta es un fingidor #shorts | clásico | 2 | 0 | 1 |
 | ¿Quién escribió esto? Quiz Nº 1 #shorts | clásico | 2 | 1 | 3 |
 | ¿Lo escribió la Madre Teresa? «Haz el bien de todos modos» | clásico | 2 | 1 | 1 |
+| Einstein nunca dijo lo del pez y el árbol #shorts | clásico | 4 | 0 | 1 |
 | «Pienso, luego existo» se escribió primero en francés | clásico | 4 | 0 | 2 |
-| ¿Lo dijo Thomas Jefferson? «La disidencia es la forma más alta de patr | clásico | 5 | 0 | 0 |
 | Aristóteles contra Pascal: ¿necesitamos a los demás o saber estar solo | clásico | 6 | 0 | 1 |
+| ¿Frase de Charlotte Brontë, George Eliot o Emily Brontë? «Sean del mat | quiz | 6 | 0 | 1 |
