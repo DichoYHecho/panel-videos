@@ -1,4 +1,4 @@
-# Estadísticas de YouTube · Dicho y Hecho (29/12/2026)
+# Estadísticas de YouTube · Dicho y Hecho (30/12/2026)
 
 Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
@@ -6,8 +6,8 @@ Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
 | Formato | Shorts | A los 2 días | A los 7 días | Total hoy |
 |---|---|---|---|---|
-| quiz | 48 | 331 (48) | 358 (46) | 337 |
-| clásico | 121 | 998 (118) | 1042 (107) | 984 |
+| quiz | 48 | 331 (48) | 339 (47) | 337 |
+| clásico | 125 | 981 (120) | 1023 (111) | 975 |
 
 Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún no es fiable).
 
@@ -20,14 +20,14 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | 07:00 | 2 | 143 |
 | 09:00 | 1 | 150 |
 | 10:00 | 1 | 339 |
-| 11:00 | 3 | 14 |
-| 12:00 | 35 | 1261 |
+| 11:00 | 4 | 19 |
+| 12:00 | 36 | 1252 |
 | 13:00 | 1 | 48 |
 | 16:00 | 20 | 115 |
-| 17:00 | 48 | 1095 |
-| 18:00 | 2 | 595 |
-| 19:00 | 1 | 88 |
-| 20:00 | 22 | 249 |
+| 17:00 | 49 | 1086 |
+| 18:00 | 2 | 599 |
+| 19:00 | 1 | 92 |
+| 20:00 | 23 | 227 |
 | 21:00 | 1 | 186 |
 | 22:00 | 2 | 728 |
 | 23:00 | 5 | 400 |
@@ -37,10 +37,10 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | Día | Shorts | Visitas medianas |
 |---|---|---|
 | lunes | 36 | 485 |
-| martes | 19 | 780 |
-| miércoles | 23 | 436 |
+| martes | 21 | 702 |
+| miércoles | 25 | 401 |
 | jueves | 20 | 356 |
-| viernes | 18 | 1075 |
+| viernes | 18 | 1076 |
 | sábado | 25 | 1016 |
 | domingo | 28 | 502 |
 
@@ -69,7 +69,7 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | Hipócrates contra Séneca: ¿la vida es corta o la malgastamos? | clásico | 0 | 0 | 1 |
 | ¿Quién escribió esto? Quiz Nº 1 #shorts | clásico | 2 | 1 | 3 |
 | ¿Lo escribió la Madre Teresa? «Haz el bien de todos modos» | clásico | 2 | 1 | 1 |
-| Einstein nunca dijo lo del pez y el árbol #shorts | clásico | 4 | 0 | 1 |
+| Einstein nunca dijo lo del pez y el árbol #shorts | clásico | 3 | 0 | 1 |
 | «Pienso, luego existo» se escribió primero en francés | clásico | 4 | 0 | 2 |
 | Aristóteles contra Pascal: ¿necesitamos a los demás o saber estar solo | clásico | 6 | 0 | 1 |
 | ¿Frase de Charlotte Brontë, George Eliot o Emily Brontë? «Sean del mat | quiz | 6 | 0 | 1 |
