@@ -1,4 +1,4 @@
-# Estadísticas de YouTube · Dicho y Hecho (30/12/2026)
+# Estadísticas de YouTube · Dicho y Hecho (31/12/2026)
 
 Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
@@ -6,8 +6,8 @@ Visitas medianas (la mitad de los Shorts tiene más y la otra mitad menos).
 
 | Formato | Shorts | A los 2 días | A los 7 días | Total hoy |
 |---|---|---|---|---|
-| quiz | 48 | 331 (48) | 339 (47) | 337 |
-| clásico | 125 | 981 (120) | 1023 (111) | 975 |
+| quiz | 48 | 331 (48) | 335 (48) | 337 |
+| clásico | 127 | 964 (123) | 1023 (111) | 936 |
 
 Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún no es fiable).
 
@@ -20,15 +20,15 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 | 07:00 | 2 | 143 |
 | 09:00 | 1 | 150 |
 | 10:00 | 1 | 339 |
-| 11:00 | 4 | 19 |
-| 12:00 | 36 | 1252 |
+| 11:00 | 4 | 34 |
+| 12:00 | 37 | 1244 |
 | 13:00 | 1 | 48 |
 | 16:00 | 20 | 115 |
-| 17:00 | 49 | 1086 |
-| 18:00 | 2 | 599 |
-| 19:00 | 1 | 92 |
-| 20:00 | 23 | 227 |
-| 21:00 | 1 | 186 |
+| 17:00 | 50 | 1084 |
+| 18:00 | 2 | 603 |
+| 19:00 | 1 | 94 |
+| 20:00 | 23 | 228 |
+| 21:00 | 1 | 187 |
 | 22:00 | 2 | 728 |
 | 23:00 | 5 | 400 |
 
@@ -38,8 +38,8 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 |---|---|---|
 | lunes | 36 | 485 |
 | martes | 21 | 702 |
-| miércoles | 25 | 401 |
-| jueves | 20 | 356 |
+| miércoles | 26 | 400 |
+| jueves | 21 | 335 |
 | viernes | 18 | 1076 |
 | sábado | 25 | 1016 |
 | domingo | 28 | 502 |
@@ -63,13 +63,13 @@ Entre paréntesis, cuántos Shorts tienen ya esa edad (con pocos, el dato aún n
 
 | Título | Formato | Visitas | Me gusta | Comentarios |
 |---|---|---|---|---|
+| ¿Lo dijo Leonardo da Vinci? «Me desperté solo para descubrir que el re | clásico | 0 | 0 | 0 |
 | ¿Lo dijo Isaac Newton? «Los hombres construyen demasiados muros y poco | clásico | 0 | 0 | 0 |
 | ¿Lo dijo Isaac Newton? «El tacto es la habilidad de exponer un punto s | clásico | 0 | 0 | 0 |
 | ¿Lo dijo Isaac Newton? «El tacto es la habilidad de dejar clara una…» | clásico | 0 | 0 | 0 |
 | Hipócrates contra Séneca: ¿la vida es corta o la malgastamos? | clásico | 0 | 0 | 1 |
+| Einstein nunca dijo lo del pez y el árbol #shorts | clásico | 1 | 0 | 1 |
 | ¿Quién escribió esto? Quiz Nº 1 #shorts | clásico | 2 | 1 | 3 |
 | ¿Lo escribió la Madre Teresa? «Haz el bien de todos modos» | clásico | 2 | 1 | 1 |
-| Einstein nunca dijo lo del pez y el árbol #shorts | clásico | 3 | 0 | 1 |
 | «Pienso, luego existo» se escribió primero en francés | clásico | 4 | 0 | 2 |
 | Aristóteles contra Pascal: ¿necesitamos a los demás o saber estar solo | clásico | 6 | 0 | 1 |
-| ¿Frase de Charlotte Brontë, George Eliot o Emily Brontë? «Sean del mat | quiz | 6 | 0 | 1 |
