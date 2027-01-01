@@ -1,0 +1,62 @@
+{
+ "id": "auto_lodijo_einstein_2012_59dec",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Albert Einstein? «Temo el día en que la tecnología supere nuestra…»",
+ "descripcion": "Se atribuye a Albert Einstein, pero el origen que se conoce es de 2012, 57 años después de su muerte.\n\n¿Tú también la habías compartido?\n\n#citascelebres #dichoyhecho #einstein #frasesfalsas",
+ "fuentes": "Wikiquote (en), «Albert Einstein», sección Misattributed: «\"Quote Investigator (http://quoteinvestigator.com/2013/03/19/tech-surpass/)\" concluded that it probably emerged as a {{w|meme (Internet)|meme}} on the internet as late as 2012.» — https://en.wikiquote.org/wiki/Albert_Einstein#Misattributed (generada automáticamente; frase y nota comprobadas literalmente en la página).",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase que se atribuye a Albert Einstein... ⟦giro⟧no es de Albert Einstein?\n\n⟦cita⟧Temo el día en que la tecnología supere nuestra interacción humana. El mundo tendrá una generación de idiotas.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Aparece por primera vez en ⟦anio⟧2012, en ⟦doc⟧un artículo de Quote Investigator.\n\n⟦autorNodo⟧Pero Einstein vivió de ⟦vida0⟧1879 a ⟦vida1⟧1955: ⟦murio⟧murió ⟦anios⟧cincuenta y siete años antes.\n\n⟦pregunta⟧¿Tú también la habías compartido?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/auto_lodijo_einstein_2012_59dec.jpg",
+   "wiki": "Albert Einstein"
+  }
+ ],
+ "props": {
+  "foto": "gen/auto_lodijo_einstein_2012_59dec.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/auto_lodijo_einstein_2012_59dec.jpg",
+  "autor": "Albert Einstein",
+  "cita": "Temo el día en que la tecnología supere nuestra *interacción* humana. El mundo tendrá una generación de idiotas.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase que se atribuye a Albert Einstein…",
+   "b": "no es de Albert Einstein?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 2012,
+   "doc": "Quote Investigator",
+   "docSub": "artículo de 2012",
+   "nace": 1879,
+   "muere": 1955,
+   "etiqueta": "no es suya"
+  },
+  "pregunta": "¿Tú también la habías *compartido*?"
+ },
+ "auto": true
+}

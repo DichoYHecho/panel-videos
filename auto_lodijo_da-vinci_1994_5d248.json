@@ -1,0 +1,62 @@
+{
+ "id": "auto_lodijo_da-vinci_1994_5d248",
+ "composicion": "LoDijo",
+ "formato": "¿Lo dijo o no lo dijo?",
+ "titulo": "¿Lo dijo Leonardo da Vinci? «La vida es bastante simple: haces cosas. La…»",
+ "descripcion": "Se atribuye a Leonardo da Vinci, pero el origen que se conoce es de 1994, 475 años después de su muerte.\n\n¿Te habías creído que era suya?\n\n#citascelebres #dichoyhecho #davinci #frasesfalsas",
+ "fuentes": "Wikiquote (en), «Leonardo da Vinci», sección Misattributed: «Quote is actually from Tom Peters: The Best Corporate Strategy? None, Of Course. Chicago Tribune July 11, 1994» — https://en.wikiquote.org/wiki/Leonardo_da_Vinci#Misattributed (generada automáticamente; frase y nota comprobadas literalmente en la página).",
+ "voz": {
+  "nombre": "Koda",
+  "estilo": "Warm documentary narrator telling a surprising fact. Native Castilian Spanish accent from Spain (peninsular Spanish), never Latin American or neutral Spanish. Natural and sincere, never sounds like an advert. Ask the opening question with intrigue: make a clear dramatic pause of about one second before the twist, then say it with emphasis. Read the quote calmly. Pause, then say 'Falso.' firmly and briefly. Tell the real origin like a curious friend, at a lively pace, with a short pause before 'Pero'. Pause, then end with a friendly, light question.",
+  "texto": "¿Sabías que esta frase que se atribuye a Leonardo da Vinci... ⟦giro⟧no es de Leonardo da Vinci?\n\n⟦cita⟧La vida es bastante simple: haces cosas. La mayoría falla. Algunas funcionan. Haces más de lo que funciona. Si triunfa, otros lo copian.⟦/cita⟧\n\n⟦veredicto⟧Falso.\n\n⟦origen⟧Aparece por primera vez en ⟦anio⟧1994, en ⟦doc⟧un artículo de Tom Peters en el Chicago Tribune.\n\n⟦autorNodo⟧Pero da Vinci vivió de ⟦vida0⟧1452 a ⟦vida1⟧1519: ⟦murio⟧murió ⟦anios⟧cuatrocientos setenta y cinco años antes.\n\n⟦pregunta⟧¿Te habías creído que era suya?"
+ },
+ "musica": 11,
+ "imagenes": [
+  {
+   "destino": "gen/auto_lodijo_da-vinci_1994_5d248.jpg",
+   "wiki": "Leonardo da Vinci"
+  }
+ ],
+ "props": {
+  "foto": "gen/auto_lodijo_da-vinci_1994_5d248.jpg",
+  "foco": [
+   0.5,
+   0.3
+  ],
+  "fotoNodo": "gen/auto_lodijo_da-vinci_1994_5d248.jpg",
+  "autor": "Leonardo da Vinci",
+  "cita": "La vida es bastante simple: haces cosas. La mayoría falla. Algunas *funcionan*. Haces más de lo que funciona. Si triunfa, otros lo copian.",
+  "veredicto": "falso",
+  "voz": "@voz",
+  "musica": "@musica",
+  "citaIdx": "@cita.idx",
+  "gancho": {
+   "a": "¿Sabías que esta frase que se atribuye a Leonardo da Vinci…",
+   "b": "no es de Leonardo da Vinci?",
+   "tB": "@giro"
+  },
+  "t": {
+   "cita": "@cita",
+   "veredicto": "@veredicto",
+   "origen": "@origen",
+   "anio": "@anio",
+   "doc": "@doc",
+   "autorNodo": "@autorNodo",
+   "vida0": "@vida0",
+   "vida1": "@vida1",
+   "murio": "@murio",
+   "anios": "@anios",
+   "pregunta": "@pregunta"
+  },
+  "origen": {
+   "anio": 1994,
+   "doc": "Tom Peters",
+   "docSub": "artículo de 1994",
+   "nace": 1452,
+   "muere": 1519,
+   "etiqueta": "no es suya"
+  },
+  "pregunta": "¿Te habías *creído* que era suya?"
+ },
+ "auto": true
+}
